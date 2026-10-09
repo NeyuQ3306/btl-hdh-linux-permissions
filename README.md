@@ -22,3 +22,16 @@ Lệnh chạy hoàn chỉnh sẽ được bổ sung sau nghiệm thu tuần 1. K
 
 ## Trách nhiệm
 Xem bảng trong CONTRIBUTING.md. Không upload VM, video hoặc dữ liệu cá nhân. Video dự phòng lưu riêng, ghi liên kết truy cập phù hợp trong docs/release.md.
+
+## Môi trường đã xác nhận của Quyền
+
+- Máy ảo: VirtualBox.
+- Hệ điều hành: Ubuntu 24.04.5 LTS.
+- CPU: 1 vCPU.
+- RAM: 4 GB.
+- PID 1: systemd.
+- cgroups v2: đã xác nhận `/sys/fs/cgroup` có kiểu `cgroup2fs`.
+- Có các controller `cpu`, `memory` và `pids`.
+- Đã cài Python 3, Git, htop và VS Code.
+
+Môi trường đã sẵn sàng để phát triển; chưa kiểm thử demo giới hạn CPU/RAM.
