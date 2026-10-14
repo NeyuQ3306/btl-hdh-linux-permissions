@@ -1,0 +1,31 @@
+run_id=20261014T103000096196443-cpu50-n50000000
+mode=50
+iterations=50000000
+unit=demo-viet-20261014T103000096196443-cpu50-n50000000.service
+commit=f3c8b012e5063de3f915ef3bdc1d0d266705883b
+utc=2026-10-14T10:30:00+00:00
+Linux ttt-VirtualBox 7.0.0-38-generic #38~24.04.4-Ubuntu SMP PREEMPT_DYNAMIC Mon Sep 14 16:37:11 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+Python 3.12.3
+vcpus=2
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       2.4Gi       380Mi        76Mi       1.1Gi       1.4Gi
+Swap:          3.8Gi       1.4Gi       2.4Gi
+git_status:
+?? results/raw/viet/
+?? scripts/cpu/run_cpu.sh
+?? workloads/cpu/cpu_work.py
+2eb6deb94602dd3153b2e2ed288d661bd8abab1b418e3a368ddc62f3157079b4  workloads/cpu/cpu_work.py
+control_group=/system.slice/demo-viet-20261014T103000096196443-cpu50-n50000000.service
