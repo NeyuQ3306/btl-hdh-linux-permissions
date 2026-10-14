@@ -16,7 +16,7 @@ Các tên file và tham số dưới đây là đề xuất, chưa phải chức
 
 ### CPU — Văn Việt
 
-- File: workloads/cpu_workload.py.
+- File: workloads/cpu/cpu_workload.py.
 - Tham số: --work-size N, với N là số nguyên dương.
 - Một tiến trình, một luồng tính toán.
 - Kết thúc sau khi hoàn thành lượng công việc N.
@@ -25,7 +25,7 @@ Các tên file và tham số dưới đây là đề xuất, chưa phải chức
 
 ### RAM — Thế Phong
 
-- File: workloads/memory_workload.py.
+- File: workloads/memory/memory_workload.py.
 - Tham số:
   - --target-mib: tổng lượng bộ nhớ muốn cấp phát.
   - --step-mib: lượng cấp phát mỗi bước.
@@ -46,7 +46,7 @@ Các tên file và tham số dưới đây là đề xuất, chưa phải chức
 
 ## 4. Kết quả — phối hợp Đại Vương
 
-- Mỗi lần chạy lưu riêng tại results/<run-id>/.
+- Mỗi lần chạy lưu riêng tại results/raw/<ten-khong-dau>/<run-id>/.
 - Lưu stdout.log, stderr.log và metadata.json.
 - Metadata gồm: người đo, thời điểm, môi trường, commit SHA,
   lệnh chạy, tham số, giới hạn, unit, cgroup path và trạng thái kết thúc.
