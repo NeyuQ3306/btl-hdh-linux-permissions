@@ -35,3 +35,42 @@ Xem bảng trong CONTRIBUTING.md. Không upload VM, video hoặc dữ liệu cá
 - Đã cài Python 3, Git, htop và VS Code.
 
 Môi trường đã sẵn sàng để phát triển; chưa kiểm thử demo giới hạn CPU/RAM.
+
+## Kiểm tra cấu hình giới hạn cgroups v2
+
+Chạy trong Ubuntu VM đã cài systemd, sử dụng cgroups v2
+và tài khoản có quyền sudo.
+
+Từ thư mục gốc repository:
+
+```bash
+bash scripts/common/check_limits.sh
+```
+
+Chạy bằng tài khoản thường, không thêm sudo trước lệnh trên.
+Script sẽ yêu cầu quyền sudo để tạo và dừng service.
+
+Script thực hiện:
+- Tạo service tạm thời chạy bằng tài khoản hiện tại.
+- Đặt CPUQuota=50%, MemoryMax=200M, MemorySwapMax=0.
+- Lấy đường dẫn ControlGroup thực tế từ systemd.
+- Đọc cpu.max, memory.max và memory.swap.max để đối chiếu.
+- Tự dừng service khi kết thúc.
+
+Kết quả thành công:
+
+```text
+CPU: 50000 / 100000
+RAM: 209715200 bytes
+Swap: 0 bytes
+PASS: Cấu hình CPU 50%, RAM 200 MiB, swap 0.
+```
+
+CPUQuota=50% tương ứng nửa thời gian của một CPU.
+MemoryMax=200M tương ứng 200 MiB.
+
+Bài kiểm tra này dùng sleep để xác minh cấu hình, chưa kiểm chứng
+throttling khi chạy tải CPU hoặc OOM khi vượt giới hạn RAM.
+
+Bằng chứng chạy thử được lưu tại:
+results/raw/minh-quyen/20261014-082531-check-limits/
