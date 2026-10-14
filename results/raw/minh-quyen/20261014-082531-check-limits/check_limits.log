@@ -1,0 +1,6 @@
+Running as unit: cg-demo-check-1791941136-7574.service; invocation ID: c4ce81fc184340d2b4ef6075b654edd2
+Cgroup: /system.slice/cg-demo-check-1791941136-7574.service
+CPU: 50000 / 100000
+RAM: 209715200 bytes
+Swap: 0 bytes
+PASS: Cấu hình CPU 50%, RAM 200 MiB, swap 0.
