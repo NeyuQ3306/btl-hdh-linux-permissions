@@ -1,0 +1,5 @@
+Result=oom-kill
+ExecMainCode=2
+ExecMainStatus=9
+MemoryMax=209715200
+MemorySwapMax=0

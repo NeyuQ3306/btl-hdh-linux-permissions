@@ -1,0 +1,6 @@
+2026-10-15T22:07:54+07:00
+7.0.0-38-generic
+Python 3.12.3
+systemd 255 (255.4-1ubuntu8.18)
+cgroup2fs
+cpuset cpu io memory hugetlb pids rdma misc dmem

@@ -1,0 +1,24 @@
+Oct 15 22:12:28 ubuntu-cgroups-ntp systemd[1]: Started phong-20261015-221228-memory-limited-4190.service - /usr/bin/python3 /home/nguyenthephong/BTL/btl-hdh-cgroups-v2/workloads/memory/memory_work.py --mib 400 --block-mib 10 --hold-seconds 5.
+Oct 15 22:12:28 ubuntu-cgroups-ntp python3[4212]: START pid=4212 target_mib=400
+Oct 15 22:12:28 ubuntu-cgroups-ntp python3[4212]: PROGRESS allocated_mib=10.0
+Oct 15 22:12:28 ubuntu-cgroups-ntp python3[4212]: PROGRESS allocated_mib=20.0
+Oct 15 22:12:28 ubuntu-cgroups-ntp python3[4212]: PROGRESS allocated_mib=30.0
+Oct 15 22:12:28 ubuntu-cgroups-ntp python3[4212]: PROGRESS allocated_mib=40.0
+Oct 15 22:12:28 ubuntu-cgroups-ntp python3[4212]: PROGRESS allocated_mib=50.0
+Oct 15 22:12:28 ubuntu-cgroups-ntp python3[4212]: PROGRESS allocated_mib=60.0
+Oct 15 22:12:29 ubuntu-cgroups-ntp python3[4212]: PROGRESS allocated_mib=70.0
+Oct 15 22:12:29 ubuntu-cgroups-ntp python3[4212]: PROGRESS allocated_mib=80.0
+Oct 15 22:12:29 ubuntu-cgroups-ntp python3[4212]: PROGRESS allocated_mib=90.0
+Oct 15 22:12:29 ubuntu-cgroups-ntp python3[4212]: PROGRESS allocated_mib=100.0
+Oct 15 22:12:29 ubuntu-cgroups-ntp python3[4212]: PROGRESS allocated_mib=110.0
+Oct 15 22:12:29 ubuntu-cgroups-ntp python3[4212]: PROGRESS allocated_mib=120.0
+Oct 15 22:12:29 ubuntu-cgroups-ntp python3[4212]: PROGRESS allocated_mib=130.0
+Oct 15 22:12:29 ubuntu-cgroups-ntp python3[4212]: PROGRESS allocated_mib=140.0
+Oct 15 22:12:29 ubuntu-cgroups-ntp python3[4212]: PROGRESS allocated_mib=150.0
+Oct 15 22:12:29 ubuntu-cgroups-ntp python3[4212]: PROGRESS allocated_mib=160.0
+Oct 15 22:12:30 ubuntu-cgroups-ntp python3[4212]: PROGRESS allocated_mib=170.0
+Oct 15 22:12:30 ubuntu-cgroups-ntp python3[4212]: PROGRESS allocated_mib=180.0
+Oct 15 22:12:30 ubuntu-cgroups-ntp python3[4212]: PROGRESS allocated_mib=190.0
+Oct 15 22:12:30 ubuntu-cgroups-ntp systemd[1]: phong-20261015-221228-memory-limited-4190.service: A process of this unit has been killed by the OOM killer.
+Oct 15 22:12:30 ubuntu-cgroups-ntp systemd[1]: phong-20261015-221228-memory-limited-4190.service: Main process exited, code=killed, status=9/KILL
+Oct 15 22:12:30 ubuntu-cgroups-ntp systemd[1]: phong-20261015-221228-memory-limited-4190.service: Failed with result 'oom-kill'.
