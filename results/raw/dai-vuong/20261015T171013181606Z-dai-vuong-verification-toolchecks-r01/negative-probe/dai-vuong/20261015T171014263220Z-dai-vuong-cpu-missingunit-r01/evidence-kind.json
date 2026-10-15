@@ -1,0 +1,5 @@
+{
+  "evidence_kind": "real_negative_probe",
+  "performance_result": false,
+  "note": "Actual systemd query for a deliberately nonexistent unit; no workload ran"
+}

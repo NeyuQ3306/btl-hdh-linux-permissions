@@ -1,0 +1,14 @@
+2026-10-15T17:10:13.707195Z systemd initial: active /system.slice/demo.service
+2026-10-15T17:10:13.707352Z Initial membership verified; runner must keep workload paused until ready.json
+2026-10-15T17:10:13.707575Z systemd start-before: active /system.slice/demo.service
+2026-10-15T17:10:13.713409Z read /tmp/tmp7k_2csh_/cgroup/system.slice/demo.service/cpu.max -> start.cpu.max
+2026-10-15T17:10:13.716326Z read /tmp/tmp7k_2csh_/cgroup/system.slice/demo.service/memory.max -> start.memory.max
+2026-10-15T17:10:13.716533Z read /tmp/tmp7k_2csh_/cgroup/system.slice/demo.service/memory.swap.max -> start.memory.swap.max
+2026-10-15T17:10:13.716689Z read /tmp/tmp7k_2csh_/cgroup/system.slice/demo.service/cpu.stat -> start.cpu.stat
+2026-10-15T17:10:13.716929Z systemd start-after: active /system.slice/demo.service
+2026-10-15T17:10:13.728219Z systemd end-before: active /system.slice/demo.service
+2026-10-15T17:10:13.728338Z partial: [Errno 2] No such file or directory: '/tmp/tmp7k_2csh_/cgroup/system.slice/demo.service'
+2026-10-15T17:10:13.728693Z systemd final: active /system.slice/demo.service
+2026-10-15T17:10:13.728733Z partial: Missing start/end counter usage_usec
+2026-10-15T17:10:13.728739Z partial: Missing start/end counter nr_throttled
+2026-10-15T17:10:13.728743Z partial: Missing start/end counter throttled_usec

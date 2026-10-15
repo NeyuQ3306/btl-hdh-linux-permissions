@@ -1,0 +1,17 @@
+2026-10-15T17:10:13.980687Z systemd initial: active /system.slice/demo.service
+2026-10-15T17:10:13.980860Z Initial membership verified; runner must keep workload paused until ready.json
+2026-10-15T17:10:13.982414Z systemd start-before: active /system.slice/demo.service
+2026-10-15T17:10:13.982640Z read /tmp/tmpwgvmvl8j/cgroup/system.slice/demo.service/cpu.max -> start.cpu.max
+2026-10-15T17:10:13.982695Z read /tmp/tmpwgvmvl8j/cgroup/system.slice/demo.service/memory.max -> start.memory.max
+2026-10-15T17:10:13.982745Z read /tmp/tmpwgvmvl8j/cgroup/system.slice/demo.service/memory.swap.max -> start.memory.swap.max
+2026-10-15T17:10:13.982866Z read /tmp/tmpwgvmvl8j/cgroup/system.slice/demo.service/cpu.stat -> start.cpu.stat
+2026-10-15T17:10:13.982877Z partial: Missing nr_throttled in start.cpu.stat
+2026-10-15T17:10:13.982882Z partial: Missing throttled_usec in start.cpu.stat
+2026-10-15T17:10:13.984850Z systemd start-after: active /system.slice/demo.service
+2026-10-15T17:10:13.985818Z invalid: Incomplete initial evidence; workload must remain paused
+2026-10-15T17:10:13.986045Z systemd final: active /system.slice/demo.service
+2026-10-15T17:10:13.986404Z partial: Runner did not supply workload.stdout.log
+2026-10-15T17:10:13.986431Z partial: Runner did not supply workload.stderr.log
+2026-10-15T17:10:13.986438Z partial: Missing start/end counter usage_usec
+2026-10-15T17:10:13.986442Z partial: Missing start/end counter nr_throttled
+2026-10-15T17:10:13.986445Z partial: Missing start/end counter throttled_usec

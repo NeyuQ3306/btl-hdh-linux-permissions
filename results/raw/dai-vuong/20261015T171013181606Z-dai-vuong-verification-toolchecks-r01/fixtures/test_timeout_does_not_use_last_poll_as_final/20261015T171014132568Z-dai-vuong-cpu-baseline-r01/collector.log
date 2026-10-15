@@ -1,0 +1,31 @@
+2026-10-15T17:10:14.133275Z systemd initial: active /system.slice/demo.service
+2026-10-15T17:10:14.133457Z Initial membership verified; runner must keep workload paused until ready.json
+2026-10-15T17:10:14.134194Z systemd start-before: active /system.slice/demo.service
+2026-10-15T17:10:14.134362Z read /tmp/tmp_o877dh5/cgroup/system.slice/demo.service/cpu.max -> start.cpu.max
+2026-10-15T17:10:14.134416Z read /tmp/tmp_o877dh5/cgroup/system.slice/demo.service/memory.max -> start.memory.max
+2026-10-15T17:10:14.134467Z read /tmp/tmp_o877dh5/cgroup/system.slice/demo.service/memory.swap.max -> start.memory.swap.max
+2026-10-15T17:10:14.134591Z read /tmp/tmp_o877dh5/cgroup/system.slice/demo.service/cpu.stat -> start.cpu.stat
+2026-10-15T17:10:14.135106Z systemd start-after: active /system.slice/demo.service
+2026-10-15T17:10:14.135966Z systemd poll-000001: active /system.slice/demo.service
+2026-10-15T17:10:14.137782Z systemd poll-000002: active /system.slice/demo.service
+2026-10-15T17:10:14.139732Z systemd poll-000003: active /system.slice/demo.service
+2026-10-15T17:10:14.141712Z systemd poll-000004: active /system.slice/demo.service
+2026-10-15T17:10:14.143860Z systemd poll-000005: active /system.slice/demo.service
+2026-10-15T17:10:14.145614Z systemd poll-000006: active /system.slice/demo.service
+2026-10-15T17:10:14.147159Z systemd poll-000007: active /system.slice/demo.service
+2026-10-15T17:10:14.149121Z systemd poll-000008: active /system.slice/demo.service
+2026-10-15T17:10:14.151013Z systemd poll-000009: active /system.slice/demo.service
+2026-10-15T17:10:14.153941Z systemd poll-000010: active /system.slice/demo.service
+2026-10-15T17:10:14.156221Z systemd poll-000011: active /system.slice/demo.service
+2026-10-15T17:10:14.158965Z systemd poll-000012: active /system.slice/demo.service
+2026-10-15T17:10:14.160645Z systemd poll-000013: active /system.slice/demo.service
+2026-10-15T17:10:14.162668Z systemd poll-000014: active /system.slice/demo.service
+2026-10-15T17:10:14.164244Z systemd poll-000015: active /system.slice/demo.service
+2026-10-15T17:10:14.166236Z systemd poll-000016: active /system.slice/demo.service
+2026-10-15T17:10:14.166441Z partial: Timed out waiting for finish.json; no final workload boundary
+2026-10-15T17:10:14.166618Z systemd final: active /system.slice/demo.service
+2026-10-15T17:10:14.166859Z partial: Runner did not supply workload.stdout.log
+2026-10-15T17:10:14.166879Z partial: Runner did not supply workload.stderr.log
+2026-10-15T17:10:14.166886Z partial: Missing start/end counter usage_usec
+2026-10-15T17:10:14.166891Z partial: Missing start/end counter nr_throttled
+2026-10-15T17:10:14.166894Z partial: Missing start/end counter throttled_usec

@@ -1,0 +1,27 @@
+test_collector_inside_target_is_rejected_before_ready (test_collect_metrics.CollectorTests.test_collector_inside_target_is_rejected_before_ready) ... ok
+test_cpu_delta_and_raw_evidence (test_collect_metrics.CollectorTests.test_cpu_delta_and_raw_evidence) ... ok
+test_cpu_read_permission_denied_preserves_partial_evidence (test_collect_metrics.CollectorTests.test_cpu_read_permission_denied_preserves_partial_evidence) ... ok
+test_decreased_counter_is_invalid (test_collect_metrics.CollectorTests.test_decreased_counter_is_invalid) ... ok
+test_disappeared_cgroup_preserves_start_evidence (test_collect_metrics.CollectorTests.test_disappeared_cgroup_preserves_start_evidence) ... ok
+test_existing_run_directory_is_never_overwritten (test_collect_metrics.CollectorTests.test_existing_run_directory_is_never_overwritten) ... ok
+test_file_handshake_with_separate_runner (test_collect_metrics.CollectorTests.test_file_handshake_with_separate_runner) ... ok
+test_finish_before_ready_is_rejected (test_collect_metrics.CollectorTests.test_finish_before_ready_is_rejected) ... ok
+test_limits_change_is_invalid (test_collect_metrics.CollectorTests.test_limits_change_is_invalid) ... ok
+test_malformed_cpu_counter_keeps_raw_input (test_collect_metrics.CollectorTests.test_malformed_cpu_counter_keeps_raw_input) ... ok
+test_mismatched_finish_is_invalid (test_collect_metrics.CollectorTests.test_mismatched_finish_is_invalid) ... ok
+test_missing_final_counter_is_empty_not_zero (test_collect_metrics.CollectorTests.test_missing_final_counter_is_empty_not_zero) ... ok
+test_missing_ram_current_is_empty_not_zero (test_collect_metrics.CollectorTests.test_missing_ram_current_is_empty_not_zero) ... ok
+test_missing_ram_limit_is_partial_not_a_limit_change (test_collect_metrics.CollectorTests.test_missing_ram_limit_is_partial_not_a_limit_change) ... ok
+test_missing_start_counter_never_releases_workload (test_collect_metrics.CollectorTests.test_missing_start_counter_never_releases_workload) ... ok
+test_ram_oom_delta_and_signal_are_not_success_exit (test_collect_metrics.CollectorTests.test_ram_oom_delta_and_signal_are_not_success_exit) ... ok
+test_restart_cannot_produce_a_cpu_delta (test_collect_metrics.CollectorTests.test_restart_cannot_produce_a_cpu_delta) ... ok
+test_root_cgroup_is_rejected (test_collect_metrics.CollectorTests.test_root_cgroup_is_rejected) ... ok
+test_systemd_query_error_is_logged (test_collect_metrics.CollectorTests.test_systemd_query_error_is_logged) ... ok
+test_timeout_does_not_use_last_poll_as_final (test_collect_metrics.CollectorTests.test_timeout_does_not_use_last_poll_as_final) ... ok
+test_unit_not_found_never_emits_ready (test_collect_metrics.CollectorTests.test_unit_not_found_never_emits_ready) ... ok
+test_wrong_workload_membership_is_rejected (test_collect_metrics.CollectorTests.test_wrong_workload_membership_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.603s
+
+OK

@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "python3",
+    "work.py"
+  ],
+  "workload_parameters": {},
+  "systemd_properties": {}
+}

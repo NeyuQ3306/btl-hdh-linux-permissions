@@ -1,0 +1,4 @@
+collector_pid=7534
+0::/outside
+workload_pid=123
+0::/system.slice/demo.service

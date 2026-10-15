@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "findmnt",
+    "-n",
+    "-t",
+    "cgroup2",
+    "-o",
+    "TARGET,FSROOT,FSTYPE"
+  ],
+  "returncode": 0,
+  "stdout": "/sys/fs/cgroup /      cgroup2\n",
+  "stderr": ""
+}

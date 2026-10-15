@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "ps",
+    "-p",
+    "1",
+    "-o",
+    "comm="
+  ],
+  "returncode": 0,
+  "stdout": "systemd\n",
+  "stderr": ""
+}

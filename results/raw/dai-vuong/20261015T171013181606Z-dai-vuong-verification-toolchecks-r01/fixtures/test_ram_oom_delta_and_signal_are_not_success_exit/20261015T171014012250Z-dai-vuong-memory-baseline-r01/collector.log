@@ -1,0 +1,17 @@
+2026-10-15T17:10:14.013612Z systemd initial: active /system.slice/demo.service
+2026-10-15T17:10:14.013820Z Initial membership verified; runner must keep workload paused until ready.json
+2026-10-15T17:10:14.018737Z systemd start-before: active /system.slice/demo.service
+2026-10-15T17:10:14.021220Z read /tmp/tmp0qziahfd/cgroup/system.slice/demo.service/cpu.max -> start.cpu.max
+2026-10-15T17:10:14.021295Z read /tmp/tmp0qziahfd/cgroup/system.slice/demo.service/memory.max -> start.memory.max
+2026-10-15T17:10:14.021364Z read /tmp/tmp0qziahfd/cgroup/system.slice/demo.service/memory.swap.max -> start.memory.swap.max
+2026-10-15T17:10:14.021551Z read /tmp/tmp0qziahfd/cgroup/system.slice/demo.service/memory.events -> start.memory.events
+2026-10-15T17:10:14.021606Z read /tmp/tmp0qziahfd/cgroup/system.slice/demo.service/memory.current -> start.memory.current
+2026-10-15T17:10:14.029799Z systemd start-after: active /system.slice/demo.service
+2026-10-15T17:10:14.052209Z systemd end-before: active /system.slice/demo.service
+2026-10-15T17:10:14.058735Z read /tmp/tmp0qziahfd/cgroup/system.slice/demo.service/cpu.max -> end.cpu.max
+2026-10-15T17:10:14.058827Z read /tmp/tmp0qziahfd/cgroup/system.slice/demo.service/memory.max -> end.memory.max
+2026-10-15T17:10:14.058897Z read /tmp/tmp0qziahfd/cgroup/system.slice/demo.service/memory.swap.max -> end.memory.swap.max
+2026-10-15T17:10:14.058953Z read /tmp/tmp0qziahfd/cgroup/system.slice/demo.service/memory.events -> end.memory.events
+2026-10-15T17:10:14.059004Z read /tmp/tmp0qziahfd/cgroup/system.slice/demo.service/memory.current -> end.memory.current
+2026-10-15T17:10:14.064148Z systemd end-after: active /system.slice/demo.service
+2026-10-15T17:10:14.065048Z systemd final: active /system.slice/demo.service

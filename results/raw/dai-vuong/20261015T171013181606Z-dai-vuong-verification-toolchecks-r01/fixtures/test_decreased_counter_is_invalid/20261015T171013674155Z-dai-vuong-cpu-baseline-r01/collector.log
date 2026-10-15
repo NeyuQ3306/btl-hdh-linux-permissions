@@ -1,0 +1,18 @@
+2026-10-15T17:10:13.674589Z systemd initial: active /system.slice/demo.service
+2026-10-15T17:10:13.674750Z Initial membership verified; runner must keep workload paused until ready.json
+2026-10-15T17:10:13.674924Z systemd start-before: active /system.slice/demo.service
+2026-10-15T17:10:13.681867Z read /tmp/tmpji45ctzt/cgroup/system.slice/demo.service/cpu.max -> start.cpu.max
+2026-10-15T17:10:13.681945Z read /tmp/tmpji45ctzt/cgroup/system.slice/demo.service/memory.max -> start.memory.max
+2026-10-15T17:10:13.682009Z read /tmp/tmpji45ctzt/cgroup/system.slice/demo.service/memory.swap.max -> start.memory.swap.max
+2026-10-15T17:10:13.682149Z read /tmp/tmpji45ctzt/cgroup/system.slice/demo.service/cpu.stat -> start.cpu.stat
+2026-10-15T17:10:13.682375Z systemd start-after: active /system.slice/demo.service
+2026-10-15T17:10:13.684391Z systemd end-before: active /system.slice/demo.service
+2026-10-15T17:10:13.684661Z read /tmp/tmpji45ctzt/cgroup/system.slice/demo.service/cpu.max -> end.cpu.max
+2026-10-15T17:10:13.684746Z read /tmp/tmpji45ctzt/cgroup/system.slice/demo.service/memory.max -> end.memory.max
+2026-10-15T17:10:13.684823Z read /tmp/tmpji45ctzt/cgroup/system.slice/demo.service/memory.swap.max -> end.memory.swap.max
+2026-10-15T17:10:13.684876Z read /tmp/tmpji45ctzt/cgroup/system.slice/demo.service/cpu.stat -> end.cpu.stat
+2026-10-15T17:10:13.685170Z systemd end-after: active /system.slice/demo.service
+2026-10-15T17:10:13.685492Z systemd final: active /system.slice/demo.service
+2026-10-15T17:10:13.685648Z invalid: Counter decreased: usage_usec
+2026-10-15T17:10:13.685717Z invalid: Counter decreased: nr_throttled
+2026-10-15T17:10:13.685728Z invalid: Counter decreased: throttled_usec

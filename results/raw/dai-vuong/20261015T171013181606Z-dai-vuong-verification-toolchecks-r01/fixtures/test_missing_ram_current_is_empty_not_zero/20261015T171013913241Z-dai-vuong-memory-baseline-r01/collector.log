@@ -1,0 +1,17 @@
+2026-10-15T17:10:13.913644Z systemd initial: active /system.slice/demo.service
+2026-10-15T17:10:13.913805Z Initial membership verified; runner must keep workload paused until ready.json
+2026-10-15T17:10:13.914582Z systemd start-before: active /system.slice/demo.service
+2026-10-15T17:10:13.914738Z read /tmp/tmpc12wm2ja/cgroup/system.slice/demo.service/cpu.max -> start.cpu.max
+2026-10-15T17:10:13.914794Z read /tmp/tmpc12wm2ja/cgroup/system.slice/demo.service/memory.max -> start.memory.max
+2026-10-15T17:10:13.914850Z read /tmp/tmpc12wm2ja/cgroup/system.slice/demo.service/memory.swap.max -> start.memory.swap.max
+2026-10-15T17:10:13.917113Z read /tmp/tmpc12wm2ja/cgroup/system.slice/demo.service/memory.events -> start.memory.events
+2026-10-15T17:10:13.917190Z read /tmp/tmpc12wm2ja/cgroup/system.slice/demo.service/memory.current -> start.memory.current
+2026-10-15T17:10:13.918280Z systemd start-after: active /system.slice/demo.service
+2026-10-15T17:10:13.919751Z systemd end-before: active /system.slice/demo.service
+2026-10-15T17:10:13.919935Z read /tmp/tmpc12wm2ja/cgroup/system.slice/demo.service/cpu.max -> end.cpu.max
+2026-10-15T17:10:13.919992Z read /tmp/tmpc12wm2ja/cgroup/system.slice/demo.service/memory.max -> end.memory.max
+2026-10-15T17:10:13.920048Z read /tmp/tmpc12wm2ja/cgroup/system.slice/demo.service/memory.swap.max -> end.memory.swap.max
+2026-10-15T17:10:13.920099Z read /tmp/tmpc12wm2ja/cgroup/system.slice/demo.service/memory.events -> end.memory.events
+2026-10-15T17:10:13.920128Z partial: memory.current: [Errno 2] No such file or directory: '/tmp/tmpc12wm2ja/cgroup/system.slice/demo.service/memory.current'
+2026-10-15T17:10:13.920308Z systemd end-after: active /system.slice/demo.service
+2026-10-15T17:10:13.922930Z systemd final: active /system.slice/demo.service

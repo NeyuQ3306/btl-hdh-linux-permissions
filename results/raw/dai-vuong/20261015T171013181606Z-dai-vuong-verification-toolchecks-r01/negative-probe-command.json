@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "/home/vuong/btl-hdh-cgroups-v2/tools/collect_metrics.py",
+    "--unit",
+    "cgroups-metrics-missing-4012cd1367ec4376abe8c210f6d4733d.service",
+    "--workload",
+    "cpu",
+    "--configuration",
+    "missingunit",
+    "--work-size",
+    "1",
+    "--run-spec",
+    "/home/vuong/btl-hdh-cgroups-v2/results/raw/dai-vuong/20261015T171013181606Z-dai-vuong-verification-toolchecks-r01/negative-run-spec.json",
+    "--output-root",
+    "/home/vuong/btl-hdh-cgroups-v2/results/raw/dai-vuong/20261015T171013181606Z-dai-vuong-verification-toolchecks-r01/negative-probe"
+  ],
+  "returncode": 2,
+  "stdout": "/home/vuong/btl-hdh-cgroups-v2/results/raw/dai-vuong/20261015T171013181606Z-dai-vuong-verification-toolchecks-r01/negative-probe/dai-vuong/20261015T171014263220Z-dai-vuong-cpu-missingunit-r01\n",
+  "stderr": ""
+}

@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "systemctl",
+    "show",
+    "--property=LoadState",
+    "--value",
+    "--",
+    "cgroups-metrics-missing-4012cd1367ec4376abe8c210f6d4733d.service"
+  ],
+  "returncode": 0,
+  "stdout": "not-found\n",
+  "stderr": ""
+}

@@ -1,0 +1,5 @@
+{
+  "evidence_kind": "synthetic_fixture",
+  "performance_result": false,
+  "note": "Mocked systemd/cgroup and counters; not a real CPU/RAM measurement"
+}

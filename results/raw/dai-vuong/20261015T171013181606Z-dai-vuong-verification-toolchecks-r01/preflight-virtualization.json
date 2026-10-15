@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "systemd-detect-virt"
+  ],
+  "returncode": 0,
+  "stdout": "oracle\n",
+  "stderr": ""
+}

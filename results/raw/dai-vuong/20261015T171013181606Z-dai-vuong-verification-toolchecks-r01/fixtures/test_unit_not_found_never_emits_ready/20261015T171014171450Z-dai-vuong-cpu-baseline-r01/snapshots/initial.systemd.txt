@@ -1,0 +1,11 @@
+Id=demo.service
+LoadState=not-found
+ActiveState=inactive
+SubState=running
+ControlGroup=
+MainPID=0
+InvocationID=abc
+NRestarts=0
+Result=success
+ExecMainCode=0
+ExecMainStatus=0

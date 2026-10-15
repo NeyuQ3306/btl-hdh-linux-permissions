@@ -1,0 +1,18 @@
+2026-10-15T17:10:13.815897Z systemd initial: active /system.slice/demo.service
+2026-10-15T17:10:13.816053Z Initial membership verified; runner must keep workload paused until ready.json
+2026-10-15T17:10:13.823833Z systemd start-before: active /system.slice/demo.service
+2026-10-15T17:10:13.824456Z read /tmp/tmpfphnut_e/cgroup/system.slice/demo.service/cpu.max -> start.cpu.max
+2026-10-15T17:10:13.824537Z read /tmp/tmpfphnut_e/cgroup/system.slice/demo.service/memory.max -> start.memory.max
+2026-10-15T17:10:13.824606Z read /tmp/tmpfphnut_e/cgroup/system.slice/demo.service/memory.swap.max -> start.memory.swap.max
+2026-10-15T17:10:13.824750Z read /tmp/tmpfphnut_e/cgroup/system.slice/demo.service/memory.events -> start.memory.events
+2026-10-15T17:10:13.824934Z read /tmp/tmpfphnut_e/cgroup/system.slice/demo.service/memory.current -> start.memory.current
+2026-10-15T17:10:13.825170Z systemd start-after: active /system.slice/demo.service
+2026-10-15T17:10:13.826351Z systemd end-before: active /system.slice/demo.service
+2026-10-15T17:10:13.826530Z read /tmp/tmpfphnut_e/cgroup/system.slice/demo.service/cpu.max -> end.cpu.max
+2026-10-15T17:10:13.826661Z read /tmp/tmpfphnut_e/cgroup/system.slice/demo.service/memory.max -> end.memory.max
+2026-10-15T17:10:13.826711Z read /tmp/tmpfphnut_e/cgroup/system.slice/demo.service/memory.swap.max -> end.memory.swap.max
+2026-10-15T17:10:13.826724Z invalid: Limits changed during run
+2026-10-15T17:10:13.826768Z read /tmp/tmpfphnut_e/cgroup/system.slice/demo.service/memory.events -> end.memory.events
+2026-10-15T17:10:13.826816Z read /tmp/tmpfphnut_e/cgroup/system.slice/demo.service/memory.current -> end.memory.current
+2026-10-15T17:10:13.826958Z systemd end-after: active /system.slice/demo.service
+2026-10-15T17:10:13.827230Z systemd final: active /system.slice/demo.service
