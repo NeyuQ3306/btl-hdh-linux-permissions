@@ -3,16 +3,16 @@
 Bài tập lớn Hệ điều hành — nhóm Minh Quyền, Văn Việt, Thế Phong, Đại Vương, Thế Khanh.
 
 ## Trạng thái
-Nhánh tích hợp có script kiểm tra cấu hình và điểm chạy `scripts/run_demo.sh check`.
-CPU (PR #5), RAM (PR #6) và collector (PR #7) đang ở nhánh riêng; chưa tích hợp,
-chưa nghiệm thu tuần 1 trên main. Xem đánh giá ngày 16/10 bên dưới.
-Kế hoạch: 4 tuần, demo CPU/RAM, báo cáo tối đa 10 phút.
+Nhánh Quyền đã có runner CPU/RAM nối collector theo giao diện chốt cho triển
+khai ngày 16/10/2026. Có các bản nguồn workload/collector được lấy nguyên từ
+PR #5/#6/#7 để chạy thử; chưa merge main và chưa nghiệm thu VM.
+Xem [giao diện](docs/interface.md). Kế hoạch nhóm: 4 tuần, demo tối đa 10 phút.
 
 ## Bắt đầu
 1. Đọc `CONTRIBUTING.md` và file phân công trong `docs/`.
 2. Dùng Ubuntu 24.04 LTS trong VM; cấu hình tham khảo 2 vCPU, 4 GB RAM, 25 GB đĩa.
 3. Ghi phiên bản kernel, systemd, Python; kiểm tra cgroup2fs và controller cpu/memory, quyền sudo.
-4. Quyền và Vương chốt `docs/interface.md`, `docs/data-format.md` trước khi tích hợp.
+4. Đọc quyết định giao diện trong `docs/interface.md`; CSV giữ schema v1 của Vương.
 5. Mỗi nhiệm vụ dùng một Issue và một nhánh ngắn; tạo PR vào main.
 
 ## Thí nghiệm dự kiến
@@ -20,7 +20,7 @@ Kế hoạch: 4 tuần, demo CPU/RAM, báo cáo tối đa 10 phút.
 - RAM: cấp phát/chạm/giữ khoảng 400 MiB; baseline và MemoryMax=200M, MemorySwapMax=0.
 - Lưu dữ liệu thật và commit SHA; quan sát đúng cgroup, thu bằng chứng cuối trước khi mất unit.
 
-Lệnh chạy hoàn chỉnh sẽ được bổ sung sau nghiệm thu tuần 1. Không có kết quả mô phỏng trong bộ khung này.
+Lệnh chạy bản tích hợp nằm bên dưới. Kiểm thử giả lập chỉ xác minh logic, không dùng làm kết quả thực nghiệm.
 
 ## Trách nhiệm
 Xem bảng trong CONTRIBUTING.md. Không upload VM, video hoặc dữ liệu cá nhân. Video dự phòng lưu riêng, ghi liên kết truy cập phù hợp trong docs/release.md.
@@ -77,19 +77,78 @@ throttling khi chạy tải CPU hoặc OOM khi vượt giới hạn RAM.
 Bằng chứng chạy thử được lưu tại:
 results/raw/minh-quyen/20261014-082531-check-limits/
 
-## Điểm chạy chung
+## Chạy bản tích hợp trên Ubuntu VM
+
+Cập nhật nhánh Quyền trong working tree sạch (không bỏ thay đổi chưa lưu):
 
 ```bash
+git fetch origin
+git switch feat/quyen-week1-integration
+git pull --ff-only origin feat/quyen-week1-integration
 bash scripts/run_demo.sh --help
+bash scripts/run_demo.sh cpu 50 --plan
 bash scripts/run_demo.sh check
+bash scripts/run_demo.sh cpu baseline --iterations 50000000
+bash scripts/run_demo.sh cpu 50 --iterations 50000000
+bash scripts/run_demo.sh memory baseline --mib 400
+bash scripts/run_demo.sh memory 200 --mib 400
 ```
 
-Đường dẫn script được xác định theo chính file nên gọi bằng đường dẫn tuyệt đối
-từ thư mục khác cũng được. Không truyền tham số hoặc dùng --help: mã 0;
-lệnh lạ/thừa tham số: mã 2. Lệnh check trả nguyên mã thoát của check_limits.sh.
-CPU và memory chưa được mở qua điểm chạy chung vì giao diện chưa chốt.
+Nếu pull không fast-forward được, dừng để xem lịch sử; không reset/force-push.
+Chạy bằng user thường, không sudo trước launcher; runner hỏi sudo để quản lý
+unit. Chạy lần lượt trên cùng VM, không sửa nguồn giữa các lần so sánh.
+`--operator <ten-khong-dau>` đổi người đo; `--repeat N` gắn số lần đo.
+Mặc định timeout workload 120 giây, có thể tăng đến 600 bằng `--timeout`.
 
-## Rà soát tuần 1 — 16/10/2026, giờ Việt Nam
+Mỗi lệnh CPU/RAM in thư mục kết quả mới. Thành công cần `runner-result.json`
+có validation=passed, cleanup=completed và runner_exit_code=0; metadata collector
+cần completed/complete. CPU có cpu.csv và snapshot throttling; RAM có memory.csv,
+memory.events đầu/cuối, log và finish.json. SIGKILL đơn lẻ chưa chứng minh OOM.
+Không sửa dữ liệu gốc; commit thư mục run cụ thể sau khi kiểm tra.
+
+### Kiểm tra Ctrl+C và timeout
+
+Trên VM, chạy CPU với nhiều vòng rồi nhấn Ctrl+C trong khi đang chạy:
+
+```bash
+bash scripts/run_demo.sh cpu 50 --iterations 500000000
+# Nhấn Ctrl+C, rồi đọc runner-result.json ở đường dẫn vừa in.
+# Kiểm tra thêm đúng tên unit ghi trong JSON:
+systemctl show <ten-unit-trong-json> -p LoadState -p ActiveState -p MainPID
+```
+
+Mong đợi mã 130, cleanup completed, unit không còn tiến trình.
+Thử timeout: thêm `--timeout 1` cho cùng cấu hình CPU; mong đợi lỗi/không PASS,
+cleanup completed và log giải thích. Đây là ca lỗi, không phải kết quả hiệu năng.
+
+### Kiểm thử không tạo tải
+
+```bash
+python3 -m unittest discover -s scripts/common/tests -v
+python3 -m unittest discover -s tools/tests -v
+```
+
+19 kiểm thử runner và 22 kiểm thử collector đã đạt trong môi trường giả lập.
+Các ca gồm ánh xạ tham số, lỗi collector, timeout, Ctrl+C, thứ tự dừng collector
+trước unit và không chấp nhận SIGKILL thiếu bằng chứng OOM. Chưa chạy service,
+throttling hoặc OOM thật trong môi trường phát triển hiện tại (PID 1 supervisord).
+Vương cần chạy lại các lệnh VM và review trước merge.
+
+## Nguồn tích hợp và trạng thái cần xử lý
+
+- Workload CPU nguyên nội dung PR #5 `97b051f`; RAM PR #6 `73b34f0`.
+- Collector, tests và schema nguyên nội dung PR #7 `f4ff8ab`.
+- Runner mới nằm trong scripts/common và scripts/run_demo.sh của Quyền.
+- Không gọi hai runner cũ của Việt/Phong: runner chung trực tiếp gọi workload
+  để bảo đảm đúng ready/finish và giữ cgroup qua OOM.
+- Giao diện đã chọn theo ủy quyền của Quyền; chưa ghi thay review của thành viên.
+- CPU cũ lệch hash vẫn cần Việt giải trình hoặc đo lại; log cũ không bị sửa.
+- RAM/collector cần kiểm chứng thật và Vương review; Khanh còn câu hỏi/nhật ký.
+
+## Lịch sử rà soát trước khi tích hợp — trưa 16/10/2026
+
+Phần dưới giữ lại kết quả tại thời điểm cũ để truy vết. Trạng thái hiện tại và
+lệnh chạy dùng các mục phía trên; những mô tả chưa tích hợp dưới đây là lịch sử.
 
 **Chưa đủ điều kiện chốt tuần 1.** Đối chiếu CONTRIBUTING.md và bản phân công
 docs/Phan_cong_cgroups_v2_5_thanh_vien.docx (Git blob
@@ -201,3 +260,4 @@ Nguồn: [PR #2](https://github.com/NeyuQ3306/btl-hdh-cgroups-v2/pull/2),
 [PR #5](https://github.com/NeyuQ3306/btl-hdh-cgroups-v2/pull/5),
 [PR #6](https://github.com/NeyuQ3306/btl-hdh-cgroups-v2/pull/6),
 [PR #7](https://github.com/NeyuQ3306/btl-hdh-cgroups-v2/pull/7).
+
