@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "run_id": "20261016T113747369582Z-minh-quyen-memory-mem200m-noswap-r01",
+  "operator": "minh-quyen",
+  "workload": "memory",
+  "configuration": "mem200m-noswap",
+  "repeat": 1,
+  "commit_sha": "0d5c550bd34ca70c10e4a6d530546a04b393aa8b",
+  "git_dirty": true,
+  "started_at": "2026-10-16T11:37:47.985142Z",
+  "finished_at": "2026-10-16T11:37:50.480667Z",
+  "environment": {
+    "os_release": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+    "kernel_release": "7.0.0-38-generic",
+    "systemd_version": "systemd 255 (255.4-1ubuntu8.18)",
+    "python_version": "3.12.3",
+    "vcpu_count": 1,
+    "memory_total_bytes": 4101947392,
+    "virtualization": "oracle",
+    "cgroup_fs_type": "cgroup2fs",
+    "controllers": [
+      "cpuset",
+      "cpu",
+      "io",
+      "memory",
+      "hugetlb",
+      "pids",
+      "rdma",
+      "misc",
+      "dmem"
+    ]
+  },
+  "unit": "cg-demo-memory-22f9336b89944b3ea1f0f24b04616efe.service",
+  "systemd_scope": "system",
+  "cgroup_mount": "/sys/fs/cgroup",
+  "cgroup_path": "/system.slice/cg-demo-memory-22f9336b89944b3ea1f0f24b04616efe.service",
+  "parameters": {
+    "argv": [
+      "/usr/bin/python3",
+      "/home/minh-quyen/btl-hdh-cgroups-v2/workloads/memory/memory_work.py",
+      "--mib",
+      "400",
+      "--block-mib",
+      "10",
+      "--hold-seconds",
+      "5"
+    ],
+    "workload_parameters": {
+      "mib": 400,
+      "block_mib": 10,
+      "hold_seconds": 5
+    },
+    "systemd_properties": {
+      "Type": "exec",
+      "Restart": "no",
+      "KillMode": "control-group",
+      "TimeoutStopSec": "10s",
+      "RuntimeMaxSec": "210s",
+      "OOMPolicy": "continue",
+      "OOMScoreAdjust": "-1000",
+      "CPUAccounting": "yes",
+      "CPUWeight": "100",
+      "MemoryAccounting": "yes",
+      "MemoryMax": "200M",
+      "MemorySwapMax": "0"
+    },
+    "source_sha256": {
+      "workloads/memory/memory_work.py": "e96f31f407d891799cce734117650be18beaed91b574e2263059a18d759b2f34",
+      "tools/collect_metrics.py": "ea8a780701575d064be23d9af360193c382bbf3784d8524bfa5ec6996254d556",
+      "scripts/common/run_experiment.py": "02ae4f091bb7a2d312a264a2de8d5304e54dde4e6478ec787392d2c38e05bd1a",
+      "scripts/common/hold_workload.py": "4577dc62e005b950d11cd7266de05621c3a9db38fc7c8049e68e8c52fda8d950"
+    },
+    "timeout_seconds": 130.0,
+    "sample_interval_seconds": 0.1
+  },
+  "observed_limits": {
+    "cpu_max": "max 100000",
+    "memory_max": 209715200,
+    "memory_swap_max": 0
+  },
+  "outcome": {
+    "run_status": "completed",
+    "data_status": "complete",
+    "systemd_result": "success",
+    "exec_main_code": "0",
+    "exec_main_status": "0",
+    "cleanup_status": "not_attempted"
+  },
+  "workload_result": {
+    "run_id": "20261016T113747369582Z-minh-quyen-memory-mem200m-noswap-r01",
+    "signal": 9
+  },
+  "status_observation": "unit held after workload; raw systemd status may still be active"
+}

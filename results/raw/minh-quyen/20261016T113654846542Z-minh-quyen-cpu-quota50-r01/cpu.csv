@@ -1,0 +1,2 @@
+schema_version,run_id,configuration,repeat,work_size,elapsed_seconds,usage_usec_delta,nr_throttled_delta,throttled_usec_delta,commit_sha,data_status
+1,20261016T113654846542Z-minh-quyen-cpu-quota50-r01,quota50,1,50000000,9.523607,4776868,72,3173193,0d5c550bd34ca70c10e4a6d530546a04b393aa8b,complete

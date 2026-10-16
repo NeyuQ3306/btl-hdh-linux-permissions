@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "/home/minh-quyen/btl-hdh-cgroups-v2/workloads/cpu/cpu_work.py",
+    "--iterations",
+    "50000000"
+  ],
+  "workload_parameters": {
+    "iterations": 50000000
+  },
+  "systemd_properties": {
+    "Type": "exec",
+    "Restart": "no",
+    "KillMode": "control-group",
+    "TimeoutStopSec": "10s",
+    "RuntimeMaxSec": "210s",
+    "OOMPolicy": "continue",
+    "OOMScoreAdjust": "-1000",
+    "CPUAccounting": "yes",
+    "CPUWeight": "100",
+    "MemoryAccounting": "yes",
+    "CPUQuota": "50%"
+  },
+  "source_sha256": {
+    "workloads/cpu/cpu_work.py": "27f7166c7a7f27f13b68a3a533656776c944d9985e964890343657e31e2f92cd",
+    "tools/collect_metrics.py": "ea8a780701575d064be23d9af360193c382bbf3784d8524bfa5ec6996254d556",
+    "scripts/common/run_experiment.py": "02ae4f091bb7a2d312a264a2de8d5304e54dde4e6478ec787392d2c38e05bd1a",
+    "scripts/common/hold_workload.py": "4577dc62e005b950d11cd7266de05621c3a9db38fc7c8049e68e8c52fda8d950"
+  }
+}

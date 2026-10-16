@@ -1,0 +1,4 @@
+collector_pid=28123
+0::/user.slice/user-1000.slice/user@1000.service/app.slice/snap.code.code-ee342dfb-b1d9-4884-90fa-11b2b97b7f7b.scope
+workload_pid=28121
+0::/system.slice/cg-demo-cpu-92c6338a951c44aabe6956be82f1a53c.service

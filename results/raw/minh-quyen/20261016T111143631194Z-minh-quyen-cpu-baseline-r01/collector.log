@@ -1,0 +1,20 @@
+2026-10-16T11:11:44.395271Z systemd initial: active /system.slice/cg-demo-cpu-599276fc279f4e24948483bd82e9dd58.service
+2026-10-16T11:11:44.537625Z Initial membership verified; runner must keep workload paused until ready.json
+2026-10-16T11:11:44.608042Z systemd start-before: active /system.slice/cg-demo-cpu-599276fc279f4e24948483bd82e9dd58.service
+2026-10-16T11:11:44.613909Z partial: cpu.max: [Errno 2] No such file or directory: '/sys/fs/cgroup/system.slice/cg-demo-cpu-599276fc279f4e24948483bd82e9dd58.service/cpu.max'
+2026-10-16T11:11:44.614136Z read /sys/fs/cgroup/system.slice/cg-demo-cpu-599276fc279f4e24948483bd82e9dd58.service/memory.max -> start.memory.max
+2026-10-16T11:11:44.614262Z read /sys/fs/cgroup/system.slice/cg-demo-cpu-599276fc279f4e24948483bd82e9dd58.service/memory.swap.max -> start.memory.swap.max
+2026-10-16T11:11:44.614443Z ancestor 0: /sys/fs/cgroup/system.slice/cpu.max
+2026-10-16T11:11:44.614562Z ancestor 0: /sys/fs/cgroup/system.slice/memory.max
+2026-10-16T11:11:44.614674Z ancestor 0: /sys/fs/cgroup/system.slice/memory.swap.max
+2026-10-16T11:11:44.614867Z read /sys/fs/cgroup/system.slice/cg-demo-cpu-599276fc279f4e24948483bd82e9dd58.service/cpu.stat -> start.cpu.stat
+2026-10-16T11:11:44.614903Z partial: Missing nr_throttled in start.cpu.stat
+2026-10-16T11:11:44.614912Z partial: Missing throttled_usec in start.cpu.stat
+2026-10-16T11:11:44.686108Z systemd start-after: active /system.slice/cg-demo-cpu-599276fc279f4e24948483bd82e9dd58.service
+2026-10-16T11:11:44.701518Z invalid: Incomplete initial evidence; workload must remain paused
+2026-10-16T11:11:44.745122Z systemd final: active /system.slice/cg-demo-cpu-599276fc279f4e24948483bd82e9dd58.service
+2026-10-16T11:11:44.745216Z partial: Runner did not supply workload.stdout.log
+2026-10-16T11:11:44.745249Z partial: Runner did not supply workload.stderr.log
+2026-10-16T11:11:44.745264Z partial: Missing start/end counter usage_usec
+2026-10-16T11:11:44.745271Z partial: Missing start/end counter nr_throttled
+2026-10-16T11:11:44.745277Z partial: Missing start/end counter throttled_usec

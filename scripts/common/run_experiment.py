@@ -72,7 +72,7 @@ def build_spec(args):
     properties = {'Type': 'exec', 'Restart': 'no', 'KillMode': 'control-group',
                   'TimeoutStopSec': '10s', 'RuntimeMaxSec': f'{args.timeout + 90}s',
                   'OOMPolicy': 'continue', 'OOMScoreAdjust': '-1000',
-                  'CPUAccounting': 'yes', 'MemoryAccounting': 'yes'}
+                  'CPUAccounting': 'yes', 'CPUWeight': '100', 'MemoryAccounting': 'yes'}
     if args.workload == 'cpu':
         parameters = {'iterations': args.iterations}
         command = [sys.executable, str(ROOT / 'workloads/cpu/cpu_work.py'),
