@@ -12,9 +12,14 @@ jobs:
           python3 - <<'PYCODE'
           import ast
           from pathlib import Path
-          for folder in ('workloads', 'tools'):
+          for folder in ('workloads', 'tools', 'scripts'):
               for path in Path(folder).rglob('*.py'):
                   ast.parse(path.read_text(encoding='utf-8'), filename=str(path))
           PYCODE
       - name: Check Bash syntax without running workloads
         run: find scripts -type f -name '*.sh' -exec bash -n {} +
+
+      - name: Test runner without systemd or workloads
+        run: python3 -m unittest discover -s scripts/common/tests -v
+      - name: Test collector with synthetic fixtures
+        run: python3 -m unittest discover -s tools/tests -v
