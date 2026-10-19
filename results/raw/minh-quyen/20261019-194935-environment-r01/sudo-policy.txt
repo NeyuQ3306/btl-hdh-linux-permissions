@@ -1,0 +1,3 @@
+User hdperm_alice is not allowed to run sudo on minh-quyen-VirtualBox.
+User hdperm_bob is not allowed to run sudo on minh-quyen-VirtualBox.
+User hdperm_outside is not allowed to run sudo on minh-quyen-VirtualBox.
