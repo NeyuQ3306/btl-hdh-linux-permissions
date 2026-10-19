@@ -1,12 +1,12 @@
 # Chuyển đề tài ngày 17/10/2026
 
 Nhóm chốt đề tài “Quản lý quyền truy cập và chia sẻ dữ liệu trên Linux”, kế hoạch 3 tuần.
-Tên URL repo giữ nguyên; các thư mục đang làm việc chuyển sang phân quyền.
+Tên mục tiêu từ 19/10/2026: btl-hdh-linux-permissions; thao tác đổi tên đang chờ chủ repo thực hiện. Xem docs/plan/repo-submission.md.
 
 ## Bảo toàn cgroups
 - Bản main cũ: f3c8b012e5063de3f915ef3bdc1d0d266705883b.
 - Nhánh dự phòng: archive/cgroups-integration-20261017 tại 16af1a8ad92125d9e693b6f62d813085de7d6861; chứa code tích hợp và log VM cũ.
-- Các nhánh riêng và PR cũ vẫn được giữ; không nhập PR #2–#7 vào đề tài mới. Quyền xử lý đóng PR khi nhóm bàn giao xong; không xóa nhánh.
+- PR #2–#7 đã đóng ngày 19/10/2026 và thêm tiền tố [CŨ • cgroups]. Giữ các nhánh riêng, commit và log; không nhập chúng vào đề tài mới.
 - Tài liệu cgroups đang ở main được chuyển vào archive/cgroups/main/ bằng đúng blob cũ.
 
 | PR cũ | Nhánh | Commit giữ lại |
