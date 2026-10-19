@@ -1,7 +1,7 @@
 # Chuyển đề tài ngày 17/10/2026
 
 Nhóm chốt đề tài “Quản lý quyền truy cập và chia sẻ dữ liệu trên Linux”, kế hoạch 3 tuần.
-Tên mục tiêu từ 19/10/2026: btl-hdh-linux-permissions; thao tác đổi tên đang chờ chủ repo thực hiện. Xem docs/plan/repo-submission.md.
+Đã đổi tên repo ngày 19/10/2026 thành btl-hdh-linux-permissions. Xem docs/plan/repo-submission.md.
 
 ## Bảo toàn cgroups
 - Bản main cũ: f3c8b012e5063de3f915ef3bdc1d0d266705883b.

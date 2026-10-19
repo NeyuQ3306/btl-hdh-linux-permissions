@@ -79,10 +79,10 @@ Không mở rộng ACL, SELinux/AppArmor, setuid hoặc web trong phạm vi chí
 Chưa phát hành bản demo hoàn chỉnh.
 
 ## Lịch sử và thông tin nộp
-Tên repo mục tiêu: **btl-hdh-linux-permissions**.
-Hướng dẫn đổi tên, cập nhật remote và chuẩn bị link nộp:
+Tên repo: **btl-hdh-linux-permissions**.
+Hướng dẫn cập nhật remote và chuẩn bị link nộp:
 [quản lý repo](docs/plan/repo-submission.md).
-Đổi tên vẫn cần thực hiện trong GitHub Settings hoặc GitHub CLI.
+Đã đổi tên repo ngày 19/10/2026. Link: https://github.com/NeyuQ3306/btl-hdh-linux-permissions.
 
 Đề tài trước đã dừng. PR #2–#7 đã đóng và đánh dấu cũ; nhánh/commit vẫn giữ lịch sử.
 Tài liệu tham khảo cũ nằm trong archive/cgroups/;
