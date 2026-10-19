@@ -16,7 +16,8 @@ Tên URL repo cũ được giữ để các thành viên không phải đổi re
 2. Xem [giao diện chung](docs/interface.md) và [ma trận kiểm thử](tests/manual/acceptance.md).
 3. Dùng Ubuntu trong VirtualBox; dữ liệu thí nghiệm đặt trên đĩa Linux của VM, không đặt trên thư mục chia sẻ Windows.
 4. Chạy `bash scripts/check.sh` để đọc thông tin công cụ; lệnh này không tạo user hoặc đổi quyền.
-5. Tuần 1 thực hiện thủ công theo tài liệu của Việt/Phong; tuần 2 Quyền tích hợp setup/reset/launcher.
+5. Quyền chuẩn bị theo [W1-Q: setup thủ công](scripts/common/week1-setup.md), lưu log và bàn giao; xem [tiến độ](docs/plan/w1-quyen.md).
+6. Tuần 1 thực hiện thủ công theo tài liệu của Việt/Phong; tuần 2 Quyền tích hợp setup/reset/launcher.
 
 ## Cấu trúc
 | Thư mục | Nội dung | Chủ phần |

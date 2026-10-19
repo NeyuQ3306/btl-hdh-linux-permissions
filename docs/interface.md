@@ -20,3 +20,11 @@ Chủ phần: Minh Quyền. Việt, Phong, Vương cùng xác nhận trước kh
 - `bash tests/automated/run_all.sh`: trả 0 khi tất cả kỳ vọng đúng, khác 0 nếu lỗi; ghi rõ failed case.
 Scenario script của Việt/Phong nhận môi trường theo giao diện; không tự tạo/xóa user, không tự đổi nhóm.
 Quyền duy trì helper chuyển user; Vương thống nhất capture exit code và log với các chủ scenario.
+
+## Bổ sung triển khai W1-Q ngày 19/10/2026
+- private/ nền: root:root 0755. Việt tạo secret.txt theo scenario.
+- project/ nền: root:hdperm_team 2770; shared/ nền: root:hdperm_team 0770.
+- User dùng private primary group cùng tên; Alice/Bob có supplementary group hdperm_team.
+- Shell /usr/sbin/nologin, không tạo home; thao tác qua sudo -u USER -- COMMAND.
+- Manifest thủ công: .hdperm-manifest, root:root 0600; header manual-v1, dòng group và ba dòng user với UID/GID, cuối là complete. Không source manifest như shell.
+- Hướng dẫn: [setup tuần 1](../scripts/common/week1-setup.md). Chờ VM evidence và xác nhận của Việt/Phong/Vương; không thay đổi hợp đồng các ca P/G/D.
