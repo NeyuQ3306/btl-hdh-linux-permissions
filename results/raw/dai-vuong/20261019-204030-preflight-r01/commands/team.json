@@ -1,0 +1,13 @@
+{
+  "label": "team",
+  "time": "2026-10-19T13:40:30.351584+00:00",
+  "argv": [
+    "getent",
+    "group",
+    "hdperm_team"
+  ],
+  "cwd": "/home/vuong/btl-hdh-cgroups-v2",
+  "exit_code": 2,
+  "stdout": "",
+  "stderr": ""
+}

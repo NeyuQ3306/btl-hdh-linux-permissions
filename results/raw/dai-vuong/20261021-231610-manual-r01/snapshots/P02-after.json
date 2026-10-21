@@ -1,0 +1,71 @@
+{
+  "": {
+    "exists": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0755",
+    "inode": 811736,
+    "nlink": 5
+  },
+  "private": {
+    "exists": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0755",
+    "inode": 811738,
+    "nlink": 2
+  },
+  "private/secret.txt": {
+    "exists": true,
+    "uid": 1001,
+    "gid": 1002,
+    "mode": "0600",
+    "inode": 812102,
+    "nlink": 1,
+    "sha256": "f7c2eb6290481a02af7ca2136fa2c90e12b3d1702bab5a99831c51d0fd3235df",
+    "content": "Du lieu bi mat cua Alice\n"
+  },
+  "project": {
+    "exists": true,
+    "uid": 0,
+    "gid": 1001,
+    "mode": "2770",
+    "inode": 811739,
+    "nlink": 2
+  },
+  "project/report.txt": {
+    "exists": false
+  },
+  "project/bob-new.txt": {
+    "exists": false
+  },
+  "project/bob-umask0022.txt": {
+    "exists": false
+  },
+  "shared": {
+    "exists": true,
+    "uid": 0,
+    "gid": 1001,
+    "mode": "0770",
+    "inode": 811740,
+    "nlink": 2
+  },
+  "shared/traversal": {
+    "exists": false
+  },
+  "shared/traversal/readme.txt": {
+    "exists": false
+  },
+  "shared/alice.txt": {
+    "exists": false
+  },
+  "shared/alice-renamed.txt": {
+    "exists": false
+  },
+  "shared/bob.txt": {
+    "exists": false
+  },
+  "shared/bob-renamed.txt": {
+    "exists": false
+  }
+}

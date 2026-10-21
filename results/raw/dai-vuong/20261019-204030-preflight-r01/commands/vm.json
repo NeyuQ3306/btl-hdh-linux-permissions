@@ -1,0 +1,11 @@
+{
+  "label": "vm",
+  "time": "2026-10-19T13:40:30.279175+00:00",
+  "argv": [
+    "systemd-detect-virt"
+  ],
+  "cwd": "/home/vuong/btl-hdh-cgroups-v2",
+  "exit_code": 0,
+  "stdout": "oracle\n",
+  "stderr": ""
+}

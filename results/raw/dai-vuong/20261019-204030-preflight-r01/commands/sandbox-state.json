@@ -1,0 +1,14 @@
+{
+  "label": "sandbox-state",
+  "time": "2026-10-19T13:40:30.343168+00:00",
+  "argv": [
+    "stat",
+    "-c",
+    "%u:%g:%a %n",
+    "/srv/hdh-permissions-demo"
+  ],
+  "cwd": "/home/vuong/btl-hdh-cgroups-v2",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "stat: cannot statx '/srv/hdh-permissions-demo': No such file or directory\n"
+}

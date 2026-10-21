@@ -1,0 +1,68 @@
+
+[sudo-policy]
+$ sudo -n -l
+stdout:
+
+stderr:
+sudo: a password is required
+
+exit_code=1
+
+[sudo-access]
+$ sudo -n true
+stdout:
+
+stderr:
+sudo: a password is required
+
+exit_code=1
+
+[srv-state]
+$ stat -c '%u:%g:%a %n' /srv
+stdout:
+0:0:755 /srv
+
+stderr:
+
+exit_code=0
+
+[sandbox-state]
+$ stat -c '%u:%g:%a %n' /srv/hdh-permissions-demo
+stdout:
+
+stderr:
+stat: cannot statx '/srv/hdh-permissions-demo': No such file or directory
+
+exit_code=1
+
+[team]
+$ getent group hdperm_team
+stdout:
+
+stderr:
+
+exit_code=2
+
+[alice]
+$ getent passwd hdperm_alice
+stdout:
+
+stderr:
+
+exit_code=2
+
+[bob]
+$ getent passwd hdperm_bob
+stdout:
+
+stderr:
+
+exit_code=2
+
+[outside]
+$ getent passwd hdperm_outside
+stdout:
+
+stderr:
+
+exit_code=2

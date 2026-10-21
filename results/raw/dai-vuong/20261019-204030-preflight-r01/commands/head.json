@@ -1,0 +1,13 @@
+{
+  "label": "head",
+  "time": "2026-10-19T13:40:30.241506+00:00",
+  "argv": [
+    "git",
+    "rev-parse",
+    "HEAD"
+  ],
+  "cwd": "/home/vuong/btl-hdh-cgroups-v2",
+  "exit_code": 0,
+  "stdout": "4d916432bc58f948e1053be40fbcf0246cee3ebd\n",
+  "stderr": ""
+}
