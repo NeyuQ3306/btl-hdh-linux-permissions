@@ -34,12 +34,13 @@
 
 ## 3. Môi trường và thiết kế 3 tình huống
 - **Cấu hình môi trường:**
-  - Thao tác trong thư mục sandbox phân lập trên đĩa Linux native.
+  - Thao tác trong thư mục sandbox phân lập tại `/srv/hdh-permissions-demo` trên đĩa Linux native (Ubuntu 24.04 LTS), không dùng thư mục chia sẻ Windows. Thư mục gốc này do `root` sở hữu với mode `0755` nhằm đảm bảo tính phân lập, mọi thư mục cha đều được cấu hình cho phép user thử nghiệm đi qua.
   - Khởi tạo 3 người dùng test: `hdperm_alice`, `hdperm_bob` (cùng thuộc nhóm `hdperm_team`) và `hdperm_outside` (người dùng ngoài nhóm).
+  - **Đặc tả bảo mật:** Các user thí nghiệm bị khóa mật khẩu, sử dụng shell `/usr/sbin/nologin`, không được tạo thư mục `home` và không có quyền `sudo`. Mọi thao tác kiểm chứng được điều phối an toàn thông qua lệnh `sudo -u USER -- COMMAND`.
 - **Thiết kế 3 tình huống demo (Hiện đang chạy thủ công cho Tuần 1):**
-  1. *Tình huống 1 (Tệp riêng tư):* `hdperm_alice` tạo tệp riêng tư -> `hdperm_bob` cố đọc/sửa nhưng bị từ chối (`Permission denied`) -> `hdperm_alice` thay đổi quyền (`chmod 0640`) cho phép `hdperm_bob` chỉ đọc.
-  2. *Tình huống 2 (Chia sẻ nhóm):* Cấu hình thư mục làm việc chung cho nhóm `hdperm_team`. Thử nghiệm khi không có `setgid` vs khi bật `setgid` + điều chỉnh `umask`. Khống chế người ngoài (`hdperm_outside`) bị chặn hoàn toàn.
-  3. *Tình huống 3 (Thư mục chung & Sticky bit):* Đặt mode thư mục chia sẻ ban đầu là `0770`. So sánh hành vi xóa/đổi tên tệp trước khi đặt sticky bit và sau khi nâng cấp lên mode `1770` (đã bật sticky bit) để chặn `hdperm_bob` xóa tệp của `hdperm_alice`.
+  1. *Tình huống 1 (Tệp riêng tư):* Tại thư mục `private/`, `hdperm_alice` tạo tệp `secret.txt` (mode `0600`). `hdperm_bob` cố đọc/sửa nhưng bị từ chối -> `hdperm_alice` thay đổi mode thành `0640` và cấp group `hdperm_team` để `hdperm_bob` chỉ có thể đọc.
+  2. *Tình huống 2 (Chia sẻ nhóm):* Cấu hình thư mục `project/` (`root:hdperm_team`, mode `2770`). Tệp `report.txt` (mode `0660`) cho phép Alice và Bob cùng đọc, sửa; người ngoài bị chặn. Bật `setgid` kết hợp `umask 0002` để tệp mới tự động có group-write (vì bản thân `setgid` không tự cấp quyền ghi).
+  3. *Tình huống 3 (Thư mục chung, Traversal & Sticky bit):* Tại thư mục `shared/` (`root:hdperm_team`). Ban đầu cấp mode `0770`, `hdperm_bob` xóa thành công tệp `0644` của `hdperm_alice`. Sau đó đổi mode thư mục lên `1770` (bật sticky bit) để chặn `hdperm_bob` xóa/đổi tên tệp của người khác. Bổ sung thêm ca rút quyền thực thi (`x`) của thư mục để minh họa việc mất quyền traversal.
 
 ---
 

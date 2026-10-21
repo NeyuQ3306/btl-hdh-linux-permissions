@@ -56,8 +56,8 @@
 
 ### Q7: Vì sao bài tập lớn chọn thực hiện trên đĩa Linux native thay vì sử dụng thư mục chia sẻ từ Windows (Shared Folder)?
 - **Trả lời:**
-  - Đĩa cục bộ trên Linux (định dạng `ext4`/`xfs`) hỗ trợ đầy đủ và nguyên bản chuẩn phân quyền POSIX (User/Group/Other, permission bits, `setgid`, `sticky bit`, `umask`, UID/GID).
-  - Nếu dùng thư mục chia sẻ từ Windows (như mount Samba/CIFS hoặc VirtualBox Shared Folder `vboxsf`), hệ điều hành bắt buộc phải ánh xạ (map) quyền của hệ thống tệp Windows (NTFS) sang Linux. Quá trình này sẽ làm sai lệch hoặc không hỗ trợ chính xác các tính năng đặc thù của Linux như `setgid`, `sticky bit` hay kiểm soát `umask`.
+  - Đĩa cục bộ trên Linux hỗ trợ đầy đủ chuẩn phân quyền POSIX. Ngoài ra, thư mục gốc `/srv/hdh-permissions-demo` được thiết lập do `root` sở hữu với mode `0755` để đảm bảo tính phân lập, các user thí nghiệm có thể đi qua nhưng không thể phá hoại cấu trúc thư mục cha.
+  - Nếu dùng thư mục chia sẻ từ Windows, hệ thống bắt buộc phải ánh xạ quyền (NTFS sang Linux), làm sai lệch các tính năng đặc thù như `setgid`, `sticky bit` hay `umask`.
 
 ---
 
