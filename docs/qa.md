@@ -65,11 +65,10 @@
 - **Trả lời:**
   - **Phần nhóm tự phát triển:**
     - Toàn bộ kịch bản tình huống thực nghiệm.
-    - Script khởi tạo môi trường (`scripts/setup.sh`) và khôi phục trạng thái (`scripts/reset.sh`).
-    - Script chạy tự động kịch bản demo (`run_demo.sh` và các script con).
-    - Bộ công cụ kiểm thử tự động kiểm tra mã lỗi và trạng thái tệp (`tests/automated/run_all.sh`).
-  - **An toàn của lệnh `reset`:** Lệnh `reset.sh` **KHÔNG** làm ảnh hưởng dữ liệu ngoài demo. Script được lập trình an toàn tuyệt đối:
-    - Chỉ thao tác khoanh vùng chính xác bên trong thư mục sandbox `/srv/hdh-permissions-demo`.
+    - Script khởi tạo môi trường (`scripts/setup.sh`) và khôi phục trạng thái (`scripts/reset.sh`) (đang hoàn thiện cho Tuần 2).
+    - Bộ công cụ kiểm thử tự động kiểm tra mã lỗi và trạng thái tệp.
+  - **Mức độ an toàn của lệnh `reset`:** Script được thiết kế kiểm soát chặt chẽ để không ảnh hưởng dữ liệu ngoài demo:
+    - Chỉ thao tác khoanh vùng chính xác bên trong thư mục sandbox.
     - Kiểm tra nghiêm ngặt sự tồn tại của `marker file` định danh sandbox trước khi thực thi xóa.
     - Không can thiệp vào thư mục cá nhân (`/home/*`) hay dữ liệu hệ thống thật.
     - Giữ nguyên thư mục lưu trữ log kiểm thử để phục vụ đối chiếu.

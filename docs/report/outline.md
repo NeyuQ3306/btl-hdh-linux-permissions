@@ -27,41 +27,37 @@
 - **Cơ chế mặt nạ `umask`:** Tước bỏ các bit quyền mặc định khi khởi tạo tệp/thư mục mới. Kết hợp `setgid` với `umask` thích hợp (ví dụ: `0002`) đảm bảo các thành viên trong nhóm luôn có quyền đọc/ghi (`rw-`) trên tài liệu dùng chung.
 
 ### 2.3. Cơ chế bảo vệ thư mục dùng chung (`sticky bit`)
-- **Đặc tính `sticky bit` (`chmod +t`):** Khi áp dụng cho một thư mục dùng chung (dù có quyền write `777`), người dùng chỉ có quyền xóa hoặc đổi tên tệp do chính mình sở hữu.
+- **Đặc tính `sticky bit` (`chmod +t`):** Khi áp dụng cho một thư mục dùng chung, người dùng chỉ có quyền xóa hoặc đổi tên tệp do chính mình sở hữu.
 - **Ngoại lệ:** Chỉ chủ sở hữu tệp, chủ sở hữu thư mục cha, hoặc tài khoản `root` mới có quyền xóa/đổi tên tệp của người khác.
 
 ---
 
 ## 3. Môi trường và thiết kế 3 tình huống
 - **Cấu hình môi trường:**
-  - Thao tác trong thư mục sandbox phân lập `/srv/hdh-permissions-demo` trên đĩa Linux native (ext4/xfs).
-  - Khởi tạo 3 người dùng test: `alice`, `bob` (cùng thuộc nhóm `project_team`) và `charlie` (người dùng ngoài nhóm).
-- **Thiết kế 3 tình huống demo:**
-  1. *Tình huống 1 (Tệp riêng tư):* Alice tạo tệp riêng tư -> Bob cố đọc/sửa nhưng bị từ chối (`Permission denied`) -> Alice thay đổi quyền (`chmod 0640`) cho phép Bob chỉ đọc.
-  2. *Tình huống 2 (Chia sẻ nhóm):* Cấu hình thư mục làm việc chung cho nhóm `project_team`. Thử nghiệm khi không có `setgid` vs khi bật `setgid` + điều chỉnh `umask`. Khống chế người ngoài (`charlie`) bị chặn hoàn toàn.
-  3. *Tình huống 3 (Thư mục chung & Sticky bit):* Tạo thư mục giao lưu dùng chung. So sánh hành vi xóa/đổi tên tệp trước khi đặt sticky bit (Bob xóa được tệp của Alice) và sau khi đặt sticky bit (Bob bị chặn `Operation not permitted`).
+  - Thao tác trong thư mục sandbox phân lập trên đĩa Linux native.
+  - Khởi tạo 3 người dùng test: `hdperm_alice`, `hdperm_bob` (cùng thuộc nhóm `hdperm_team`) và `hdperm_outside` (người dùng ngoài nhóm).
+- **Thiết kế 3 tình huống demo (Hiện đang chạy thủ công cho Tuần 1):**
+  1. *Tình huống 1 (Tệp riêng tư):* `hdperm_alice` tạo tệp riêng tư -> `hdperm_bob` cố đọc/sửa nhưng bị từ chối (`Permission denied`) -> `hdperm_alice` thay đổi quyền (`chmod 0640`) cho phép `hdperm_bob` chỉ đọc.
+  2. *Tình huống 2 (Chia sẻ nhóm):* Cấu hình thư mục làm việc chung cho nhóm `hdperm_team`. Thử nghiệm khi không có `setgid` vs khi bật `setgid` + điều chỉnh `umask`. Khống chế người ngoài (`hdperm_outside`) bị chặn hoàn toàn.
+  3. *Tình huống 3 (Thư mục chung & Sticky bit):* Đặt mode thư mục chia sẻ ban đầu là `0770`. So sánh hành vi xóa/đổi tên tệp trước khi đặt sticky bit và sau khi nâng cấp lên mode `1770` (đã bật sticky bit) để chặn `hdperm_bob` xóa tệp của `hdperm_alice`.
 
 ---
 
-## 4. Cách nhóm triển khai setup/reset, scenario và kiểm thử
-- **Đóng gói Script tự động:**
+## 4. Cách nhóm triển khai (Dự kiến tự động hóa vào Tuần 2)
+- Mặc dù Tuần 1 nhóm đang xác minh tính đúng đắn bằng các lệnh thủ công, thiết kế hướng tới Tuần 2 sẽ tự động hóa hoàn toàn bằng script:
   - `scripts/setup.sh`: Tạo môi trường sandbox, tạo user/group test, cấp cấu hình ban đầu.
-  - `scripts/reset.sh`: Khôi phục trạng thái ban đầu, kiểm tra marker file an toàn, không làm ảnh hưởng dữ liệu cá nhân hay xóa log.
+  - `scripts/reset.sh`: Khôi phục trạng thái ban đầu, kiểm tra marker file an toàn, không xóa log.
   - `run_demo.sh` & các script kịch bản (`demos/*/run.sh`): Tự động hóa từng tình huống demo.
-- **Quy trình kiểm thử:**
-  - Sử dụng ma trận kiểm thử (`tests/manual/acceptance.md` và `tests/automated/run_all.sh`).
-  - Đảm bảo các ca kiểm thử kiểm tra cả mã thoát (exit code), thông báo lỗi kỳ vọng và thuộc tính tệp thực tế (`stat`, `ls -l`).
+- **Quy trình kiểm thử dự kiến:** Sử dụng ma trận kiểm thử (`tests/manual/acceptance.md` và `tests/automated/run_all.sh`) để kiểm tra mã thoát (exit code), thông báo lỗi và thuộc tính tệp.
 
 ---
 
-## 5. Kết quả thực nghiệm
-- Bảng tổng hợp đối chiếu kết quả kỳ vọng (Expected) và kết quả thực tế (Actual) cho toàn bộ các ca kiểm thử (P01–P04, G01–G03, D01–D04).
-- Trích dẫn log kiểm thử thực tế có gắn mã SHA commit và chi tiết tài khoản/quyền thực thi.
-*(Lưu ý: Bảng số liệu và log chi tiết sẽ được hoàn thiện và bổ sung sau khi nghiệm thu Tuần 1–2).*
+## 5. Kết quả thực nghiệm (Đang cập nhật)
+- *(Mục này sẽ được hoàn thiện sau khi Đại Vương hoàn tất kiểm thử chéo phần của Việt và Phong, và cung cấp log/số liệu xác nhận cuối cùng cho 11 ca P/G/D).*
 
 ---
 
 ## 6. Hạn chế, bài học và kết luận
-- **Bài học đạt được:** Hiểu rõ nguyên lý hoạt động của phân quyền POSIX chuẩn, vai trò của `setgid`, `umask` và `sticky bit` trong quản trị hệ thống Linux thực tế.
-- **Hạn chế của mô hình:** Quyền chuẩn POSIX chỉ giới hạn ở 3 cấp (u/g/o). Trong môi trường doanh nghiệp phức tạp hơn, cần kết hợp thêm ACL (Access Control Lists) hoặc các hệ thống kiểm soát truy cập bắt buộc (SELinux/AppArmor).
-- **Kết luận:** Mô hình xây dựng đáp ứng đầy đủ yêu cầu bài tập lớn, cho phép thao tác diễn ra nhất quán, an toàn và dễ dàng chạy lặp lại thông qua script tự động.
+- **Bài học đạt được:** Hiểu rõ nguyên lý hoạt động của phân quyền POSIX chuẩn, vai trò của `setgid`, `umask` và `sticky bit` trong quản trị hệ thống Linux.
+- **Hạn chế của mô hình:** Quyền chuẩn POSIX chỉ giới hạn ở 3 cấp (u/g/o). Trong môi trường doanh nghiệp phức tạp hơn, cần kết hợp thêm ACL (Access Control Lists) hoặc SELinux/AppArmor.
+- **Kết luận:** Mô hình xây dựng đáp ứng đầy đủ yêu cầu bài tập lớn, cho phép thao tác diễn ra nhất quán và dễ dàng chạy lặp lại thông qua script.
