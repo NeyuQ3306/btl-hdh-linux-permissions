@@ -1,94 +1,64 @@
-# Quy tắc làm việc nhóm cgroups v2
+# Quy tắc làm việc chung – đề tài phân quyền Linux
+Áp dụng từ 17/10/2026 cho Minh Quyền, Văn Việt, Thế Phong, Đại Vương, Thế Khanh.
 
-Áp dụng cho Minh Quyền, Văn Việt, Thế Phong, Đại Vương và Thế Khanh.
-Mục tiêu là giảm xung đột và giữ main chạy được. Không có quy tắc nào bảo đảm tuyệt đối không có conflict.
+## 1. Một đầu việc, một nhánh, một người làm
+- Không push trực tiếp main, không force-push và không rewrite lịch sử.
+- Mỗi việc có mã tuần/người, phạm vi tệp, đầu vào cần nhận, đầu ra và người kiểm tra.
+- Nhánh mới: `feat/quyen-w1-env`, `feat/viet-w1-file-permissions`, `feat/phong-w1-sticky`, `test/vuong-w1-cases`, `docs/khanh-w1-outline`.
+- Dùng PR nhỏ; commit rõ mục đích; chỉ stage các tệp đã đọc diff.
+- Không tiếp tục phát triển đề tài mới trên các nhánh cgroups.
 
-## 1. Một việc một nhánh một người phụ trách
-- `main` là bản đã tích hợp. Không code hoặc push trực tiếp lên main sau khởi tạo.
-- Tạo nhánh theo nhiệm vụ: `feat/viet-cpu-baseline`, `fix/phong-memory-log`, `docs/khanh-report`.
-- Không giữ một nhánh cá nhân xuyên suốt 4 tuần. Tạo PR nhỏ, thường trong 1–2 ngày.
-- Mỗi Issue ghi người làm, người kiểm tra, tuần/hạn, tệp dự kiến sửa và tiêu chí nghiệm thu.
-- Không force-push, không rewrite lịch sử main, không commit mật khẩu/token.
-
-## 2. Phạm vi tệp
-| Người phụ trách | Tệp hoặc thư mục chính | Người kiểm tra |
+## 2. Phạm vi và review
+| Người | Tệp chính | Reviewer |
 |---|---|---|
-| Minh Quyền | README.md, cấu hình gốc, .github/, scripts/common/, scripts/run_demo.sh, docs/interface.md | Đại Vương |
-| Văn Việt | workloads/cpu/, scripts/cpu/, docs/technical/cpu.md | Minh Quyền |
-| Thế Phong | workloads/memory/, scripts/memory/, docs/technical/memory.md | Đại Vương |
-| Đại Vương | tools/, tests/manual/, results/summary/, docs/data-format.md | Việt và Phong |
-| Thế Khanh | docs/report/, docs/slides/, docs/demo-script.md, docs/qa.md, docs/release.md | Việt và Phong |
+| Quyền | README, cấu hình gốc, .github/, scripts/, docs/interface.md, docs/plan/, docs/transition.md | Vương |
+| Việt | demos/private/, demos/group-share/, docs/technical/file-and-group.md | Quyền |
+| Phong | demos/shared-dir/, docs/technical/directory-and-sticky.md | Vương |
+| Vương | tests/, results/summary/, docs/evidence-format.md | Việt và Phong |
+| Khanh | docs/report/, docs/slides/, docs/demo-script.md, docs/qa.md, docs/release.md | Việt và Phong |
+- Mỗi người chỉ thêm log trong results/raw/<ten>/<run-id>/, không sửa log người khác.
+- Sửa tệp người khác phải thống nhất chủ tệp trước; tệp dùng chung do chủ phần thực hiện.
+- Khanh là người tổng hợp bản báo cáo/slide cuối. Tài liệu phân công do Quyền quản lý.
 
-- Bảng là trách nhiệm theo thỏa thuận, chưa phải quyền GitHub cưỡng chế.
-- Muốn sửa tệp người khác: báo trên Issue, thống nhất người thực hiện và thời điểm trước.
-- Tệp chung như README, giao diện, schema chỉ người phụ trách sửa; người khác góp nội dung trong Issue/PR.
-- Thay tham số hoặc schema phải cập nhật bên gọi/bên đọc cùng đợt, được chủ các phần liên quan đồng ý.
-- Không đổi tên hàng loạt hoặc format cả repo trong PR chức năng.
-- Dữ liệu: mỗi người thêm `results/raw/<ten-khong-dau>/<run-id>/`; run-id gồm thời điểm và cấu hình/lần đo. Không ghi đè hoặc sửa log gốc.
-- Báo cáo DOCX/PPTX không merge nội dung tự động: Khanh là người xuất bản duy nhất; thành viên gửi phần kỹ thuật bằng Markdown riêng. Nếu dùng Google Docs/Slides thì ghi một liên kết nguồn chung, Khanh xuất bản chốt.
+## 3. Bàn giao và phụ thuộc
+- Mẫu: mã việc → commit/PR → tệp/log → kết quả thực tế → người nhận → điểm còn lỗi.
+- Quyền chốt tài khoản/nhóm/đường dẫn → Việt và Phong xây tình huống → Vương kiểm tra → Khanh lấy bằng chứng đã xác nhận.
+- Tuần 1 ưu tiên lệnh thủ công; tuần 2 mới đóng gói tự động; tuần 3 chốt nội dung và tổng duyệt.
+- Không đổi account, thư mục, mode hoặc tên scenario mà không cập nhật docs/interface.md và các bên sử dụng.
+- Các hạn tuần trong docs/plan/phan-cong-3-tuan.md là mốc chốt; báo sớm nếu vướng.
 
-## 3. Luồng Git hằng ngày
-Lần đầu, thay URL bên dưới bằng URL repo đã được tạo:
-```bash
-git clone <URL-REPO>
-cd btl-hdh-cgroups-v2
-git switch main
-git pull --ff-only origin main
-git switch -c feat/viet-cpu-baseline
-```
-Sau khi sửa, kiểm tra trước khi đưa lên:
-```bash
-git status
-git diff
-# Thay đường dẫn dưới bằng tệp thực sự đã sửa
-git add workloads/cpu/cpu_work.py
-git diff --cached
-git commit -m "feat(cpu): them workload co dinh"
-git push -u origin feat/viet-cpu-baseline
-```
-Không dùng `git add .` nếu chưa rà tất cả tệp mới/sửa. Tạo Pull Request, base=main và compare=nhánh công việc.
-
-Trước khi bàn giao, khi main có cập nhật (commit việc đang làm trước, không merge với thay đổi chưa lưu):
+## 4. Quy trình Git
+Trước khi tạo nhánh, commit/cất riêng thay đổi đang làm; không dùng reset --hard để dọn.
 ```bash
 git fetch origin
-git merge origin/main
-# Chạy lại phần bị ảnh hưởng rồi:
-git push
+git switch main
+git pull --ff-only origin main
+git switch -c feat/viet-w1-file-permissions
+# sửa đúng phần của mình
+git diff
+git add demos/private/ docs/technical/file-and-group.md
+git diff --cached
+git commit -m "feat: add private file demo"
+git push -u origin feat/viet-w1-file-permissions
 ```
-Không dùng pull/rebase tùy tiện trên nhánh chia sẻ. Mặc định nhóm dùng merge main vào nhánh để không cần force-push.
+Trước khi merge PR, chủ nhánh cập nhật `git merge origin/main` sau `git fetch origin`, giải quyết conflict với chủ tệp và chạy lại phần liên quan. Không chọn toàn bộ ours/theirs khi chưa đọc.
+Quyền Squash and merge sau khi reviewer xác nhận. PR của Quyền do Vương review.
+Chưa merge khi CI lỗi, thiếu log, còn conflict hoặc nhận xét chưa xử lý.
+Tài liệu không đổi hành vi cần review nội dung; PR code demo phải kiểm thử trên VM.
 
-## 4. Kiểm tra và merge
-- PR mô tả mục tiêu, Issue, tệp sửa, lệnh chạy, kết quả thật và log/ảnh cần thiết.
-- Người khác phải review và chạy phần bị ảnh hưởng trên VM. Kiểm tra cú pháp CI không thay thế chạy cgroups thật.
-- CPU: cùng khối lượng công việc, đúng quota, có throttling; RAM: hữu hạn, đúng giới hạn, bằng chứng OOM và cleanup.
-- Quyền merge từng PR bằng Squash and merge sau khi người kiểm tra xác nhận; PR của Quyền do Vương kiểm tra.
-- Sau một PR thay tệp chung, PR còn lại cập nhật main và kiểm tra lại trước khi merge.
-- Không merge khi còn conflict, CI lỗi, thiếu bằng chứng hoặc review chưa giải quyết.
-- Sau merge: chuyển main, `git pull --ff-only origin main`; tạo nhánh mới cho việc tiếp theo. Chỉ xóa nhánh cũ khi chắc chắn mọi thay đổi đã được gộp; không ép xóa khi chưa kiểm tra.
+## 5. Quy ước demo
+- Chỉ tạo tài khoản thí nghiệm có tiền tố hdperm_; không thay quyền thư mục thật của người dùng.
+- Root/sudo chỉ dùng khâu chuẩn bị; phép thử đọc/sửa/xóa chạy bằng user thường và ghi `id`.
+- Dùng `sudo -u hdperm_bob -- ...` để bắt đầu tiến trình kiểm thử mới sau khi thay nhóm; kiểm tra `id`, không dựa vào session cũ.
+- Setup/reset phải kiểm tra đường dẫn cố định, từ chối symlink/đường dẫn ngoài vùng demo, không xóa user có sẵn không do demo tạo. Có marker/manifest do root sở hữu để nhận diện dữ liệu được tạo.
+- Reset chỉ khôi phục dữ liệu demo; không xóa log. Không tự động xóa tài khoản để reset mỗi lượt.
+- Không dùng chmod -R 777 để chữa lỗi. Không thử trên /home thật, /etc hoặc thư mục Windows chia sẻ.
+- Không tắt các cơ chế bảo vệ hệ thống để làm demo chạy được; ghi nhận nếu môi trường làm kết quả khác dự kiến.
+- UTF-8, LF, Bash 2 dấu cách. Không commit mật khẩu, token, VM, video lớn hoặc dữ liệu cá nhân.
+- Trạng thái “bị từ chối đúng dự kiến” là PASS của ca kiểm thử, không phải lỗi script; phải kiểm tra cả trạng thái tệp sau thao tác.
 
-## 5. Khi có conflict
-1. Dừng và báo người phụ trách tệp; không chọn toàn bộ ours/theirs khi chưa đọc.
-2. `git status` xác định tệp xung đột; mở từng tệp, xử lý các vùng `<<<<<<<`, `=======`, `>>>>>>>` để giữ đúng ý của hai thay đổi.
-3. Chạy lại phần liên quan; `git add <tep-da-xu-ly>` rồi `git commit`, `git push`; yêu cầu review lại.
-4. Nếu chưa biết xử lý: `git merge --abort` để hủy lần merge đang diễn ra, rồi trao đổi với Quyền. Lệnh này chỉ áp dụng khi đang merge; đừng dùng reset --hard để thử sửa lỗi.
-5. Với Word/PowerPoint: giữ cả hai bản ngoài Git làm tham chiếu, giao Khanh tổng hợp thành một bản; không ghép nhị phân.
-
-## 6. Quy ước kỹ thuật và bằng chứng
-- UTF-8, LF cho code; Python 4 dấu cách, Bash 2 dấu cách. .gitattributes chuẩn hóa LF khi checkout script.
-- Chạy Bash bằng `bash <script>` nếu chưa đặt quyền executable.
-- Chỉ chạy tải và thử OOM trong VM; cleanup chỉ tác động unit/PID của demo, không kill hàng loạt.
-- Bộ thu chạy ngoài nhóm thử nghiệm. Lấy ControlGroup từ systemd, không tự đoán đường dẫn.
-- Mỗi kết quả ghi commit SHA, môi trường, tham số và mã lần chạy; không sửa số để khớp lý thuyết.
-- Không đưa .venv, cache, token, VM, video lớn vào repo; không bỏ qua toàn bộ *.log vì log nhỏ là bằng chứng.
-
-## 7. Cấu hình repo khi tạo trên GitHub
-- Đề xuất tên `btl-hdh-cgroups-v2`, visibility Private, nhánh mặc định main.
-- Mời thành viên sau khi xác minh đúng username; chưa dùng tên thật làm GitHub handle.
-- Nếu gói tài khoản hỗ trợ bảo vệ main: yêu cầu PR, ít nhất 1 approval, giải quyết conversation, bật kiểm tra `syntax`, tắt force push/xóa nhánh; bật yêu cầu nhánh cập nhật nếu phù hợp.
-- Bật kiểm tra bắt buộc sau khi workflow chạy lần đầu để chọn đúng tên check. Không ghi rằng đã bật nếu chưa kiểm tra Settings.
-- Khả năng bảo vệ private repo phụ thuộc gói GitHub. Nếu không hỗ trợ, áp dụng quy trình review thủ công; không tự đổi repo thành public. CODEOWNERS cũng không tự chặn sửa hoặc merge.
-- Chưa có username của 4 thành viên nên chưa tạo CODEOWNERS với tài khoản giả. Bổ sung sau khi xác minh.
-
-## Tham khảo
-https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
-https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts
+## 6. Bằng chứng và chốt tuần
+Ghi SHA, môi trường, user/group, mode trước/sau, lệnh, exit code, expected/actual, PASS/FAIL.
+Không ghi PASS khi chưa chạy; CI cú pháp không chứng minh quyền truy cập hoạt động đúng.
+Tuần 1: 3 tình huống thủ công. Tuần 2: setup/reset và chạy độc lập. Tuần 3: tổng duyệt và gói nộp.
+Quy tắc review được thực hiện trong nhóm; không tuyên bố GitHub đã cưỡng chế bảo vệ main nếu chưa cấu hình được.
