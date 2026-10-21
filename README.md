@@ -1,37 +1,39 @@
-# Demo cgroups v2 trên Linux
+# Quản lý quyền truy cập và chia sẻ dữ liệu trên Linux
+Bài tập lớn Hệ điều hành – Minh Quyền, Văn Việt, Thế Phong, Đại Vương, Thế Khanh.
 
-Bài tập lớn Hệ điều hành — nhóm Minh Quyền, Văn Việt, Thế Phong, Đại Vương, Thế Khanh.
+## Phạm vi đã chốt ngày 17/10/2026
+Demo tối đa 10 phút: tệp riêng tư → chia sẻ theo nhóm → thư mục dùng chung và sticky bit.
+Ba tuần: 17–23/10, 24–30/10, 31/10–06/11/2026.
+Không triển khai ACL, SELinux/AppArmor, setuid hay giao diện web trong phạm vi chính.
 
 ## Trạng thái
-Bộ khung khởi tạo; chưa có code demo và chưa kiểm thử trên Linux của nhóm.
-Kế hoạch: 4 tuần, demo CPU/RAM, báo cáo tối đa 10 phút.
+Đây là bộ khung chuyển đề tài và kế hoạch, chưa phải demo phân quyền đã hoàn thiện.
+Kết quả cgroups trước đây không phải kết quả của đề tài này.
+Tên URL repo cũ được giữ để các thành viên không phải đổi remote.
 
 ## Bắt đầu
-1. Đọc `CONTRIBUTING.md` và file phân công trong `docs/`.
-2. Dùng Ubuntu 24.04 LTS trong VM; cấu hình tham khảo 2 vCPU, 4 GB RAM, 25 GB đĩa.
-3. Ghi phiên bản kernel, systemd, Python; kiểm tra cgroup2fs và controller cpu/memory, quyền sudo.
-4. Quyền và Vương chốt `docs/interface.md`, `docs/data-format.md` trước khi tích hợp.
-5. Mỗi nhiệm vụ dùng một Issue và một nhánh ngắn; tạo PR vào main.
+1. Đọc [quy tắc](CONTRIBUTING.md), [phân công 3 tuần](docs/plan/phan-cong-3-tuan.md).
+2. Xem [giao diện chung](docs/interface.md) và [ma trận kiểm thử](tests/manual/acceptance.md).
+3. Dùng Ubuntu trong VirtualBox; dữ liệu thí nghiệm đặt trên đĩa Linux của VM, không đặt trên thư mục chia sẻ Windows.
+4. Chạy `bash scripts/check.sh` để đọc thông tin công cụ; lệnh này không tạo user hoặc đổi quyền.
+5. Tuần 1 thực hiện thủ công theo tài liệu của Việt/Phong; tuần 2 Quyền tích hợp setup/reset/launcher.
 
-## Thí nghiệm dự kiến
-- CPU: lượng việc cố định, baseline/50%/25%, ít nhất 3 lần mỗi cấu hình.
-- RAM: cấp phát/chạm/giữ khoảng 400 MiB; baseline và MemoryMax=200M, MemorySwapMax=0.
-- Lưu dữ liệu thật và commit SHA; quan sát đúng cgroup, thu bằng chứng cuối trước khi mất unit.
+## Cấu trúc
+| Thư mục | Nội dung | Chủ phần |
+|---|---|---|
+| scripts/common/, scripts/setup.sh, scripts/reset.sh, scripts/run_demo.sh | Môi trường và điều phối (cần triển khai tuần 1–2) | Quyền |
+| demos/private/, demos/group-share/ | Tệp riêng tư và chia sẻ theo nhóm | Việt |
+| demos/shared-dir/ | Quyền thư mục và sticky bit | Phong |
+| tests/manual/, tests/automated/, results/ | Kiểm thử và bằng chứng | Vương |
+| docs/technical/ | Giải thích kỹ thuật của chủ phần | Việt, Phong |
+| docs/report/, docs/slides/, docs/demo-script.md, docs/qa.md | Báo cáo và thuyết trình | Khanh |
+| docs/plan/ | Kế hoạch, bàn giao | Quyền |
+| archive/cgroups/ | Tài liệu cũ và vị trí bản code dự phòng | Chỉ tham khảo |
 
-Lệnh chạy hoàn chỉnh sẽ được bổ sung sau nghiệm thu tuần 1. Không có kết quả mô phỏng trong bộ khung này.
+## Tiêu chí kết thúc
+Các ca trong ma trận kiểm thử đạt với user thường; setup/reset chạy lại được;
+người khác chạy được theo README; 3 lần tổng duyệt không quá 10 phút;
+báo cáo, slide và log khớp cùng phiên bản code.
 
-## Trách nhiệm
-Xem bảng trong CONTRIBUTING.md. Không upload VM, video hoặc dữ liệu cá nhân. Video dự phòng lưu riêng, ghi liên kết truy cập phù hợp trong docs/release.md.
-
-## Môi trường đã xác nhận của Quyền
-
-- Máy ảo: VirtualBox.
-- Hệ điều hành: Ubuntu 24.04.5 LTS.
-- CPU: 1 vCPU.
-- RAM: 4 GB.
-- PID 1: systemd.
-- cgroups v2: đã xác nhận `/sys/fs/cgroup` có kiểu `cgroup2fs`.
-- Có các controller `cpu`, `memory` và `pids`.
-- Đã cài Python 3, Git, htop và VS Code.
-
-Môi trường đã sẵn sàng để phát triển; chưa kiểm thử demo giới hạn CPU/RAM.
+## Bản cũ
+Xem [bàn giao chuyển đề tài](docs/transition.md). Không merge PR cgroups #2–#7 vào đề tài mới.

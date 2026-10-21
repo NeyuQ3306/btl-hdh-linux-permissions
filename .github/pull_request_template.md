@@ -1,16 +1,13 @@
-## Mục tiêu và Issue
-Closes #
-
-## Tệp thay đổi
-
-## Cách kiểm tra
-- Môi trường / commit:
-- Lệnh đã chạy:
-- Kết quả mong đợi và thực tế:
-- Log / dữ liệu:
-
+## Vấn đề và mã việc
+## Thay đổi / tệp bị ảnh hưởng
+## Phụ thuộc và người cần kiểm tra
+## Kiểm thử
+- Commit, VM, user/group, case ID:
+- Lệnh, expected/actual, exit code:
+- Đường dẫn log:
 ## Checklist
-- [ ] Đã thống nhất nếu sửa tệp chung hoặc giao diện
+- [ ] Đúng phạm vi phân công / đã thống nhất sửa tệp chung
+- [ ] Không thay đổi dữ liệu ngoài sandbox demo
+- [ ] Không có mật khẩu, token, VM hoặc video lớn
 - [ ] Đã cập nhật main và kiểm tra phần bị ảnh hưởng
-- [ ] Không có token, VM, video lớn hoặc dữ liệu bị ghi đè
-- [ ] Người kiểm tra xác nhận
+- [ ] Reviewer xác nhận (code demo cần bằng chứng VM)

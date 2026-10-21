@@ -1,0 +1,20 @@
+name: Syntax check
+on: [push, pull_request]
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Python syntax without running workloads
+        run: |
+          python3 - <<'PYCODE'
+          import ast
+          from pathlib import Path
+          for folder in ('workloads', 'tools'):
+              for path in Path(folder).rglob('*.py'):
+                  ast.parse(path.read_text(encoding='utf-8'), filename=str(path))
+          PYCODE
+      - name: Check Bash syntax without running workloads
+        run: find scripts -type f -name '*.sh' -exec bash -n {} +
