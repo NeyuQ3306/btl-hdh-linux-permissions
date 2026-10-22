@@ -53,8 +53,27 @@
 
 ---
 
-## 5. Kết quả thực nghiệm (Đang cập nhật)
-- *(Mục này sẽ được hoàn thiện sau khi Đại Vương hoàn tất kiểm thử chéo phần của Việt và Phong, và cung cấp log/số liệu xác nhận cuối cùng cho 11 ca P/G/D).*
+## 5. Kết quả thực nghiệm
+
+- **Môi trường chạy thực tế:** Máy ảo Ubuntu 24.04.4 LTS (kernel 7.0.0-38-generic), chạy trên nền VirtualBox với hệ thống tệp ext4. Các thao tác đọc/ghi/tạo/xóa đều được thực thi dưới quyền người dùng demo thông qua lệnh `sudo -u` để đảm bảo tính phân lập.
+- **Tổng quan kiểm thử:** Đã hoàn tất chạy thử nghiệm độc lập 11/11 ca kiểm thử, kết quả đạt **11 PASS, 0 FAIL, 0 NOT_RUN**.
+- **Bảng đối chiếu Kỳ vọng và Thực tế (Expected/Actual):**
+
+| Mã ca | Tình huống kiểm thử (Action) | Kỳ vọng (Expected) | Kết quả thực tế (Actual) | Đánh giá |
+|---|---|---|---|---|
+| **P01** | Alice đọc và ghi tệp `secret.txt` (0600). | Cho phép | Alice đọc/ghi thành công; 0600 giữ nguyên; nội dung secret được ghi đúng. | **PASS** |
+| **P02** | Bob đọc và ghi tệp `secret.txt` (0600) của Alice. | Bị từ chối, nội dung không đổi | Bob đi qua private được nhưng đọc/ghi 0600 bị từ chối; hash/nội dung/owner/mode không đổi. | **PASS** |
+| **P03** | Bob đọc tệp `secret.txt` (0640, group `hdperm_team`). | Cho phép | Bob đọc đúng nội dung secret 0640 Alice:hdperm_team; nhóm tiến trình đúng. | **PASS** |
+| **P04** | Bob ghi tệp `secret.txt` (0640) của Alice. | Bị từ chối | Bob ghi 0640 bị từ chối; hash/nội dung/owner/mode không đổi. | **PASS** |
+| **G01** | Bob đọc và sửa `report.txt` (0660) trong thư mục nhóm (2770). | Cho phép | Bob đọc và thêm dòng báo cáo thành công; report 0660 Alice:team, project 2770. | **PASS** |
+| **G02** | Người ngoài (`hdperm_outside`) truy cập thư mục nhóm. | Bị từ chối | Outside ngoài team bị từ chối cd/đọc project; report và quyền không đổi. | **PASS** |
+| **G03** | Bob tạo tệp mới trong thư mục có umask 0002. | Tệp thuộc group `hdperm_team`, mode 0664 | Tệp mới của Bob: group team, mode 0664 với umask 0002; đối chiếu 0022 tạo 0644 cùng group. | **PASS** |
+| **D01** | Bob đọc tệp khi thư mục mất quyền `x`, sau đó khôi phục `x`. | Bị từ chối, sau đó cho phép | Cùng Bob/tệp 0644/nội dung: traversal 0760 bị chặn, 0770 đọc được; hash tệp giữ nguyên. | **PASS** |
+| **D02** | Bob xóa tệp của Alice (0644) trong thư mục `shared/` (0770). | Cho phép, tệp bị xóa | Shared 0770: Bob xóa tệp Alice 0644 có tồn tại trước; snapshot sau xác nhận absent. | **PASS** |
+| **D03** | Bob xóa và đổi tên tệp Alice trong `shared/` (1770 - Sticky bit). | Bị từ chối, tên cũ giữ nguyên | Fixture Alice được tạo lại cùng nội dung; shared 1770 chặn Bob xóa/đổi tên; tên cũ/hash giữ nguyên. | **PASS** |
+| **D04** | Bob tạo rồi xóa tệp của chính mình trong `shared/` (1770). | Cho phép | Bob tạo/đổi tên/xóa tệp của mình trong shared 1770; stat xác nhận Bob sở hữu; Alice không đổi. | **PASS** |
+
+- **Xác nhận tính toàn vẹn:** Log kiểm thử (`terminal.log`) và các trạng thái tệp (`states.txt`) được lưu trữ độc lập, gắn liền với mã băm SHA-256 (`3893958f9a9bb7d7b6703f5479afb4b0f393d8e398258cd23019ecd79265116b` cho script thực thi) nhằm bảo đảm không có sự can thiệp làm sai lệch kết quả giữa các thành viên.
 
 ---
 
