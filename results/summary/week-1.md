@@ -78,10 +78,16 @@ Không phát hiện lỗi chức năng chặn 11 ca trong lượt hoàn chỉnh;
 
 ## Bàn giao tiếp theo
 
-- W1-W đã có ma trận, helper, log độc lập và bảng kết quả; Việt/Phong còn cần review/xác nhận phần kiểm thử.
+- W1-W đã có ma trận, helper, log độc lập và bảng kết quả. Việt đã xác nhận bằng chứng P/G;
+  Phong đã xác nhận bằng chứng D và review mã helper phần D. Việt còn cần review helper chung/P-G.
 - Khanh có thể dùng bảng kết quả và bằng chứng của lượt 23:16, kèm đúng refs/dirty-state nêu trên.
-- Bản đóng gói bàn giao được đồng bộ với main; xem [HANDOFF.md](../../tests/manual/HANDOFF.md).
-  PR để draft chờ Việt/Phong review; không tự approve/merge hoặc gửi tin nhắn cho thành viên khác.
+- Commit đóng gói bằng chứng 2eceba3 dựa trên main 2d91c39; nhánh bàn giao đã tích hợp
+  main 4024f88 bằng b8ac579, giữ nguyên raw evidence/snapshot và helper đã review.
+  PR #13 đã ready, còn review helper P/G trước tích hợp; xem [HANDOFF.md](../../tests/manual/HANDOFF.md)
+  để biết các review và phạm vi kiểm tra. Việc đồng bộ không tạo thêm kết quả VM.
+- Manual group-share trên main có sửa guard e132601 sau nguồn Việt 4a56506 của lượt chạy.
+  replay_handoffs.py giữ snapshot cũ để truy vết; không dùng nó làm bằng chứng chạy nguồn main mới.
+  Chưa tuyên bố bộ 11 ca đã được chạy lại trên main sau tích hợp.
 - Trạng thái cuối: secret 0640, project 2770, shared 1770; fixture được giữ nguyên sau demo.
   Verifier **nền** yêu cầu shared 0770, nên không dùng nó sau demo sticky để suy ra ca bị lỗi.
   Lượt chạy mới cần phục hồi fixture theo giao diện, không chạy lại setup tạo user hoặc bỏ guard va chạm.

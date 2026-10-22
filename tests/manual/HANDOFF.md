@@ -25,32 +25,58 @@ nội dung/SHA-256 và trạng thái tệp trong transcript cùng 41 snapshot.
 | Việt PR #12 | `4a56506272227d3475416d0d8248981f411f9657` |
 | HEAD local | `4d916432bc58f948e1053be40fbcf0246cee3ebd`, **dirty** |
 
-Bản đóng gói được đồng bộ với main trước khi bàn giao. Không ghi ngược SHA đóng gói
+Bản đóng gói 2eceba3 được đồng bộ với main 2d91c39; nhánh bàn giao ngày 22/10 đã tích hợp
+main 4024f88 bằng merge commit b8ac579. Đây là đồng bộ mã, không phải lượt chạy VM mới. Không ghi ngược SHA đóng gói
 thành commit sạch đã chạy: metadata, replay.sh, execution-source và các hash vẫn giữ
 đúng nguồn thực nghiệm. Snapshot nguồn bàn giao trong handoffs/ là bản sao chỉ để
-truy vết; không sửa hoặc nhập thay các PR scenario đang chờ review.
-PR #8/#9 đã merge, không còn phụ thuộc chặn từ #8. PR #11/#12 vẫn là nguồn ghim
-cho kết quả; nếu hành vi/giao diện của chúng thay đổi phải kiểm tra lại ca bị ảnh hưởng.
+truy vết/replay lịch sử; giữ nguyên byte và hash, không thay thế manual hiện tại trên main.
+PR #8/#9/#11/#12 đã merge. Kết quả 11 PASS vẫn chỉ thuộc các nguồn ghim nêu trên;
+main có sửa guard group-share e132601 sau lượt chạy này. Nếu cần nghiệm thu nguồn mới,
+phải đối chiếu thay đổi và chạy lại phần bị ảnh hưởng, lưu run mới.
 
 ## Người nhận và phần cần xác nhận
 
 | Người nhận | Nội dung cần review/sử dụng | Còn thiếu |
 |---|---|---|
-| Việt | P01–P04, G01–G03; denial/hash, group kế thừa, umask 0002/0022; lệnh kiểm thử | Review và xác nhận phần kiểm thử, không chép PASS của lượt tự chạy thay kết quả Vương |
-| Phong | D01–D04; fixture tồn tại trước xóa, khôi phục D03, tên/hash sau denial, stat owner Bob giữa D04 | Review và xác nhận phần kiểm thử |
+| Việt | P01–P04, G01–G03; denial/hash, group kế thừa, umask 0002/0022; lệnh kiểm thử | Đã xác nhận bằng chứng P/G; còn review mã helper chung/P-G, không dùng PASS của lượt tự chạy thay kết quả Vương |
+| Phong | D01–D04; fixture tồn tại trước xóa, khôi phục D03, tên/hash sau denial, stat owner Bob giữa D04 | Đã xác nhận bằng chứng D và review bổ sung helper phần D ở 2eceba3; chưa phát hiện điểm chặn trong phạm vi đó |
 | Khanh | Bảng tuần 1, CSV, OS/kernel/VM, log và snapshot đọc được để đưa báo cáo/slide | Chốt nguồn với reviewer; ghi đúng SHA/dirty-state và giới hạn đã nêu |
-| Quyền | Phạm vi PR, main đã đồng bộ, bằng chứng và xác nhận reviewer | Chỉ merge sau review theo CONTRIBUTING; Codex không approve/merge thay |
+| Quyền | Phạm vi PR, main đã đồng bộ, bằng chứng và xác nhận reviewer | Chỉ tích hợp sau khi Việt hoàn tất review helper P/G, xử lý nhận xét và CI đạt theo CONTRIBUTING |
 
-PR để **draft** vì xác nhận của Việt/Phong chưa có. Không thiếu ca chạy trong lượt hoàn chỉnh;
-chưa kết luận cả nhóm đã hoàn thành tuần 1 hoặc báo cáo/slide đã chốt.
-Không gửi tin nhắn hay review GitHub thay người dùng.
+PR đã **Ready for review**; chưa đủ review để tích hợp vì Việt chưa kết luận mã helper P/G.
+Không thiếu ca chạy trong lượt hoàn chỉnh; chưa kết luận tuần 1 toàn nhóm hoặc báo cáo/slide đã chốt.
 
 ## Kiểm tra gói bàn giao
 
 - Kiểm thử helper và hồi quy sudo policy: 14 kiểm thử, không tạo user hoặc chạy scenario.
 - Kiểm tra cú pháp Python/Bash trong phạm vi CI, liên kết nội bộ và phạm vi diff.
 - Kiểm tra CSV/snapshot/hash nguồn; các SHA256SUMS được xác minh cho cả 3 run.
-- Không cần chạy lại VM sau đồng bộ chỉ bổ sung phần main đã ghim và tài liệu bàn giao;
-  không sửa hành vi đã chạy. Nếu sửa hành vi sau review thì phải kiểm tra lại.
+- Đồng bộ main lần này không sửa helper hoặc nguồn ghim đã chạy; guard mới của Việt
+  chưa được chạy lại trong bộ 11 PASS. Không dùng kiểm thử helper thay cho kiểm thử VM của nguồn mới.
 - Thuộc tính Git trong thư mục bằng chứng/snapshot chỉ tắt chuẩn hóa newline tại đó,
   để CRLF trong CSV/log giữ đúng byte đã ghi và không làm sai checksum/blob SHA khi checkout.
+
+## Review đã nhận và việc còn lại — 22/10/2026
+
+- [Việt xác nhận bằng chứng P/G](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/13#pullrequestreview-5614417983): không có điểm chặn trong 7 ca, chưa kết luận toàn bộ helper.
+- [Phong xác nhận bằng chứng D](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/13#pullrequestreview-5603371937): khớp D01–D04, giữ giới hạn nguồn/dirty-state.
+- [Phong review bổ sung mã helper phần D](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/13#pullrequestreview-5615338630): 14 kiểm thử helper đạt; không phát hiện điểm chặn trong phạm vi D. Ghi chú trạng thái draft đã được xử lý trong tài liệu bàn giao hiện tại.
+- Việt cần đọc evidence.py, fixtures.py, peer_state.py, replay_handoffs.py và các kiểm thử liên quan P/G; nêu kết luận và phạm vi trên PR #13. Không có nhận xét helper P/G cần sửa được ghi nhận tại thời điểm bàn giao.
+- Sau review, Vương xử lý lỗi nếu có; Quyền kiểm tra head/CI và tích hợp theo CONTRIBUTING. Ready không đồng nghĩa được duyệt merge.
+
+## Đối chiếu main tích hợp
+
+Đối chiếu tree với nền chung 2d91c39: main 4024f88 thay 26 tệp scenario/lý thuyết/log của Việt/Phong;
+PR W1-W thay 139 tệp trong phạm vi tests/manual, results/raw/dai-vuong, results/summary/week-1.md
+và docs/evidence-format.md. Không có đường dẫn thay đổi giao nhau; merge giữ nguyên blob hai bên.
+Hai tệp tài liệu bàn giao sống được cập nhật sau merge; raw evidence, execution-source và handoffs/ giữ nguyên.
+Manual private và shared-dir trên main khớp blob nguồn đã chạy. Group-share có bản sửa guard
+ở e132601: khi report.txt đã tồn tại phải dừng trước lệnh ghi. Regression riêng của Việt/Quyền
+được ghi ở [review #12](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/12#pullrequestreview-5614767037), không tính thành lần chạy lại 11 ca của Vương.
+
+replay_handoffs.py vẫn dùng snapshot cũ để tái hiện lượt lịch sử, kể cả guard group-share cũ;
+không dùng lệnh replay này để tuyên bố kiểm thử manual main 4024f88. Một lượt kiểm chứng main mới
+cần dùng manual mới, kiểm tra fixture và ghi nguồn/SHA/dirty-state vào run riêng.
+
+Kiểm tra bàn giao: test_helpers.py 9/9; test_peer_replay.py 5/5; Python AST/Bash syntax đạt;
+checksum cả 3 run và SHA-256 của 29 snapshot nguồn đạt. Các kiểm tra này không thực thi scenario trên VM.
