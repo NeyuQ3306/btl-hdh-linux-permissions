@@ -24,10 +24,9 @@ file=/srv/hdh-permissions-demo/project/report.txt
   exit 1
 }
 install -o hdperm_alice -g hdperm_team -m 0660 /dev/null "$file"
-ROOT
-
 sudo -u hdperm_alice -- bash -c 'printf "Bao cao cua nhom\n" > /srv/hdh-permissions-demo/project/report.txt'
 echo "fixture_write_exit=$?"
+ROOT
 ```
 
 ## 3. G01 — Bob đọc và sửa báo cáo
