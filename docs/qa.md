@@ -26,21 +26,21 @@
 ### Q3: Vì sao bắt buộc phải thử nghiệm bằng tài khoản người dùng thường (user thường) mà không dùng `root`?
 - **Trả lời:**
   - Tài khoản `root` (superuser) có đặc quyền hệ thống cao nhất, tự động bỏ qua (bypass) hầu hết các lớp kiểm tra phân quyền chuẩn (`rwx`, `umask`, `sticky bit`).
-  - Nếu thực nghiệm bằng `root`, mọi thao tác đọc, ghi, xóa luôn luôn thành công, khiến việc demo kiểm thử bị sai lệch và không phản ánh đúng cơ chế bảo mật phân quyền đối với người dùng thông thường trong thực tế.
+  - Nếu thực nghiệm bằng `root`, phần lớn các thao tác sẽ tự động thành công (tuy không phải là tất cả, ví dụ `root` vẫn bị chặn thao tác nếu tệp bị khóa thuộc tính immutable hoặc nằm trên phân vùng mount chỉ đọc). Điều này khiến việc demo kiểm thử bị sai lệch và không phản ánh đúng cơ chế bảo mật phân quyền đối với người dùng thông thường trong thực tế.
 
 ---
 
 ### Q4: Khi nào việc thay đổi nhóm (Group) của người dùng chưa có hiệu lực ngay trong phiên làm việc (session) hiện tại?
 - **Trả lời:**
   - Khi một tài khoản được thêm vào nhóm mới (ví dụ dùng lệnh `usermod -aG group user`), danh sách nhóm của phiên làm việc shell hiện tại đã được nạp sẵn tại thời điểm người dùng đăng nhập.
-  - Vì vậy, thay đổi nhóm chưa có hiệu lực ngay trong shell đang mở. Để có hiệu lực, người dùng phải đăng nhập lại (re-login), mở phiên làm việc mới, hoặc thực thi lệnh `newgrp <group_name>` / `su - <user>` để làm mới danh sách nhóm phụ trong phiên hiện tại.
+  - Vì vậy, thay đổi nhóm chưa có hiệu lực ngay trong shell đang mở. Để có hiệu lực, người dùng phải đăng nhập lại (re-login), mở phiên làm việc mới, hoặc thực thi lệnh `newgrp <group_name>`, `su - <user>` (đối với tài khoản có shell đăng nhập bình thường), hoặc sử dụng `su -s /bin/bash <user>` (đối với các tài khoản hệ thống được cấu hình shell là `nologin`) để làm mới danh sách nhóm phụ trong phiên hiện tại.
 
 ---
 
 ### Q5: Quyền `setgid` có tự động cấp quyền ghi cho nhóm (`group-write`) không? `umask` có vai trò gì trong đó?
 - **Trả lời:**
   - **`setgid` KHÔNG tự động cấp quyền ghi cho nhóm.** Khi bật `setgid` trên thư mục (`chmod g+s`), nó chỉ có tác dụng ép các tệp/thư mục con được tạo ra bên trong kế thừa **Group sở hữu** của thư mục cha.
-  - **Vai trò của `umask`:** Quyền thực tế (`mode`) của tệp mới sinh ra bị chi phối bởi giá trị `umask` của tiến trình tạo tệp. Nếu `umask` mặc định là `0022` (tước quyền write của group), tệp mới sinh ra sẽ chỉ có quyền `rw-r--r--` (group không sửa được). Do đó, cần thiết lập `umask 0002` (hoặc `0007`) để tệp sinh ra tự động có quyền `rw-rw-r--` (`group-write`).
+  - **Vai trò của `umask`:** Quyền thực tế (`mode`) của tệp mới sinh ra bị chi phối bởi giá trị `umask` của tiến trình tạo tệp. Nếu `umask` mặc định là `0022` (tước quyền write của group), tệp mới sinh ra sẽ chỉ có quyền `0644` (`rw-r--r--`, group không sửa được). Do đó, cần thiết lập `umask 0002` để tệp sinh ra tự động có quyền `0664` (`rw-rw-r--`), hoặc thiết lập `umask 0007` để tệp sinh ra có quyền `0660` (`rw-rw----`), đảm bảo nhóm có quyền ghi (`group-write`).
 
 ---
 
