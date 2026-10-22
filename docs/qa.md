@@ -18,8 +18,9 @@
 ### Q2: Người dùng không có quyền ghi (`w`) trên một tệp thì có xóa được tệp đó không? Vì sao?
 - **Trả lời:**
   - **CÓ THỂ XÓA ĐƯỢC.**
-  - **Nguyên nhân:** Thao tác xóa một tệp bản chất là chỉnh sửa danh sách liên kết tệp (directory entry) nằm trong **thư mục cha** chứa tệp đó. Do đó, quyền xóa tệp phụ thuộc hoàn toàn vào quyền ghi (`w`) và thực thi (`x`) của người dùng trên **thư mục cha**, chứ không phụ thuộc vào quyền ghi trên bản thân tệp.
-  - *(Lưu ý: Nếu tệp là read-only, lệnh `rm` sẽ đưa ra lời cảnh báo hỏi xác nhận, nhưng nếu chọn `yes`, tệp vẫn bị xóa thành công).*
+  - **Nguyên nhân:** Thao tác xóa một tệp bản chất là chỉnh sửa danh sách liên kết tệp (directory entry) nằm trong **thư mục cha** chứa tệp đó. Do đó, quyền xóa tệp phụ thuộc vào quyền ghi (`w`) và thực thi (`x`) của người dùng trên **thư mục cha**, chứ không phụ thuộc vào quyền ghi trên bản thân tệp.
+  - **Ngoại lệ:** Trong điều kiện demo thông thường, xóa tên tệp cần `w+x` trên thư mục cha, không cần `w` trên tệp; tuy nhiên, sticky bit hoặc các hạn chế hệ thống khác có thể chặn thao tác dù người dùng đã có đủ `w+x`.
+  - **Về lệnh `rm`:** Lệnh `rm` chỉ có thể hỏi xác nhận tùy thuộc vào tùy chọn và đầu vào terminal; lệnh `rm -f` có tác dụng bỏ câu hỏi xác nhận, hoàn toàn không có khả năng vượt quyền hệ thống.
 
 ---
 
@@ -46,11 +47,16 @@
 
 ### Q6: `Sticky bit` cấm điều gì? Chủ tệp, chủ thư mục và tài khoản `root` có ngoại lệ gì không?
 - **Trả lời:**
-  - **Cấm:** Ngăn cản người dùng xóa hoặc đổi tên tệp/thư mục con nằm trong thư mục chung nếu người dùng đó **không phải là chủ sở hữu (owner)** của tệp/thư mục con đó, kể cả khi thư mục chung cấp full quyền ghi cho tất cả mọi người (`777` hoặc `rwxrwxrwt`).
+  - **Cấm:** Ngăn cản người dùng xóa hoặc đổi tên tệp/thư mục con nằm trong thư mục chung nếu người dùng đó **không phải là chủ sở hữu (owner)** của tệp/thư mục con đó, kể cả khi thư mục chung cấp full quyền ghi.
   - **Các ngoại lệ (những trường hợp VẪN CÓ QUYỀN xóa/đổi tên):**
     1. Chủ sở hữu của tệp/thư mục con đó (File owner).
     2. Chủ sở hữu của thư mục cha chứa tệp (Directory owner).
     3. Tài khoản siêu quản trị `root`.
+  - **Lưu ý quan trọng về ngoại lệ:** Chủ sở hữu (owner) vẫn phải đáp ứng quyền thư mục thông thường (cần `w+x` trên thư mục cha). Sticky bit không cấp thêm quyền `w+x` và không bảo vệ nội dung tệp khi quyền của tệp cho phép ghi.
+  - **Ví dụ về mode:** 
+    - `0777` là chưa sticky.
+    - `1777` hiển thị `rwxrwxrwt`. 
+    - Demo nhóm dùng `1770`, hiển thị `drwxrwx--T`.
 
 ---
 

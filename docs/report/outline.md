@@ -28,7 +28,11 @@
 
 ### 2.3. Cơ chế bảo vệ thư mục dùng chung (`sticky bit`)
 - **Đặc tính `sticky bit` (`chmod +t`):** Khi áp dụng cho một thư mục dùng chung, người dùng chỉ có quyền xóa hoặc đổi tên tệp do chính mình sở hữu.
-- **Ngoại lệ:** Chỉ chủ sở hữu tệp, chủ sở hữu thư mục cha, hoặc tài khoản `root` mới có quyền xóa/đổi tên tệp của người khác.
+- **Ngoại lệ & Hạn chế:** Chỉ chủ sở hữu tệp, chủ sở hữu thư mục cha, hoặc tài khoản `root` mới có quyền xóa/đổi tên tệp của người khác. Tuy nhiên, chủ sở hữu tệp (owner) vẫn phải đáp ứng quyền thư mục thông thường (cần `w+x` trên thư mục cha). Sticky bit không cấp thêm quyền `w+x` và hoàn toàn không bảo vệ nội dung tệp khi quyền của tệp cho phép ghi.
+- **Ký hiệu mode & Ví dụ:**
+  - `0777` là chưa sticky.
+  - `1777` hiển thị là `drwxrwxrwt` (hoặc `rwxrwxrwt`).
+  - Demo nhóm dùng `1770`, hiển thị là `drwxrwx--T`.
 
 ---
 
@@ -56,7 +60,8 @@
 ## 5. Kết quả thực nghiệm
 
 - **Môi trường chạy thực tế:** Máy ảo Ubuntu 24.04.4 LTS (kernel 7.0.0-38-generic), chạy trên nền VirtualBox với hệ thống tệp ext4. Các thao tác đọc/ghi/tạo/xóa đều được thực thi dưới quyền người dùng demo thông qua lệnh `sudo -u` để đảm bảo tính phân lập.
-- **Tổng quan kiểm thử:** Đã hoàn tất chạy thử nghiệm độc lập 11/11 ca kiểm thử, kết quả đạt **11 PASS, 0 FAIL, 0 NOT_RUN**.
+- **Nguồn phiên bản:** Kết quả được thực hiện dựa trên các nguồn: main [`2d91c39`](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/commit/2d91c396c0ab66223d7beb37845cacc458e89130), nhánh Phong [`79c3309`](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/commit/79c33095b4e608f51cbd40ff6cab3d97b1606d2d), nhánh Việt [`4a56506`](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/commit/4a56506272227d3475416d0d8248981f411f9657) và HEAD local [`4d91643`](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/commit/4d916432bc58f948e1053be40fbcf0246cee3ebd) với working tree dirty. Đây là kết quả lượt VM do Vương thực hiện theo các manual ghim nguồn, chưa phải bằng chứng chạy lại trên main sau tích hợp.
+- **Tổng quan kiểm thử:** Đã hoàn tất chạy thử nghiệm độc lập 11/11 ca kiểm thử, kết quả đạt **11 PASS, 0 FAIL, 0 NOT_RUN** (người chạy: Đại Vương; thư mục lưu vết: [`results/raw/dai-vuong/20261021-231610-manual-r01/`](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/tree/main/results/raw/dai-vuong/20261021-231610-manual-r01); bằng chứng tại commit [`2eceba3`](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/commit/2eceba337e647582fbccd973890711f36cd43978) gồm các tệp: [`result.csv`](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/main/results/raw/dai-vuong/20261021-231610-manual-r01/result.csv), [`terminal.log`](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/main/results/raw/dai-vuong/20261021-231610-manual-r01/terminal.log), [`metadata.txt`](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/main/results/raw/dai-vuong/20261021-231610-manual-r01/metadata.txt) và [`review.json`](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/main/results/raw/dai-vuong/20261021-231610-manual-r01/review.json)).
 - **Bảng đối chiếu Kỳ vọng và Thực tế (Expected/Actual):**
 
 | Mã ca | Tình huống kiểm thử (Action) | Kỳ vọng (Expected) | Kết quả thực tế (Actual) | Đánh giá |
@@ -73,11 +78,11 @@
 | **D03** | Bob xóa và đổi tên tệp Alice trong `shared/` (1770 - Sticky bit). | Bị từ chối, tên cũ giữ nguyên | Fixture Alice được tạo lại cùng nội dung; shared 1770 chặn Bob xóa/đổi tên; tên cũ/hash giữ nguyên. | **PASS** |
 | **D04** | Bob tạo rồi xóa tệp của chính mình trong `shared/` (1770). | Cho phép | Bob tạo/đổi tên/xóa tệp của mình trong shared 1770; stat xác nhận Bob sở hữu; Alice không đổi. | **PASS** |
 
-- **Xác nhận tính toàn vẹn:** Log kiểm thử (`terminal.log`) và các trạng thái tệp (`states.txt`) được lưu trữ độc lập, gắn liền với mã băm SHA-256 (`3893958f9a9bb7d7b6703f5479afb4b0f393d8e398258cd23019ecd79265116b` cho script thực thi) nhằm bảo đảm không có sự can thiệp làm sai lệch kết quả giữa các thành viên.
+- **Xác nhận tính toàn vẹn:** Log kiểm thử (`terminal.log`) và các trạng thái tệp (`states.txt`) được lưu trữ độc lập. Mã băm `3893958f9a9bb7d7b6703f5479afb4b0f393d8e398258cd23019ecd79265116b` là SHA-256 của `replay.sh` theo metadata. SHA-256 dùng đối chiếu byte của [`replay.sh`](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/main/results/raw/dai-vuong/20261021-231610-manual-r01/replay.sh) với giá trị đã ghi trong [`metadata.txt`](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/main/results/raw/dai-vuong/20261021-231610-manual-r01/metadata.txt); không tự chứng minh nguồn đáng tin hoặc loại trừ mọi sự can thiệp vào bằng chứng.
 
 ---
 
 ## 6. Hạn chế, bài học và kết luận
 - **Bài học đạt được:** Hiểu rõ nguyên lý hoạt động của phân quyền POSIX chuẩn, vai trò của `setgid`, `umask` và `sticky bit` trong quản trị hệ thống Linux.
 - **Hạn chế của mô hình:** Quyền chuẩn POSIX chỉ giới hạn ở 3 cấp (u/g/o). Trong môi trường doanh nghiệp phức tạp hơn, cần kết hợp thêm ACL (Access Control Lists) hoặc SELinux/AppArmor.
-- **Kết luận:** Mô hình xây dựng đáp ứng đầy đủ yêu cầu bài tập lớn, cho phép thao tác diễn ra nhất quán và dễ dàng chạy lặp lại thông qua script.
+- **Kết luận:** Mô hình xây dựng đáp ứng đầy đủ yêu cầu bài tập lớn, cho phép thao tác diễn ra nhất quán. Việc dễ dàng chạy lặp lại thông qua script là mục tiêu tuần 2 chưa nghiệm thu; replay tuần 1 yêu cầu fixture vắng sẵn và không phải reset/run.sh có thể chạy lặp ngay.
