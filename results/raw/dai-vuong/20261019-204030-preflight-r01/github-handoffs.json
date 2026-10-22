@@ -1,0 +1,106 @@
+{
+  "source": "GitHub connector; read-only API responses summarized",
+  "repository": "NeyuQ3306/btl-hdh-linux-permissions",
+  "branches": [
+    {
+      "name": "archive/cgroups-integration-20261017",
+      "sha": "16af1a8ad92125d9e693b6f62d813085de7d6861"
+    },
+    {
+      "name": "chore/linux-permissions-transition",
+      "sha": "4d916432bc58f948e1053be40fbcf0246cee3ebd"
+    },
+    {
+      "name": "docs/khanh-report",
+      "sha": "bcdf89c00ff5eee24a2ff271f8fd0e14307fa86a"
+    },
+    {
+      "name": "docs/quyen-week1-interface",
+      "sha": "708bde5cc4ed5bd1a96f82a58c082104422e0fa0"
+    },
+    {
+      "name": "feat/phong-memory-baseline",
+      "sha": "73b34f0707cd996bee24ab50a9659e221460f4a7"
+    },
+    {
+      "name": "feat/quyen-w1-env",
+      "sha": "d951cc3916edc9a270960e40869e3ae54ebe301d"
+    },
+    {
+      "name": "feat/quyen-week1-integration",
+      "sha": "16af1a8ad92125d9e693b6f62d813085de7d6861"
+    },
+    {
+      "name": "feat/viet-week1-cpu",
+      "sha": "97b051fe57df451d8be5ebd700250880c89d9afa"
+    },
+    {
+      "name": "feat/vuong-week1-metrics",
+      "sha": "f4ff8aba8beff952f3b3923ab1b45708e3e4dc9b"
+    },
+    {
+      "name": "main",
+      "sha": "f3c8b012e5063de3f915ef3bdc1d0d266705883b"
+    }
+  ],
+  "pull_requests": [
+    {
+      "number": 9,
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/9",
+      "state": "open",
+      "merged_at": null,
+      "head": "d951cc3916edc9a270960e40869e3ae54ebe301d",
+      "base": "chore/linux-permissions-transition"
+    },
+    {
+      "number": 8,
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/8",
+      "state": "open",
+      "merged_at": null,
+      "head": "4d916432bc58f948e1053be40fbcf0246cee3ebd",
+      "base": "main"
+    }
+  ],
+  "handoff_paths": [
+    {
+      "path": "demos/group-share",
+      "sha": "00d79be078472c441d90096ca73b66a097fd699e"
+    },
+    {
+      "path": "demos/group-share/README.md",
+      "sha": "540df6c4dea36d865b0c7fa4d7d14968e31566aa"
+    },
+    {
+      "path": "demos/private",
+      "sha": "20c36323fe826964c4d480b5c73c36001d893d99"
+    },
+    {
+      "path": "demos/private/README.md",
+      "sha": "0971a3d019dc9f8e4db03699c62ccdcb98b7c9ec"
+    },
+    {
+      "path": "demos/shared-dir",
+      "sha": "fb14e4d9a0ad8ad993deec16614bbc28cac615ca"
+    },
+    {
+      "path": "demos/shared-dir/README.md",
+      "sha": "6b212bf00e99a2447dee174ad4b5d030dbb0689a"
+    },
+    {
+      "path": "scripts/common/verify-week1-env.sh",
+      "sha": "bb06466891779fd015a9f652b854c83ab7c92c65"
+    },
+    {
+      "path": "scripts/common/week1-setup.md",
+      "sha": "86f4a85d374dff6f8c1d62cb2fd715dc230e5564"
+    }
+  ],
+  "pr8_comments": [],
+  "pr9_comments": [],
+  "missing_published_handoffs": [
+    "demos/private/manual.md",
+    "demos/group-share/manual.md",
+    "demos/shared-dir/manual.md"
+  ],
+  "note": "Missing paths in published transition/environment trees and no W1-V/W1-P branch in the returned branch list; this does not establish whether teammates have unpublished work."
+}

@@ -1,46 +1,36 @@
 # Công việc còn lại để chốt tuần 1
-Cập nhật ngày 22/10/2026. Hạn chốt 23/10/2026.
-Đề tài: Quản lý quyền truy cập và chia sẻ dữ liệu trên Linux.
-Nguồn trạng thái: PR và review đã kiểm tra trên GitHub, không suy diễn việc local chưa push.
+Cập nhật 22/10/2026 lúc 23h. Hạn 23/10/2026. **Chưa chốt tuần 1.**
+Nguồn: PR, review, CI và bằng chứng thực tế trên GitHub.
 
-## Đã hoàn thành
-- W1-Q: môi trường, verifier và log VM đã được Vương review; PR #8/#9 đã merge.
-- W1-V: Quyền đã approve e132601 sau sửa guard ghi đè, kiểm tra mô phỏng hai nhánh và đối chiếu log bổ sung; PR #12 đã merge.
-- W1-P: Vương đã xác nhận D01–D04 PASS, không có điểm chặn ở 79c3309; PR #11 đã merge sau đồng bộ main và CI.
-- Đã có đủ ba manual trên main. Các file scenario và log gốc được giữ nguyên khi tích hợp.
-- W1-W: có bộ bằng chứng độc lập báo 11 PASS tại PR #13 (2eceba3); Việt đã đối chiếu P/G, Phong đã đối chiếu D.
-- W1-K: đã có đề cương/kịch bản/Q&A và bảng kết quả ở PR #10 (3f20f6f), chờ review.
+## Đã tích hợp
+- Quyền: #8/#9; Việt: #12 sau sửa guard e132601; Phong: #11.
+- Vương: #13 đã ready, Việt approve helper chung/P-G tại 6bd46c4; Phong xác nhận bằng chứng và helper D tại 2eceba3.
+- #13 squash merge tại `1893f8afc35288af4cc2f56a3dd5e21d5adb501e`. Các blob helper/raw không đổi khi đồng bộ main. Hai check syntax success; kiểm tra tích hợp chạy lại 9+5 kiểm thử helper đạt.
+- Không dùng kiểm thử helper hoặc CI cú pháp thay nghiệm thu VM.
 
-## Danh sách cần thực hiện theo người
-| Người | Công việc còn lại | Cần nhận từ ai | Đầu ra / người xác nhận |
-|---|---|---|---|
-| Minh Quyền | Đã hoàn tất review Việt và tích hợp hai scenario. Bàn giao bản cập nhật README/tiến độ này cho Vương review; sau khi #10/#13 đủ review thì tích hợp, kiểm tra diff/CI và chốt biên bản. | Vương review tài liệu Quyền; Việt/Phong review #10/#13 | PR cập nhật tiến độ; cuối cùng main và biên bản chốt tuần. Không tự duyệt PR của mình. |
-| Văn Việt | Rà phần helper chung/P-G của PR #13, nêu rõ phạm vi và kết luận; review phần quyền tệp/nhóm/setgid/umask trên PR #10. Nếu bản tích hợp có thay đổi hành vi thì phối hợp chạy lại phần bị ảnh hưởng. | Mã helper Vương; tài liệu Khanh; main đã tích hợp | Nhận xét review nêu lỗi hoặc xác nhận; phản hồi cho Vương/Khanh. Phần sửa lỗi report.txt đã xong. |
-| Thế Phong | Rà phần helper chung/D của PR #13 trong phạm vi phù hợp; review phần traversal, sticky, xóa/đổi tên và ngoại lệ trên PR #10. | Mã helper Vương; tài liệu Khanh | Nhận xét review, phản hồi cho Vương/Khanh. Manual/log D01–D04 đã được tích hợp. |
-| Đại Vương | Xử lý nhận xét helper, cập nhật mô tả PR #13 hết mâu thuẫn chờ xác nhận; chỉ chuyển ready khi đủ review. Review bản cập nhật README/tiến độ của Quyền. Đối chiếu bản main cuối với nguồn đã chạy; chạy lại phần bị ảnh hưởng và lưu run mới nếu cần. | Review Việt/Phong và main tích hợp | #13 sẵn sàng tích hợp; review tài liệu Quyền; kết luận rõ nguồn/SHA được nghiệm thu. |
-| Thế Khanh | Thêm link tới PR #13/bảng/log/metadata nguồn, ghi rõ refs và dirty-state lúc chạy. Xử lý review Việt/Phong; diễn đạt Q&A chính xác, dùng sudo -u theo interface. Cập nhật tài liệu khi các PR được tích hợp. | Bằng chứng Vương; review Việt/Phong | PR #10 được duyệt; đề cương/kịch bản/Q&A khớp cùng phiên bản và bằng chứng. |
+## Việc còn lại từng người
+| Người | Việc cần hoàn thành | Đầu ra / xác nhận |
+|---|---|---|
+| Minh Quyền | Đã tích hợp #13 và sửa trạng thái lỗi thời trong #14 theo Request changes của Vương; đồng bộ main vào nhánh bàn giao. Tích hợp #14/#10 sau đủ review, kiểm tra bản cuối và cập nhật biên bản khi đủ điều kiện. | #14 cần Vương review lại; chưa tự duyệt. |
+| Văn Việt | Review kỹ thuật P/G, setgid/umask trong #10 sau khi Khanh sửa; phối hợp Vương kiểm tra phần guard group-share mới trên bản tích hợp. | Review #10 đúng phạm vi; nguồn/lệnh/log rõ ràng. Review helper #13 đã xong. |
+| Thế Phong | Kiểm tra lại #10 sau khi Khanh xử lý sáu nhận xét ở review 3f20f6f. | Xác nhận nội dung D/traversal/sticky và nguồn bằng chứng. Review helper D #13 đã xong. |
+| Đại Vương | Review lại #14 đã sửa; đối chiếu main cuối với nguồn đã chạy, kiểm chứng phần bị ảnh hưởng trên VM và ghi kết luận bản tích hợp. | SHA/dirty-state, lệnh, expected/actual, log/run mới nếu chạy; không gán 11 PASS cũ cho main mới. |
+| Thế Khanh | Sửa #10 theo review Phong; bổ sung nguồn ghim/dirty-state; nhận review Việt/Phong. | Đề cương, kịch bản, Q&A đúng kỹ thuật và khớp bằng chứng. |
 
-## Điểm cần lưu ý khi review tài liệu Khanh
-- Hash hỗ trợ đối chiếu tính toàn vẹn; không tự chứng minh chưa từng có sửa đổi hoặc đã được nghiệm thu.
-- Các thao tác trong project/private phải khớp ownership: private thuộc root:root 0755,
-  fixture secret.txt do quản trị chuẩn bị và giao Alice, không bảo Alice tự tạo tệp trong private.
-- Umask là mặt nạ lúc tạo, áp dụng cả khi root tạo tệp; tránh nói root bỏ qua umask.
-- Quyền xóa cần w+x và các điều kiện như sticky/đặc quyền, không mô tả phụ thuộc “hoàn toàn” vào w+x.
-- Dùng sudo -u USER -- COMMAND cho tài khoản demo khóa mật khẩu/nologin.
-- setup/reset/launcher tự động là đầu ra tuần 2; chỉ trình bày như kế hoạch khi chưa triển khai.
-- Ghi rõ kết quả 11 PASS của Vương được chạy từ nguồn ghim, không gán hồi tố cho commit main tích hợp.
+## Các điểm đang chặn PR #10
+Theo [review Phong](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/10):
+1. Gắn người chạy, run và link result.csv/terminal.log/metadata/review.json tại nguồn đóng gói 2eceba3 ngay cạnh bảng 11 PASS.
+2. SHA-256 chỉ đối chiếu byte với metadata, không chứng minh nguồn đáng tin hoặc loại trừ mọi can thiệp.
+3. Xóa tên tệp cần w+x thư mục cha trong điều kiện thông thường; sticky và hạn chế hệ thống có thể chặn. rm -f không vượt quyền.
+4. Sticky không cấp w+x, không bảo vệ nội dung khi tệp cho ghi. 0777 chưa sticky, 1777 là rwxrwxrwt; demo 1770 là drwxrwx--T.
+5. D01: shared/traversal 0760 -> 0770, cùng tệp 0644; khôi phục x trước D02 -> D03 -> D04.
+6. Chạy lặp qua setup/reset là mục tiêu tuần 2; replay lịch sử tuần 1 cần fixture vắng sẵn.
 
-## Thứ tự chốt còn lại
-1. Việt/Phong review #10 và phần helper #13; Khanh/Vương sửa nếu có nhận xét.
-2. Vương review tài liệu tiến độ của Quyền; chuyển #13 khỏi draft khi sẵn sàng.
-3. Quyền tích hợp những PR đã được duyệt, cập nhật main vào nhánh có thay đổi nền trước merge.
-4. Vương đối chiếu bản cuối và kiểm chứng lại ca bị ảnh hưởng; ghi SHA, lệnh và log mới nếu chạy.
-5. Cả nhóm xác nhận biên bản: ba tình huống thủ công, 11 ca có bằng chứng, tài liệu khớp, không còn lỗi chặn.
+## Nguồn bằng chứng và điều kiện chốt
+Bộ 11 PASS của Vương thuộc run `20261021-231610-manual-r01`:
+W1-Q 2d91c39, manual Việt 4a56506, Phong 79c3309; HEAD local 4d91643 **dirty**.
+2eceba3 là commit đóng gói; 1893f8a là commit tích hợp, đều không phải SHA sạch đã chạy hồi tố.
+Guard group-share e132601 có regression riêng; replay_handoffs.py vẫn dùng snapshot lịch sử.
 
-## Giới hạn bằng chứng hiện tại
-- Bộ 11 PASS của Vương chạy HEAD local 4d91643 có working tree dirty, nguồn W1-Q main 2d91c39,
-  manual Phong 79c3309 và manual Việt 4a56506; snapshot nguồn/hash được lưu tại PR #13.
-- Việt sửa guard ở e132601 và bổ sung lượt 20261022-195644-fixture-guard-r01.
-  Quyền đã mô phỏng kiểm tra nhánh existing/absent; đây không phải lần chạy VM toàn bộ.
-- Chưa tuyên bố 11 ca đã được chạy lại trên main sau tích hợp.
-- Chưa chốt tuần 1 toàn nhóm. Tuần 2 chưa cần hoàn thành trong mốc tuần 1.
+Chỉ chốt khi #10/#14 đủ review và tích hợp, ba tình huống/11 ca có bằng chứng hợp lệ,
+tài liệu khớp nguồn và Vương xác nhận bản tích hợp cuối. Setup/reset/launcher tự động là tuần 2.

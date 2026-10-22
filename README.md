@@ -13,8 +13,8 @@ thư mục dùng chung. Phần trình bày tập trung vào thao tác thật và
 | Môi trường W1-Q | Verifier exit 0 trên VM Quyền; Vương review; PR #8/#9 đã merge |
 | Tệp riêng tư và chia sẻ nhóm | PR #12 đã merge sau Quyền approve e132601; guard tránh ghi đè đã sửa |
 | Quyền thư mục và sticky | PR #11 đã merge; Vương xác nhận D01–D04 PASS theo nguồn 79c3309 |
-| Kiểm thử độc lập | PR #13 báo 11 PASS / 0 FAIL, Việt/Phong đã đối chiếu kết quả theo phần; còn draft và review helper |
-| Báo cáo, kịch bản, Q&A | PR #10 đã cập nhật, đang chờ Việt/Phong review và bổ sung nguồn bằng chứng |
+| Kiểm thử độc lập | PR #13 đã đủ review bằng chứng/helper theo phần và merge tại 1893f8a; 11 PASS thuộc nguồn ghim, chưa xác nhận main tích hợp |
+| Báo cáo, kịch bản, Q&A | PR #10 còn nhận xét kỹ thuật của Phong tại 3f20f6f; Khanh sửa, Việt/Phong review lại |
 
 [Việc còn lại của từng thành viên](docs/plan/cong-viec-con-lai-tuan-1.md).
 Bộ 11 PASS nằm tại [PR #13](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/13),

@@ -1,0 +1,5 @@
+case_id,actor,action,expected,actual,exit_code,status,evidence_path
+P01,hdperm_alice,read/write secret 0600,read/write allowed,read=0; write=0,0;0,PASS,results/raw/van-viet/20261021-200856-private-r01/terminal.log
+P02,hdperm_bob,read/write secret 0600,both denied; content unchanged,read=1; write=1; hash unchanged,1;1,PASS,results/raw/van-viet/20261021-200856-private-r01/terminal.log
+P03,hdperm_bob,read secret 0640,read allowed,read=0; user confirmed,0,PASS,results/raw/van-viet/20261021-200856-private-r01/terminal.log
+P04,hdperm_bob,write secret 0640,write denied; content unchanged,write=1; hash unchanged,1,PASS,results/raw/van-viet/20261021-200856-private-r01/terminal.log

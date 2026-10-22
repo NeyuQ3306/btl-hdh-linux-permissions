@@ -1,5 +1,5 @@
 # W1-Q — Theo dõi phần Minh Quyền
-Cập nhật 22/10/2026 sau review và tích hợp W1-V/W1-P.
+Cập nhật 22/10/2026 lúc 23h sau review và tích hợp W1-V/W1-P/W1-W.
 Reviewer: Đại Vương. Hạn: 23/10/2026.
 
 | Hạng mục | Trạng thái | Bằng chứng / việc tiếp |
@@ -11,7 +11,7 @@ Reviewer: Đại Vương. Hạn: 23/10/2026.
 | Quyền sudo | ĐẠT trên VM | sudo-policy.txt: cả ba không được chạy sudo |
 | Bàn giao môi trường | Đã có bộ bằng chứng để bàn giao | Đã có log scenario Việt/Phong, kiểm thử Vương và tài liệu môi trường Khanh |
 | Nghiệm thu môi trường W1-Q | ĐÃ REVIEW VÀ MERGE | Vương approve #8/#9; main tích hợp 2d91c39 |
-| Review/tích hợp tuần 1 | Đã review và merge #12/#11 | Còn #10/#13 chờ đủ review; xem danh sách công việc còn lại |
+| Review/tích hợp tuần 1 | Đã review Việt và tích hợp #12/#11/#13 | Còn #10 chờ sửa/review; #14 đã sửa theo Vương, cần review lại; xem danh sách công việc còn lại |
 
 ## Bằng chứng
 [Run environment-r01](../../results/raw/minh-quyen/20261019-194935-environment-r01/):
@@ -37,7 +37,9 @@ Chưa chạy các ca P01–P04/G01–G03/D01–D04; không suy ra PASS từ ki�
 
 PR #8/#9 đã merge ngày 21/10. Quyền approve e132601 và merge #12 ngày 22/10;
 đã tích hợp #11 dựa trên xác nhận của Vương. Không coi việc tích hợp là chạy lại VM.
-Tài liệu tiến độ mới cần Vương review theo CONTRIBUTING.
+PR #13 đã tích hợp tại 1893f8a sau review bằng chứng/helper của Việt và Phong theo phần.
+PR #14 đã sửa các mô tả draft lỗi thời theo Request changes của Vương tại 49b11f3;
+Vương cần review lại head mới. Không tự duyệt hoặc merge phần Quyền trước xác nhận.
 Xem [công việc còn lại](cong-viec-con-lai-tuan-1.md).
 
 ## Bản nháp lời giới thiệu môi trường (lưu để ghép kịch bản cuối)
