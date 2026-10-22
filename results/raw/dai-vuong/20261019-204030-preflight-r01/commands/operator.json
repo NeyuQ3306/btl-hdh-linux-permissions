@@ -1,0 +1,11 @@
+{
+  "label": "operator",
+  "time": "2026-10-19T13:40:30.282286+00:00",
+  "argv": [
+    "id"
+  ],
+  "cwd": "/home/vuong/btl-hdh-cgroups-v2",
+  "exit_code": 0,
+  "stdout": "uid=1000(vuong) gid=1000(vuong) groups=1000(vuong),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),114(lpadmin)\n",
+  "stderr": ""
+}

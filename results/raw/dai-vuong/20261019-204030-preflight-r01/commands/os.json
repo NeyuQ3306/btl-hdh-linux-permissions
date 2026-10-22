@@ -1,0 +1,12 @@
+{
+  "label": "os",
+  "time": "2026-10-19T13:40:30.258028+00:00",
+  "argv": [
+    "cat",
+    "/etc/os-release"
+  ],
+  "cwd": "/home/vuong/btl-hdh-cgroups-v2",
+  "exit_code": 0,
+  "stdout": "PRETTY_NAME=\"Ubuntu 24.04.4 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.4 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+  "stderr": ""
+}

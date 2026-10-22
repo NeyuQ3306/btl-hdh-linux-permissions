@@ -1,0 +1,92 @@
+{
+  "": {
+    "exists": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0755",
+    "inode": 811736,
+    "nlink": 5
+  },
+  "private": {
+    "exists": true,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0755",
+    "inode": 811738,
+    "nlink": 2
+  },
+  "private/secret.txt": {
+    "exists": true,
+    "uid": 1001,
+    "gid": 1001,
+    "mode": "0640",
+    "inode": 812102,
+    "nlink": 1,
+    "sha256": "f7c2eb6290481a02af7ca2136fa2c90e12b3d1702bab5a99831c51d0fd3235df",
+    "content": "Du lieu bi mat cua Alice\n"
+  },
+  "project": {
+    "exists": true,
+    "uid": 0,
+    "gid": 1001,
+    "mode": "2770",
+    "inode": 811739,
+    "nlink": 2
+  },
+  "project/report.txt": {
+    "exists": true,
+    "uid": 1001,
+    "gid": 1001,
+    "mode": "0660",
+    "inode": 812115,
+    "nlink": 1,
+    "sha256": "2d18f69000b85c7822ac2381fca4041a54e03072ab558c822d1ff0e4f61d1c5b",
+    "content": "Bao cao cua nhom\nBob da cap nhat\n"
+  },
+  "project/bob-new.txt": {
+    "exists": true,
+    "uid": 1002,
+    "gid": 1001,
+    "mode": "0664",
+    "inode": 812123,
+    "nlink": 1,
+    "sha256": "8e8324acf44b5fef453b07e4f1c950638ec9d478532baec4517bdd27fd81071f",
+    "content": "Tep moi cua Bob\n"
+  },
+  "project/bob-umask0022.txt": {
+    "exists": true,
+    "uid": 1002,
+    "gid": 1001,
+    "mode": "0644",
+    "inode": 812126,
+    "nlink": 1,
+    "sha256": "aa3b00a69a32a6ef82c98e83ac22d279090478d347cd50febf5f1e2da75c61e1",
+    "content": "Tep doi chieu\n"
+  },
+  "shared": {
+    "exists": true,
+    "uid": 0,
+    "gid": 1001,
+    "mode": "0770",
+    "inode": 811740,
+    "nlink": 2
+  },
+  "shared/traversal": {
+    "exists": false
+  },
+  "shared/traversal/readme.txt": {
+    "exists": false
+  },
+  "shared/alice.txt": {
+    "exists": false
+  },
+  "shared/alice-renamed.txt": {
+    "exists": false
+  },
+  "shared/bob.txt": {
+    "exists": false
+  },
+  "shared/bob-renamed.txt": {
+    "exists": false
+  }
+}

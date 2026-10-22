@@ -1,0 +1,12 @@
+{
+  "label": "time",
+  "time": "2026-10-19T13:40:30.235589+00:00",
+  "argv": [
+    "date",
+    "-Is"
+  ],
+  "cwd": "/home/vuong/btl-hdh-cgroups-v2",
+  "exit_code": 0,
+  "stdout": "2026-10-19T20:40:30+07:00\n",
+  "stderr": ""
+}
