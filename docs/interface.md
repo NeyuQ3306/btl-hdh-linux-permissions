@@ -27,4 +27,4 @@ Quyền duy trì helper chuyển user; Vương thống nhất capture exit code 
 - User dùng private primary group cùng tên; Alice/Bob có supplementary group hdperm_team.
 - Shell /usr/sbin/nologin, không tạo home; thao tác qua sudo -u USER -- COMMAND.
 - Manifest thủ công: .hdperm-manifest, root:root 0600; header manual-v1, dòng group và ba dòng user với UID/GID, cuối là complete. Không source manifest như shell.
-- Hướng dẫn: [setup tuần 1](../scripts/common/week1-setup.md). Đã có VM evidence ngày 19/10 trong results/raw/minh-quyen/20261019-194935-environment-r01/; chờ xác nhận của Việt/Phong/Vương; không thay đổi hợp đồng các ca P/G/D.
+- Hướng dẫn: [setup tuần 1](../scripts/common/week1-setup.md). Đã có VM evidence ngày 19/10 trong results/raw/minh-quyen/20261019-194935-environment-r01/; Vương đã review W1-Q, Việt/Phong đã có log dùng cùng giao diện và Vương có bộ kiểm thử 11 ca tại PR #13; không thay đổi hợp đồng các ca P/G/D.

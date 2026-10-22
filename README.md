@@ -5,17 +5,22 @@ Demo tối đa 10 phút về quyền tệp, chia sẻ theo nhóm, quyền thư m
 umask và sticky bit trên Ubuntu. Ba tình huống: tệp riêng tư → thư mục dự án →
 thư mục dùng chung. Phần trình bày tập trung vào thao tác thật và giải thích kết quả.
 
-## Tiến độ ngày 19/10/2026
-**Đã chạy đạt phần môi trường W1-Q trên VM của Quyền. Chưa nghiệm thu tuần 1 cả nhóm.**
+## Tiến độ ngày 22/10/2026
+**Môi trường và cả ba manual đã tích hợp vào main; tuần 1 cả nhóm chưa chốt.**
 
 | Hạng mục | Trạng thái có bằng chứng |
 |---|---|
-| VM Ubuntu, công cụ, đĩa ext4 | Đã kiểm tra: Ubuntu 24.04.5 LTS, kernel 7.0.0-38-generic |
-| 3 user, nhóm, sandbox và quyền nền | Verifier đạt, exit 0; user khóa mật khẩu, không có sudo |
-| Tệp riêng tư và chia sẻ theo nhóm (Việt) | Chưa có bằng chứng nghiệm thu trên nhánh hiện tại |
-| Quyền thư mục và sticky bit (Phong) | Chưa có bằng chứng nghiệm thu trên nhánh hiện tại |
-| Kiểm thử độc lập (Vương) | Có ma trận 11 ca; chưa có kết quả P/G/D đã xác nhận |
-| Báo cáo và thuyết trình (Khanh) | Có khung; cần nội dung và bằng chứng được review |
+| Môi trường W1-Q | Verifier exit 0 trên VM Quyền; Vương review; PR #8/#9 đã merge |
+| Tệp riêng tư và chia sẻ nhóm | PR #12 đã merge sau Quyền approve e132601; guard tránh ghi đè đã sửa |
+| Quyền thư mục và sticky | PR #11 đã merge; Vương xác nhận D01–D04 PASS theo nguồn 79c3309 |
+| Kiểm thử độc lập | PR #13 báo 11 PASS / 0 FAIL, Việt/Phong đã đối chiếu kết quả theo phần; còn draft và review helper |
+| Báo cáo, kịch bản, Q&A | PR #10 đã cập nhật, đang chờ Việt/Phong review và bổ sung nguồn bằng chứng |
+
+[Việc còn lại của từng thành viên](docs/plan/cong-viec-con-lai-tuan-1.md).
+Bộ 11 PASS nằm tại [PR #13](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/13),
+nguồn manual Việt 4a56506, Phong 79c3309, HEAD local của Vương 4d91643 với working tree dirty.
+Bản sửa guard e132601 có log regression riêng.
+Chưa gọi đây là lần kiểm thử lại 11 ca trên main sau tích hợp.
 
 Xem [tiến độ và việc tiếp theo](docs/plan/tien-do.md),
 [bằng chứng VM](results/raw/minh-quyen/20261019-194935-environment-r01/)
@@ -39,7 +44,10 @@ dữ liệu trên đĩa Linux. Dùng Bash và các công cụ hệ thống, chư
    ```bash
    sudo bash scripts/common/verify-week1-env.sh
    ```
-6. Việt/Phong bổ sung các manual theo phân công, Vương chạy kiểm thử độc lập.
+6. Thực hiện từng hướng dẫn thủ công: [private](demos/private/manual.md),
+   [group-share](demos/group-share/manual.md), [shared-dir](demos/shared-dir/manual.md).
+   Đọc điều kiện và kiểm tra fixture trước khi chạy; không dán toàn bộ cả ba manual như một script.
+   Sau shared-dir, shared có mode 1770; verifier nền yêu cầu 0770 nên không dùng kết quả sau demo để kết luận ca sai.
 
 setup.sh, reset.sh, run_demo.sh và tests/automated/run_all.sh là đầu ra tuần 2,
 **chưa được triển khai**. Hiện chưa có lệnh chạy trọn bộ demo.
