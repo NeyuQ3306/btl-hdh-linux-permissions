@@ -1,16 +1,17 @@
 # W1-Q — Theo dõi phần Minh Quyền
-Cập nhật 19/10/2026 sau lượt chạy VM 19:49–20:00 (+07:00).
+Cập nhật 22/10/2026 lúc 23h sau review và tích hợp W1-V/W1-P/W1-W.
 Reviewer: Đại Vương. Hạn: 23/10/2026.
 
 | Hạng mục | Trạng thái | Bằng chứng / việc tiếp |
 |---|---|---|
-| User/group/path, mode nền | Đã có đặc tả v1 | docs/interface.md; chờ Việt/Phong/Vương xác nhận |
+| User/group/path, mode nền | Đã có đặc tả v1 | docs/interface.md; môi trường đã được sử dụng trong log Việt/Phong/Vương |
 | Setup thủ công, kiểm tra trùng tên và thư mục cha | Đã thực hiện trên VM | terminal.log ghi kiểm tra va chạm và tạo nền |
 | Kiểm tra nền chỉ đọc | ĐẠT trên VM | states.txt tất cả OK; result.txt exit 0 |
 | Tài khoản và nhóm | ĐẠT trên VM | Alice/Bob thuộc team; Outside không thuộc; cả ba khóa mật khẩu, nologin |
 | Quyền sudo | ĐẠT trên VM | sudo-policy.txt: cả ba không được chạy sudo |
-| Bàn giao môi trường | Đã có bộ bằng chứng để bàn giao | Việt/Phong xác nhận account/path; Vương review; Khanh nhận metadata |
-| Nghiệm thu W1-Q | CHỜ REVIEW / XÁC NHẬN | Chưa thay xác nhận của Vương hoặc Việt/Phong |
+| Bàn giao môi trường | Đã có bộ bằng chứng để bàn giao | Đã có log scenario Việt/Phong, kiểm thử Vương và tài liệu môi trường Khanh |
+| Nghiệm thu môi trường W1-Q | ĐÃ REVIEW VÀ MERGE | Vương approve #8/#9; main tích hợp 2d91c39 |
+| Review/tích hợp tuần 1 | Đã review Việt và tích hợp #12/#11/#13 | Còn #10 chờ sửa/review; #14 đã sửa theo Vương, cần review lại; xem danh sách công việc còn lại |
 
 ## Bằng chứng
 [Run environment-r01](../../results/raw/minh-quyen/20261019-194935-environment-r01/):
@@ -25,15 +26,26 @@ ext4 /dev/sda2, VirtualBox (tên máy trong log).
 ## Trạng thái bàn giao
 | Người nhận | Nội dung sẵn có | Còn cần |
 |---|---|---|
-| Việt | private/ 0755; project/ 2770; account/group theo interface | Xác nhận dùng được; thực hiện W1-V |
-| Phong | shared/ 0770 và account/group chung | Xác nhận dùng được; thực hiện W1-P |
-| Vương | 5 file bằng chứng, verifier, interface | Review W1-Q; kiểm tra độc lập |
+| Việt | private/ 0755; project/ 2770; account/group theo interface | Đã nộp W1-V, sửa guard, #12 đã merge |
+| Phong | shared/ 0770 và account/group chung | Đã nộp W1-P, Vương xác nhận D01–D04; #11 đã merge |
+| Vương | 5 file bằng chứng, verifier, interface | Đã review W1-Q, có bộ kiểm thử độc lập tại #13 |
 | Khanh | Thông tin OS/kernel/filesystem thật | Dùng metadata cho phần môi trường báo cáo |
 
 Nền này tồn tại trên VM của Quyền; mỗi VM khác cần chuẩn bị riêng theo hướng dẫn,
 không có account tự đồng bộ khi git pull.
 Chưa chạy các ca P01–P04/G01–G03/D01–D04; không suy ra PASS từ kiểm tra môi trường.
 
-Nhánh feat/quyen-w1-env dựa trên chore/linux-permissions-transition vì PR #8 chưa merge.
-PR #9 hướng vào nhánh chuyển đề tài để chỉ hiển thị thay đổi W1-Q.
-Sau khi #8 merge, cập nhật base/main theo quy trình nhóm. Chờ Vương review trước merge.
+PR #8/#9 đã merge ngày 21/10. Quyền approve e132601 và merge #12 ngày 22/10;
+đã tích hợp #11 dựa trên xác nhận của Vương. Không coi việc tích hợp là chạy lại VM.
+PR #13 đã tích hợp tại 1893f8a sau review bằng chứng/helper của Việt và Phong theo phần.
+PR #14 đã sửa các mô tả draft lỗi thời theo Request changes của Vương tại 49b11f3;
+Vương cần review lại head mới. Không tự duyệt hoặc merge phần Quyền trước xác nhận.
+Xem [công việc còn lại](cong-viec-con-lai-tuan-1.md).
+
+## Bản nháp lời giới thiệu môi trường (lưu để ghép kịch bản cuối)
+Nhóm mình sử dụng máy ảo Ubuntu để demo quyền truy cập và chia sẻ dữ liệu trên Linux.
+Môi trường có ba tài khoản thường hdperm_alice, hdperm_bob và hdperm_outside.
+Alice và Bob cùng thuộc hdperm_team, Outside không thuộc nhóm.
+Dữ liệu thí nghiệm nằm trong /srv/hdh-permissions-demo, gồm private, project và shared.
+Quyền quản trị dùng để chuẩn bị; các thao tác kiểm chứng chạy bằng tài khoản thường.
+Đây là bản nháp phần Quyền, Khanh ghép và điều chỉnh khi chốt kịch bản toàn nhóm.
