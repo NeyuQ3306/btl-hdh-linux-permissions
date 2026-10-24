@@ -1,0 +1,28 @@
++ ['sudo', '-n', 'unshare', '--mount', '--propagation', 'private', '/usr/bin/python3', '-u', '/home/vuong/btl-hdh-cgroups-v2/tests/manual/verify_main_report.py', '--worker', '/home/vuong/btl-hdh-cgroups-v2/results/raw/dai-vuong/20261024-094733-main-report-r01']
++ ['sudo', '-n', '-u', 'hdperm_alice', '--', 'id']
+uid=1001(hdperm_alice) gid=1002(hdperm_alice) groups=1002(hdperm_alice),1001(hdperm_team)
+exit_code=0
++ ['sudo', '-n', '-u', 'hdperm_bob', '--', 'id']
+uid=1002(hdperm_bob) gid=1003(hdperm_bob) groups=1003(hdperm_bob),1001(hdperm_team)
+exit_code=0
++ ['sudo', '-n', '-u', 'hdperm_outside', '--', 'id']
+uid=1003(hdperm_outside) gid=1004(hdperm_outside) groups=1004(hdperm_outside)
+exit_code=0
+ORIGINAL_BEFORE {"exists": true, "device": 2050, "inode": 812115, "mode": "0o660", "uid": 1001, "gid": 1001, "size": 33, "nlink": 1, "mtime_ns": 1792599373296946977, "ctime_ns": 1792599373296946977, "sha256": "2d18f69000b85c7822ac2381fca4041a54e03072ab558c822d1ff0e4f61d1c5b", "content_base64": "QmFvIGNhbyBjdWEgbmhvbQpCb2IgZGEgY2FwIG5oYXQK"}
++ ['install', '-d', '-o', 'root', '-g', 'hdperm_team', '-m', '2770', '/srv/hdh-permissions-demo/.review-report-dweqi47v/project']
+exit_code=0
++ ['mount', '--bind', '/srv/hdh-permissions-demo/.review-report-dweqi47v/project', '/srv/hdh-permissions-demo/project']
+exit_code=0
++ ['findmnt', '-T', '/srv/hdh-permissions-demo/project/report.txt']
+Traceback (most recent call last):
+  File "/home/vuong/btl-hdh-cgroups-v2/tests/manual/verify_main_report.py", line 91, in worker
+    command(['findmnt', '-T', str(REPORT)], check=True)
+  File "/home/vuong/btl-hdh-cgroups-v2/tests/manual/verify_main_report.py", line 42, in command
+    result = subprocess.run(args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['findmnt', '-T', '/srv/hdh-permissions-demo/project/report.txt']' returned non-zero exit status 1.
++ ['umount', '/srv/hdh-permissions-demo/project']
+exit_code=0
+worker_exit=1

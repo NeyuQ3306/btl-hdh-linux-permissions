@@ -1,5 +1,42 @@
 # W1-W — Kết quả kiểm chứng tuần 1 của Đại Vương
 
+**11 PASS lịch sử ngày 21/10; 4 PASS guard report.txt trên nguồn main mới ngày 24/10.**
+Hai lượt có phạm vi và nguồn riêng; tuần 1 chưa chốt.
+
+## Kiểm chứng phần thay đổi trên main ngày 24/10/2026
+
+Nguồn main `dccdee4278d360dcb2d866e557d87e09c409b77d`, manual group-share blob
+`5c2c07d5497a44a200248e226e2beb10a7b38e45`. Nguồn tải qua GitHub connector,
+đối chiếu blob hash; HEAD local lúc chạy `2eceba3` **dirty**, không phải main mới.
+Run VM [20261024-094838-main-report-r01](../raw/dai-vuong/20261024-094838-main-report-r01/)
+dùng nguyên khối chuẩn bị report.txt trong mount namespace riêng, tại đúng đường dẫn
+demo và project 2770 root:hdperm_team; ghi nội dung dưới Alice qua sudo -u.
+
+| Kiểm tra | Actual | Kết luận |
+|---|---|---|
+| Tệp có sẵn | exit 1; nguyên byte/hash, owner/group/mode, inode, mtime/ctime | PASS |
+| Tệp mới | exit 0; `Bao cao cua nhom` + LF, Alice:hdperm_team 0660, 17 byte | PASS |
+| Chạy lặp | exit 1; tệp vừa tạo giữ nguyên toàn bộ trạng thái | PASS |
+| Symlink treo | exit 1; link/inode không đổi, không tạo đích | PASS |
+
+**4 PASS / 0 FAIL / 0 NOT_RUN**, worker exit 0. Tệp gốc ngoài namespace không đổi,
+inode 812115, SHA-256 `2d18f69000b85c7822ac2381fca4041a54e03072ab558c822d1ff0e4f61d1c5b`.
+Đã đối chiếu [terminal.log](../raw/dai-vuong/20261024-094838-main-report-r01/terminal.log),
+[snapshot/result](../raw/dai-vuong/20261024-094838-main-report-r01/worker-result.json),
+[metadata](../raw/dai-vuong/20261024-094838-main-report-r01/metadata.txt) và SHA256SUMS.
+Lượt [09:47:33](../raw/dai-vuong/20261024-094733-main-report-r01/) lỗi helper findmnt
+trước ca đầu được giữ riêng: 4 NOT_RUN, tệp gốc nguyên trạng; không gán lỗi cho manual.
+
+Private/shared-dir trên main khớp nguyên blob nguồn lịch sử. Không chạy lại P01–P04,
+G01–G03 hoặc D01–D04 trong lượt guard; không gộp thành 15 ca nghiệm thu hoặc 11 PASS mới.
+[Review tài liệu #15 đã approve](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/15#pullrequestreview-5636478823)
+tại `3e4c438`; không merge. Xem [HANDOFF hiện tại](../../tests/manual/HANDOFF.md)
+và [kết luận/nguồn](../raw/dai-vuong/20261024-review-pr15/conclusion.md).
+
+## Lượt hoàn chỉnh lịch sử ngày 21/10/2026
+
+Phần dưới giữ từ bảng main trước kiểm chứng mới; các việc chờ review #13 là lịch sử.
+
 **Đã hoàn tất bước 3: 11 PASS, 0 FAIL, 0 NOT_RUN trong lượt chạy hoàn chỉnh.**
 Ngày chạy: 21/10/2026, bắt đầu 23:16:10 (UTC+07:00).
 Kết luận dựa trên transcript và 41 snapshot thật của VM Vương; không sao chép PASS
