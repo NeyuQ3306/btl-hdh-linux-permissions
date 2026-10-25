@@ -64,3 +64,21 @@ Chưa chạy setup mới/adopt/actor thật/launcher đủ ba scenario trên Ubu
 
 Lưu bằng chứng VM dưới results/raw/minh-quyen/<timestamp>-w2-environment-r01/, gồm metadata SHA/dirty-state/OS/id, terminal.log, state trước/sau, exit code và checksum. Giữ lượt lỗi; không ghi đè log W1.
 
+
+## Cập nhật sau review Vương — 25/10/2026
+
+Hai P2 tại 26f47f0 đã sửa trong code, chờ Vương review lại:
+- regular file và thư mục scenario/traversal phải cùng device và mount ID với descriptor cha. Chặn cả bind mount cùng thiết bị trước vòng unlink; không tự unmount hoặc xóa dữ liệu để chạy tiếp. Không đọc được mount ID thì dừng.
+- Root và mọi ancestor phải root-owned, không group/other-writable và có other-x. Validate còn dùng tiến trình sudo -n -u từng actor để kiểm tra test -x trên sandbox/private, không tự chmod ancestor khi sai.
+
+12 kiểm thử isolated reset/guard/ancestor đạt. Hai test mount thật trong test_mount_reset.py bị SKIP theo lớp vì host không tạo được user/mount namespace (0 test mount thực thi); không coi SKIP là PASS. Vương tái lập trên Ubuntu hỗ trợ namespace:
+
+```bash
+python3 scripts/common/test_environment.py
+python3 scripts/common/test_mount_reset.py
+```
+
+Test isolated cần UID 0; nếu chạy bằng coordinator không có root sẽ SKIP. Có thể dùng user namespace root nếu VM hỗ trợ. Test mount chỉ dùng cây tạm trong namespace riêng, không đổi /srv/account.
+
+Bằng chứng VM Quyền đã có: results/raw/minh-quyen/20261025-190409-w2-environment-r01/, nguồn 39a0253; commit đóng gói 26f47f0. Transcript ghi adopt W1, verify trước/sau và reset hai lượt exit 0, mode cuối 0755/2770/0770; 4 checksum khớp. Giữ lỗi paste đầu phiên và raw bytes. Không có snapshot trước–sau đủ để chứng minh độc lập bảo toàn toàn bộ log/account/dữ liệu.
+Bằng chứng đó thuộc code trước bản sửa P2, không gán lại cho code mới. Cần kiểm tra lại adopt/verify/reset sau sửa, mount/ancestor guard trên VM và Vương review. Vẫn thiếu setup VM sạch, actor/helper thật, launcher với scenario thật, nghiệm thu VM thứ hai. Các mô tả thiếu VM ở mục 4 trên là lịch sử trước run này.

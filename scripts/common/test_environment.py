@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 spec = importlib.util.spec_from_file_location('environment', Path(__file__).with_name('environment.py'))
 m = importlib.util.module_from_spec(spec)
@@ -36,6 +37,61 @@ class ResetTests(unittest.TestCase):
         p.write_bytes(b'Du lieu bi mat cua Alice\n')
         p.chmod(0o640)
         return p
+
+    def report_fixture(self):
+        p = self.base / 'project/report.txt'
+        p.write_bytes(b'Bao cao cua nhom\n')
+        p.chmod(0o660)
+        return p
+
+    def test_foreign_device_rejected_before_any_unlink(self):
+        secret = self.fixture()
+        report = self.report_fixture()
+        original = os.fstat
+        def foreign(fd):
+            value = original(fd)
+            if os.readlink(f'/proc/self/fd/{fd}') == str(report):
+                fields = list(value)
+                fields[2] += 1
+                return os.stat_result(fields)
+            return value
+        with mock.patch.object(m.os, 'fstat', side_effect=foreign), mock.patch.object(m.os, 'unlink') as unlink:
+            with self.assertRaisesRegex(RuntimeError, 'Mountpoint'):
+                self.reset()
+            unlink.assert_not_called()
+        self.assertEqual(secret.read_bytes(), b'Du lieu bi mat cua Alice\n')
+        self.assertEqual(report.read_bytes(), b'Bao cao cua nhom\n')
+
+    def test_same_device_bind_mount_rejected_before_any_unlink(self):
+        secret = self.fixture()
+        report = self.report_fixture()
+        original = m.mount_id
+        def bound(fd):
+            value = original(fd)
+            return value + 100000 if os.readlink(f'/proc/self/fd/{fd}') == str(report) else value
+        with mock.patch.object(m, 'mount_id', side_effect=bound), mock.patch.object(m.os, 'unlink') as unlink:
+            with self.assertRaisesRegex(RuntimeError, 'Mountpoint'):
+                self.reset()
+            unlink.assert_not_called()
+        self.assertTrue(secret.exists())
+        self.assertTrue(report.exists())
+
+    def test_unavailable_mount_identity_fails_closed(self):
+        self.fixture()
+        with mock.patch.object(m, 'mount_id', side_effect=RuntimeError('Cannot verify mount identity')):
+            with self.assertRaises(RuntimeError):
+                self.reset()
+        self.assertTrue((self.base / 'private/secret.txt').exists())
+
+    def test_ancestor_0700_refused_without_chmod(self):
+        self.base.chmod(0o700)
+        with self.assertRaisesRegex(RuntimeError, 'traversal'):
+            m.check_ancestor(self.fd, 'test ancestor')
+        self.assertEqual(self.base.stat().st_mode & 0o7777, 0o700)
+
+    def test_ancestor_0755_allowed(self):
+        self.base.chmod(0o755)
+        m.check_ancestor(self.fd, 'test ancestor')
 
     def test_reset_twice_keeps_logs_and_baseline(self):
         self.fixture()

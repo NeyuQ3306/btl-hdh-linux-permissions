@@ -22,16 +22,35 @@ def require(ok, message):
         raise RuntimeError(message)
 
 
+def check_ancestor(fd, label):
+    s = os.fstat(fd)
+    mode = stat.S_IMODE(s.st_mode)
+    require(s.st_uid == 0 and not mode & 0o022, 'Unsafe ancestor: ' + label)
+    require(mode & 0o001, 'Ancestor lacks traversal for demo users: ' + label)
+
+
+def mount_id(fd):
+    # Linux mount IDs distinguish same-device bind mounts as well as tmpfs.
+    for line in Path(f'/proc/self/fdinfo/{fd}').read_text().splitlines():
+        if line.startswith('mnt_id:'):
+            return int(line.split()[1])
+    raise RuntimeError('Cannot verify mount identity; refusing reset')
+
+
+def same_mount(fd, parent):
+    require(os.fstat(fd).st_dev == os.fstat(parent).st_dev
+            and mount_id(fd) == mount_id(parent), 'Mountpoint/different filesystem refused')
+
+
 def directory(path):
     fd = os.open('/', FLAGS)
     try:
+        check_ancestor(fd, '/')
         for part in path.parts[1:]:
             child = os.open(part, FLAGS, dir_fd=fd)
             os.close(fd)
             fd = child
-            s = os.fstat(fd)
-            require(s.st_uid == 0 and not stat.S_IMODE(s.st_mode) & 0o022,
-                    'Unsafe ancestor: ' + part)
+            check_ancestor(fd, part)
         return fd
     except BaseException:
         os.close(fd)
@@ -51,6 +70,7 @@ def lock(path=BASE):
 def regular(fd, name):
     f = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=fd)
     try:
+        same_mount(f, fd)
         s = os.fstat(f)
         require(stat.S_ISREG(s.st_mode) and s.st_nlink == 1, 'Unsafe file: ' + name)
         data = os.read(f, 8193)
@@ -95,11 +115,16 @@ def validate(fd):
                              ('shared', team, (0o770, 0o1770))]:
         d = os.open(name, FLAGS, dir_fd=fd)
         try:
+            same_mount(d, fd)
             s = os.fstat(d)
             require(s.st_uid == 0 and s.st_gid == gid and stat.S_IMODE(s.st_mode) in modes
                     and s.st_dev == os.fstat(fd).st_dev, 'Unsafe scenario directory: ' + name)
         finally:
             os.close(d)
+    for name in USERS:
+        for path in (BASE, BASE / 'private'):
+            require(subprocess.run(['sudo', '-n', '-u', name, '--', 'test', '-x', str(path)]).returncode == 0,
+                    'Demo actor cannot traverse: ' + name + ' ' + str(path))
     return team, accounts
 
 
@@ -130,6 +155,7 @@ def reset(fd, team, accounts):
     try:
         for name in ('private', 'project', 'shared'):
             handles[name] = os.open(name, FLAGS, dir_fd=fd)
+            same_mount(handles[name], fd)
         fcntl.flock(handles['shared'], fcntl.LOCK_EX | fcntl.LOCK_NB)
         # Block ordinary demo actors while checking and restoring fixtures.
         for name, d in handles.items():
@@ -138,6 +164,7 @@ def reset(fd, team, accounts):
         if 'traversal' in os.listdir(handles['shared']):
             d = os.open('traversal', FLAGS, dir_fd=handles['shared'])
             handles['shared/traversal'] = d
+            same_mount(d, handles['shared'])
             s = os.fstat(d)
             require((s.st_uid, s.st_gid) == (0, team) and stat.S_IMODE(s.st_mode) in (0o760, 0o770)
                     and s.st_dev == os.fstat(fd).st_dev, 'Unsafe traversal')
