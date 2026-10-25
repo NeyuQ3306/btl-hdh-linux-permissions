@@ -1,5 +1,11 @@
 # Quản lý quyền truy cập và chia sẻ dữ liệu trên Linux
 
+## Triển khai W2-Q — bản chờ review và nghiệm thu VM
+
+Đã bổ sung setup/reset/verify/launcher và helper chuyển user. Xem [giao diện, cách chạy và thứ tự công việc tuần 2](docs/plan/thu-tu-cong-viec-tuan-2.md).
+Chưa nghiệm thu W2-Q trên VM; chưa có đủ run.sh của ba scenario trong main. Launcher từ chối scenario chưa bàn giao; không coi bộ khung này là demo trọn bộ đã đạt.
+
+
 ## Chốt tuần 1 — 25/10/2026
 
 **ĐÃ CHỐT tuần 1 theo yêu cầu của trưởng nhóm Minh Quyền ngày 25/10/2026.**
@@ -75,8 +81,7 @@ dữ liệu trên đĩa Linux. Dùng Bash và các công cụ hệ thống, chư
    Đọc điều kiện và kiểm tra fixture trước khi chạy; không dán toàn bộ cả ba manual như một script.
    Sau shared-dir, shared có mode 1770; verifier nền yêu cầu 0770 nên không dùng kết quả sau demo để kết luận ca sai.
 
-setup.sh, reset.sh, run_demo.sh và tests/automated/run_all.sh là đầu ra tuần 2,
-**chưa được triển khai**. Hiện chưa có lệnh chạy trọn bộ demo.
+setup.sh, reset.sh, verify.sh và run_demo.sh đã có bản W2-Q chờ nghiệm thu VM. tests/automated/run_all.sh và các scenario run.sh chờ chủ phần bàn giao; chưa xác nhận chạy trọn bộ demo.
 
 ## Thành viên và bàn giao
 | Thành viên | Phần phụ trách | Reviewer |
