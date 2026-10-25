@@ -1,0 +1,141 @@
+# W2-P — Thế Phong: bàn giao shared-dir tự động
+
+Đầu ra: `bash demos/shared-dir/run.sh`. Script Bash gọi `scenario.py` (Python standard library).
+Reviewer: Đại Vương. Khanh nhận phần tình huống và giải thích bên dưới.
+Ngày chuẩn bị: 25/10/2026. Hạn phần Phong: 27/10; nghiệm thu tuần 2: 30/10.
+
+## Trạng thái bàn giao đợt 1
+
+Đã triển khai code và kiểm tra cú pháp cùng 5 kiểm thử guard thành công.
+Một kiểm thử quyền thật/chạy lặp bị SKIP do môi trường Codex chỉ map UID/GID 0.
+Chưa có kết quả D01–D04 tự động trên VM Ubuntu. Không dùng PASS tuần 1 làm PASS tuần 2.
+
+Nền: main `2d7e2c712c849834433c4558e4457a0f80a7b96a` đã chốt tuần 1.
+Tại nền này W2-Q chưa triển khai helper/setup/reset; không có PR W2-Q đang mở.
+Đây là bản nháp chạy thử theo hợp đồng W1-Q manual-v1, chưa phải giao diện helper chung đã thống nhất.
+Không tự sửa `scripts/`, `docs/interface.md`, tests của Vương hoặc tài liệu của Khanh.
+
+| Công việc | Tiến độ |
+|---|---|
+| Luồng D01–D04 và đối chiếu errno/trạng thái | Đã viết, chờ chạy VM |
+| Tạo lại Alice giữa D02 và D03 | Đã viết |
+| Minh họa sticky khác quyền ghi nội dung | Đã viết trong D03 |
+| Guard manifest/actor/link/dữ liệu lạ | Đã viết; kiểm tra guard cục bộ đạt |
+| Log metadata, command, snapshot, CSV, checksum | Đã viết, chờ chạy luồng trên VM |
+| Bàn giao ca D và giải thích cho Vương/Khanh | Có tài liệu này; chờ phản hồi |
+| Dùng helper/reset W2-Q | Chờ Quyền chốt giao diện |
+| Chạy hai lượt và Vương nghiệm thu VM | Chưa thực hiện |
+
+## Hợp đồng cần Quyền/Vương chốt
+
+- Quyền: cung cấp helper chuyển user và format manifest W2; hiện `Scenario.actor()`
+  dùng adapter cục bộ `sudo -n -u hdperm_bob -- python3 ...`.
+  Thay adapter sau khi helper chung được bàn giao, giữ nguyên kiểm tra identity/errno/state.
+- Quyền/Vương: reset chung không được xóa log. Scenario chỉ khôi phục fixture thuộc shared-dir;
+  không tạo/xóa tài khoản, không thay nhóm, không đụng private/project.
+- Vương: xác nhận CSV giữ đúng header evidence-format; exit_code ghi các tiểu thao tác,
+  errno được giữ thêm để phân biệt EACCES/EPERM/ENOENT.
+- Kết thúc thành công: shared 1770, traversal 0770, readme 0644 thuộc Alice,
+  Alice 0644 với nội dung gốc; các tên rename và Bob không còn. Khóa flock giải phóng khi worker thoát.
+  Lượt tiếp theo chỉ phục hồi fixture đã nhận diện; không cần chạy lại setup tài khoản.
+- Sau khi thống nhất W2-Q, cập nhật nhánh và chạy lại phần bị ảnh hưởng trước nghiệm thu.
+
+## Cách chạy trên VM của Phong/Vương
+
+Chỉ chạy khi reviewer đồng ý thử bản nháp theo môi trường W1-Q đã có.
+Chạy ở tài khoản điều phối thông thường; không thêm sudo ở đầu lệnh:
+
+```bash
+bash demos/shared-dir/run.sh --help
+bash -n demos/shared-dir/run.sh
+python3 -m py_compile demos/shared-dir/scenario.py demos/shared-dir/test_scenario.py
+bash demos/shared-dir/run.sh
+echo "shared_dir_exit=$?"
+```
+
+Script hỏi mật khẩu sudo trước khi ghi log. Root chỉ chuẩn bị/xác minh và chụp trạng thái;
+mọi phép thử đọc/ghi/tạo/xóa/đổi tên chạy trong tiến trình Bob mới, ghi UID/GID/groups.
+Alice sở hữu fixture do root chuẩn bị; không gán thao tác quản trị này là phép thử của Alice.
+Các denial chỉ đạt khi errno đúng và trạng thái/nội dung đúng.
+Return 0 chỉ khi đủ D01–D04 đạt; lỗi thực thi trả 1, lỗi gọi CLI/khởi chạy có thể trả 2.
+
+Chạy tiếp lần hai để kiểm tra phục hồi, giữ hai đường dẫn log riêng:
+
+```bash
+bash demos/shared-dir/run.sh
+echo "shared_dir_repeat_exit=$?"
+```
+
+Không chạy reset thủ công giữa hai lượt khi kiểm tra khả năng chạy lặp của scenario.
+Mỗi lượt tạo `results/raw/the-phong/<timestamp>-shared-dir-auto-r01/` độc nhất gồm
+metadata.txt, terminal.log, states.txt, result.csv, notes.md và SHA256SUMS.
+Nếu Vương chạy, giữ nguyên nguồn log do script tạo, nêu rõ người chạy trong bàn giao;
+việc tích hợp log vào `results/raw/dai-vuong/` do Vương quyết định theo quy tắc nhóm.
+Metadata có SHA/dirty status, hash code, OS/kernel/filesystem/virtualization, coordinator;
+actor và mode/hash trước/giữa/sau nằm trong transcript/snapshot.
+Không công bố nghiệm thu nếu nguồn dirty chưa giải thích hoặc ca còn NOT_RUN.
+
+Sau một lỗi preflight, CSV giữ NOT_RUN. Lỗi trong một ca ghi FAIL rồi dừng;
+các ca chưa tới giữ NOT_RUN. Log gốc không bị ghi đè.
+
+Nếu script từ chối dữ liệu lạ: giữ nguyên dữ liệu, gửi terminal.log cho Vương/Quyền;
+không `rm -rf`, `chmod -R 777` hoặc chạy lại setup để che lỗi.
+Marker manual-v1 hiện được xác minh nguyên văn. Khi W2-Q đổi marker, bản nháp sẽ từ chối
+thay vì đoán hoặc bỏ qua kiểm tra.
+
+## Expected/actual để Vương nghiệm thu
+
+| Ca | Trước thử | Hành động Bob | Kỳ vọng và bằng chứng bắt buộc |
+|---|---|---|---|
+| D01 | readme 0644 Alice; traversal 0760 | Đọc, sau đó cấp traversal 0770 và đọc lại | EACCES (13) rồi 0; nội dung đúng; quyền tệp không thay đổi |
+| D02 | shared 0770; Alice 0644 và nội dung gốc | Xóa Alice | errno 0 và tên tệp biến mất |
+| D03 | Tạo lại Alice, shared 1770, tên rename chưa có | Xóa, đổi tên, thử ghi 0644; sau đó group team + 0664 thử ghi và xóa tiếp | Xóa/rename EPERM (1), ghi 0644 EACCES (13), hash/inode không đổi; ghi 0664 thành công, xóa vẫn EPERM; snapshot chứng minh sticky vẫn bật; phục hồi Alice 0644/nội dung gốc |
+| D04 | shared 1770, Bob chưa có tệp | Tạo/đổi tên/xóa tệp Bob | Các bước errno 0; owner là Bob tại snapshot sau tạo và trước xóa; hai tên Bob biến mất; Alice nguyên vẹn |
+
+D03 có các tiểu kiểm tra quyền ghi; CSV vẫn giữ bốn case ID D01–D04.
+Group của Alice đổi sang hdperm_team trong tiểu kiểm tra 0664 để Bob thực sự có quyền group-write;
+cuối D03 trả về primary group của Alice. Sticky không quyết định quyền ghi nội dung.
+
+## Guard và giới hạn
+
+Root mở descriptor từng thành phần đường dẫn với O_NOFOLLOW, kiểm tra ancestor root-owned
+không group/other writable; marker root:root 0600, regular, một hardlink và khớp UID/GID.
+Actor phải khác root, có UID riêng, nologin, password locked, không nhóm đặc quyền;
+`sudo -l -U` phải trả đúng thông báo không được cấp sudo. Chỉ ext4/xfs/btrfs.
+Shared phải root:team 0770/1770; cùng filesystem với sandbox; traversal không được symlink.
+Khóa flock trên shared tránh hai lượt scenario này chạy chồng nhau.
+Reset khóa tạm shared về 0700 và kiểm tra toàn bộ inventory trước khi xóa/ghi fixture;
+chỉ chấp nhận tên/nội dung/owner/mode đã biết, không symlink/hardlink/kiểu tệp lạ.
+Không đi theo liên kết khi mở tệp; dữ liệu ngoài shared-dir không nằm trong lệnh thay đổi.
+
+Không thay thế công cụ bảo vệ trước quản trị viên độc hại, mount can thiệp hoặc tác vụ khác
+cố tình sửa fixture trong lúc demo. Nhóm chạy demo tuần tự; reset chung cần phối hợp khóa
+với Quyền. Đây là dependency tích hợp cần chốt, không tự tuyên bố đã an toàn đồng thời với mọi reset khác.
+
+## Kiểm tra cục bộ tái lập
+
+```bash
+python3 demos/shared-dir/test_scenario.py
+```
+
+Cần root cho kiểm thử tạm bằng UID số; không tạo user/group, không sửa /srv hoặc account hệ thống.
+Trên Ubuntu VM có UID mapping phù hợp: kỳ vọng 6 tests, bao gồm hai lượt D01–D04 với syscall thật
+trong thư mục tạm và UID/GID số riêng. Đây là kiểm tra cô lập, vẫn cần chạy CLI thật dưới
+hdperm_bob để nghiệm thu môi trường/manifest/sudo và log đầy đủ.
+Trên host Codex single-ID: 5 đạt, 1 SKIP; không gọi SKIP là PASS của quyền Linux.
+
+Các test guard gồm dữ liệu lạ, sai owner ở tên quen thuộc, symlink/hardlink ra ngoài,
+traversal symlink; đối chiếu ENOENT để không nhầm tệp thiếu thành sticky denial.
+Kết quả chuẩn bị nằm tại `validation.txt`, không phải bằng chứng nghiệm thu VM.
+
+## Phần giải thích để Khanh đưa vào slide
+
+1. D01: biết tên tệp và có quyền đọc tệp vẫn cần x trên thư mục cha.
+2. D02: xóa là gỡ tên khỏi thư mục; w+x ở thư mục cho Bob xóa tệp Alice 0644.
+3. D03: sticky xét chủ tệp/chủ thư mục/đặc quyền; Bob không sở hữu Alice nên bị chặn.
+   Khi tệp cho group ghi, Bob sửa nội dung được dù vẫn không xóa được: hai kiểm soát khác nhau.
+4. D04: Bob sở hữu tệp của mình nên vẫn tạo/đổi tên/xóa khi có w+x ở thư mục.
+5. Root/chủ thư mục là ngoại lệ; 1770 hiển thị T vì others thiếu x, sticky vẫn bật.
+
+Đợt bàn giao tiếp theo: chốt helper/reset với Quyền/Vương → cập nhật adapter → commit nguồn
+→ chạy CLI hai lượt trên VM → gửi log cho Vương review → Khanh dùng bằng chứng đã xác nhận.
