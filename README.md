@@ -5,7 +5,7 @@ Demo tối đa 10 phút về quyền tệp, chia sẻ theo nhóm, quyền thư m
 umask và sticky bit trên Ubuntu. Ba tình huống: tệp riêng tư → thư mục dự án →
 thư mục dùng chung. Phần trình bày tập trung vào thao tác thật và giải thích kết quả.
 
-## Tiến độ ngày 22/10/2026
+## Tiến độ ngày 23/10/2026
 **Môi trường và cả ba manual đã tích hợp vào main; tuần 1 cả nhóm chưa chốt.**
 
 | Hạng mục | Trạng thái có bằng chứng |
@@ -14,7 +14,9 @@ thư mục dùng chung. Phần trình bày tập trung vào thao tác thật và
 | Tệp riêng tư và chia sẻ nhóm | PR #12 đã merge sau Quyền approve e132601; guard tránh ghi đè đã sửa |
 | Quyền thư mục và sticky | PR #11 đã merge; Vương xác nhận D01–D04 PASS theo nguồn 79c3309 |
 | Kiểm thử độc lập | PR #13 đã đủ review bằng chứng/helper theo phần và merge tại 1893f8a; 11 PASS thuộc nguồn ghim, chưa xác nhận main tích hợp |
-| Báo cáo, kịch bản, Q&A | PR #10 còn nhận xét kỹ thuật của Phong tại 3f20f6f; Khanh sửa, Việt/Phong review lại |
+| Báo cáo, kịch bản, Q&A | PR #10 tại 0c11076: Phong xác nhận phần D, Quyền đã approve lại ba nhận xét; chờ Việt review P/G |
+
+PR #14 đã được Vương duyệt và squash merge tại dccdee4; cập nhật tiếp theo đang chờ review.
 
 [Việc còn lại của từng thành viên](docs/plan/cong-viec-con-lai-tuan-1.md).
 Bộ 11 PASS nằm tại [PR #13](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/13),
