@@ -111,7 +111,8 @@ class Scenario:
         root = os.fstat(self.base_fd)
         require(stat.S_IMODE(root.st_mode) == 0o755 and root.st_gid == 0,
                 'sandbox must be root:root 0755')
-        f = os.open('.hdperm-manifest', os.O_RDONLY | os.O_NOFOLLOW, dir_fd=self.base_fd)
+        f = os.open('.hdperm-manifest', os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK,
+                    dir_fd=self.base_fd)
         try:
             s = os.fstat(f)
             require(stat.S_ISREG(s.st_mode) and s.st_uid == s.st_gid == 0
@@ -357,7 +358,7 @@ def coordinate():
     run = ROOT / 'results/raw/the-phong' / (stamp + '-shared-dir-auto-r01')
     run.mkdir(parents=True, exist_ok=False)
     rows = {c: dict(zip(HEADER, (c, 'hdperm_bob', 'shared-dir ' + c,
-                  'see demos/shared-dir/W2-HANDOFF.md', '', '', 'NOT_RUN', 'terminal.log'))) for c in CASES}
+                  'see demos/shared-dir/W2-HANDOFF.md', '', '', 'NOT_RUN', ''))) for c in CASES}
     metadata = dict(recorded_at=datetime.datetime.now().astimezone().isoformat(),
                     kind='shared-dir-automated-execution', platform=os.uname(), coordinator_uid=os.getuid(),
                     source_sha256={p.name: hashlib.sha256(p.read_bytes()).hexdigest()
@@ -391,6 +392,7 @@ def coordinate():
                         states.write(line); states.flush()
                     if event.get('kind') == 'result' and event.get('case_id') in rows:
                         rows[event['case_id']].update({k: event[k] for k in ('status', 'actual', 'exit_code')})
+                        rows[event['case_id']]['evidence_path'] = 'terminal.log'
                 outcome = p.wait()
             finally:
                 if p.poll() is None:

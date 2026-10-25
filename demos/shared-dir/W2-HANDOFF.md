@@ -6,13 +6,14 @@ Ngày chuẩn bị: 25/10/2026. Hạn phần Phong: 27/10; nghiệm thu tuần 2
 
 ## Trạng thái bàn giao đợt 1
 
-Đã triển khai code và kiểm tra cú pháp cùng 5 kiểm thử guard thành công.
+Đã triển khai code và kiểm tra cú pháp cùng 8 kiểm thử guard/evidence thành công.
 Một kiểm thử quyền thật/chạy lặp bị SKIP do môi trường Codex chỉ map UID/GID 0.
 Chưa có kết quả D01–D04 tự động trên VM Ubuntu. Không dùng PASS tuần 1 làm PASS tuần 2.
 
 Nền: main `2d7e2c712c849834433c4558e4457a0f80a7b96a` đã chốt tuần 1.
-Tại nền này W2-Q chưa triển khai helper/setup/reset; không có PR W2-Q đang mở.
-Đây là bản nháp chạy thử theo hợp đồng W1-Q manual-v1, chưa phải giao diện helper chung đã thống nhất.
+W2-Q hiện có PR #21, nguồn bàn giao đã đọc: `05127aa05a11112d49a1611579036af27d4831b6`.
+Phong đã phản hồi hợp đồng shared-dir/catalog/khóa trên PR #21; Vương còn cần review bản sửa và nghiệm thu VM.
+PR #20 chưa gộp code W2-Q chưa được nghiệm thu. Khi thử tích hợp, dùng checkout kết hợp đúng hai SHA và ghi rõ nguồn.
 Không tự sửa `scripts/`, `docs/interface.md`, tests của Vương hoặc tài liệu của Khanh.
 
 | Công việc | Tiến độ |
@@ -23,22 +24,25 @@ Không tự sửa `scripts/`, `docs/interface.md`, tests của Vương hoặc t�
 | Guard manifest/actor/link/dữ liệu lạ | Đã viết; kiểm tra guard cục bộ đạt |
 | Log metadata, command, snapshot, CSV, checksum | Đã viết, chờ chạy luồng trên VM |
 | Bàn giao ca D và giải thích cho Vương/Khanh | Có tài liệu này; chờ phản hồi |
-| Dùng helper/reset W2-Q | Chờ Quyền chốt giao diện |
+| Giao diện helper/reset W2-Q | Đã phản hồi #21; giữ Python adapter theo hợp đồng, chờ tích hợp/nghiệm thu |
 | Chạy hai lượt và Vương nghiệm thu VM | Chưa thực hiện |
 
 ## Hợp đồng cần Quyền/Vương chốt
 
-- Quyền: cung cấp helper chuyển user và format manifest W2; hiện `Scenario.actor()`
-  dùng adapter cục bộ `sudo -n -u hdperm_bob -- python3 ...`.
-  Thay adapter sau khi helper chung được bàn giao, giữ nguyên kiểm tra identity/errno/state.
-- Quyền/Vương: reset chung không được xóa log. Scenario chỉ khôi phục fixture thuộc shared-dir;
+- Theo #21: giữ manifest manual-v1 và cho phép `Scenario.actor()` dùng Python adapter
+  `sudo -n -u hdperm_bob -- python3 ...` để bảo toàn JSON errno; không bắt buộc đổi sang Bash.
+  Phong xác nhận phương án này trong review #21, không gọi đó là nghiệm thu sudo/actor thật.
+- Theo #21, reset chung không được xóa log. Scenario chỉ khôi phục fixture thuộc shared-dir;
   không tạo/xóa tài khoản, không thay nhóm, không đụng private/project.
-- Vương: xác nhận CSV giữ đúng header evidence-format; exit_code ghi các tiểu thao tác,
+- Vương: xác nhận CSV giữ đúng header evidence-format; các ca NOT_RUN giữ actual/exit_code/evidence_path trống; exit_code ghi các tiểu thao tác,
   errno được giữ thêm để phân biệt EACCES/EPERM/ENOENT.
 - Kết thúc thành công: shared 1770, traversal 0770, readme 0644 thuộc Alice,
   Alice 0644 với nội dung gốc; các tên rename và Bob không còn. Khóa flock giải phóng khi worker thoát.
   Lượt tiếp theo chỉ phục hồi fixture đã nhận diện; không cần chạy lại setup tài khoản.
-- Sau khi thống nhất W2-Q, cập nhật nhánh và chạy lại phần bị ảnh hưởng trước nghiệm thu.
+- #21 lấy khóa gốc toàn launcher và khóa shared khi reset. Scenario không gọi reset.sh lồng;
+  Python adapter tiếp tục lấy khóa shared. Kiểm tra reset catalog hai lượt và khóa nonblocking
+  đã được thực hiện cục bộ khi review #21 (identity ánh xạ 0, không phải VM).
+- Sau khi W2-Q được review và tích hợp, cập nhật nhánh và chạy lại phần bị ảnh hưởng trước nghiệm thu.
 
 ## Cách chạy trên VM của Phong/Vương
 
@@ -80,8 +84,8 @@ các ca chưa tới giữ NOT_RUN. Log gốc không bị ghi đè.
 
 Nếu script từ chối dữ liệu lạ: giữ nguyên dữ liệu, gửi terminal.log cho Vương/Quyền;
 không `rm -rf`, `chmod -R 777` hoặc chạy lại setup để che lỗi.
-Marker manual-v1 hiện được xác minh nguyên văn. Khi W2-Q đổi marker, bản nháp sẽ từ chối
-thay vì đoán hoặc bỏ qua kiểm tra.
+Marker manual-v1 được giữ ở cả PR #20 và #21; xác minh nguyên văn, regular-file và O_NONBLOCK.
+FIFO/marker sai kiểu bị từ chối nhanh, không chờ writer và không chạm fixture.
 
 ## Expected/actual để Vương nghiệm thu
 
@@ -119,14 +123,18 @@ python3 demos/shared-dir/test_scenario.py
 ```
 
 Cần root cho kiểm thử tạm bằng UID số; không tạo user/group, không sửa /srv hoặc account hệ thống.
-Trên Ubuntu VM có UID mapping phù hợp: kỳ vọng 6 tests, bao gồm hai lượt D01–D04 với syscall thật
+Trên Ubuntu VM có UID mapping phù hợp: kỳ vọng 9 tests, bao gồm hai lượt D01–D04 với syscall thật
 trong thư mục tạm và UID/GID số riêng. Đây là kiểm tra cô lập, vẫn cần chạy CLI thật dưới
 hdperm_bob để nghiệm thu môi trường/manifest/sudo và log đầy đủ.
-Trên host Codex single-ID: 5 đạt, 1 SKIP; không gọi SKIP là PASS của quyền Linux.
+Trên host Codex single-ID: 8 đạt, 1 SKIP; không gọi SKIP là PASS của quyền Linux.
 
 Các test guard gồm dữ liệu lạ, sai owner ở tên quen thuộc, symlink/hardlink ra ngoài,
 traversal symlink; đối chiếu ENOENT để không nhầm tệp thiếu thành sticky denial.
-Kết quả chuẩn bị nằm tại `validation.txt`, không phải bằng chứng nghiệm thu VM.
+Thêm regression FIFO marker trả lỗi nhanh và CSV preflight/partial failure: ca chưa chạy phải để
+actual/exit_code/evidence_path trống; ca đã thực thi có terminal.log. Coordinator được stub subprocess
+trong các test CSV, không phải bằng chứng VM.
+Kết quả bản chuẩn bị đầu nằm tại `validation.txt`; bản sửa nằm tại `validation-review-fixes.txt`.
+Cả hai là kiểm tra cục bộ, không phải bằng chứng nghiệm thu VM.
 
 ## Phần giải thích để Khanh đưa vào slide
 
@@ -137,5 +145,13 @@ Kết quả chuẩn bị nằm tại `validation.txt`, không phải bằng ch�
 4. D04: Bob sở hữu tệp của mình nên vẫn tạo/đổi tên/xóa khi có w+x ở thư mục.
 5. Root/chủ thư mục là ngoại lệ; 1770 hiển thị T vì others thiếu x, sticky vẫn bật.
 
-Đợt bàn giao tiếp theo: chốt helper/reset với Quyền/Vương → cập nhật adapter → commit nguồn
+Đợt bàn giao tiếp theo: Vương review lại hai lỗi đã sửa và hợp đồng #21 → tích hợp nguồn W2-Q đã review → commit nguồn
 → chạy CLI hai lượt trên VM → gửi log cho Vương review → Khanh dùng bằng chứng đã xác nhận.
+
+## Sửa theo review Vương ngày 25/10
+
+- Manifest mở O_NOFOLLOW | O_NONBLOCK trước khi kiểm tra regular/owner/mode/nlink;
+  test FIFO không có writer kết thúc trong timeout 2 giây và giữ sentinel.
+- Evidence NOT_RUN khởi tạo đường dẫn trống; chỉ result của ca thực thi mới gắn terminal.log.
+  Test preflight lỗi và D01 FAIL/ba ca chưa chạy kiểm tra đủ ba trường trống.
+- Không sửa raw evidence/validation lần đầu. Chờ Vương review lại; không tự đóng Request changes.

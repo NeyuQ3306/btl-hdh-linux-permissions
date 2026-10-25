@@ -1,5 +1,6 @@
 """Isolated Linux syscall checks; numeric test UIDs, never account creation or VM evidence."""
 import contextlib
+import csv
 import importlib.util
 import io
 import json
@@ -9,6 +10,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location('scenario', Path(__file__).with_name('scenario.py'))
 module = importlib.util.module_from_spec(spec)
@@ -133,6 +136,59 @@ class ScenarioTests(unittest.TestCase):
                     return {'errno': exc.errno}
         with self.assertRaisesRegex(RuntimeError, 'expected errno 1'):
             MissingAlice().expect('unlink', 1)
+
+    def test_fifo_manifest_refused_without_waiting_for_writer(self):
+        marker = module.BASE / '.hdperm-manifest'
+        os.mkfifo(marker, 0o600)
+        sentinel = module.BASE / 'shared/keep.txt'
+        sentinel.write_text('untouched')
+        child = '''import importlib.util,os,sys
+from pathlib import Path
+spec=importlib.util.spec_from_file_location('s',sys.argv[1]);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+m.BASE=Path(sys.argv[2]);m.open_chain=lambda p:os.open(p,m.FLAGS)
+raise SystemExit(m.Scenario().run())
+'''
+        result = subprocess.run([sys.executable, '-c', child, module.__file__, str(module.BASE)],
+                                capture_output=True, text=True, timeout=2)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn('unsafe W1-Q manifest', result.stdout)
+        self.assertEqual(sentinel.read_text(), 'untouched')
+
+
+class EvidenceTests(unittest.TestCase):
+    def capture(self, events):
+        worker = SimpleNamespace(stdout=io.StringIO(''.join(json.dumps(e) + '\n' for e in events)),
+                                 wait=lambda: 1, poll=lambda: 1)
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            with patch.object(module, 'ROOT', root), patch.object(module.os, 'geteuid', return_value=1000), \
+                 patch.object(module.subprocess, 'run', return_value=SimpleNamespace(returncode=0, stdout='', stderr='')), \
+                 patch.object(module.subprocess, 'Popen', return_value=worker), \
+                 contextlib.redirect_stdout(io.StringIO()):
+                result = module.coordinate()
+            run = next((root / 'results/raw/the-phong').iterdir())
+            with (run / 'result.csv').open() as stream:
+                rows = list(csv.DictReader(stream))
+            self.assertTrue((run / 'terminal.log').is_file())
+            self.assertEqual(result, 1)
+            return rows
+
+    def assert_not_run(self, rows):
+        for row in rows:
+            self.assertEqual(row['status'], 'NOT_RUN')
+            for key in ('actual', 'exit_code', 'evidence_path'):
+                self.assertEqual(row[key], '')
+
+    def test_preflight_error_keeps_evidence_fields_empty(self):
+        rows = self.capture([dict(kind='error', message='missing marker')])
+        self.assert_not_run(rows)
+
+    def test_executed_failure_has_log_but_later_cases_do_not(self):
+        rows = self.capture([dict(kind='result', case_id='D01', status='FAIL',
+                                  actual='wrong errno', exit_code='read=1/errno:2')])
+        self.assertEqual(rows[0]['status'], 'FAIL')
+        self.assertEqual(rows[0]['evidence_path'], 'terminal.log')
+        self.assert_not_run(rows[1:])
 
 
 if __name__ == '__main__':
