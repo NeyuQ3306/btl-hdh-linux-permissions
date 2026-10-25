@@ -1,5 +1,35 @@
 # W1-W — Kết quả kiểm chứng tuần 1 của Đại Vương
 
+## Xác nhận nguồn tích hợp W1-W — 25/10/2026
+
+**Đã đối chiếu nguồn main cuối `af9a505d2c0c9ae5b6f3486034de9c5584ff881d`.
+Không phát hiện thay đổi hành vi cần chạy lại VM; không phát sinh kết quả scenario mới.**
+Đây là kết luận phần W1-W để Việt/Phong review và Quyền nhận bàn giao, chưa chốt tuần 1 cả nhóm.
+
+- GitHub xác nhận #15 merge `18cb3d8`, #10 merge `c856d39`, #17 merge `af9a505`.
+  Ba commit sau nguồn guard `dccdee4` không sửa demos/, scripts/ hoặc docs/interface.md;
+  thay tài liệu và bổ sung gói bằng chứng/helper của #17.
+- Private blob `ce47b013e3b68bf9ddb866b050790b85a2bce8bd` và shared-dir blob
+  `78adf34b76e79b09c83eaf7d56cf53f5650ffe21` khớp nguồn lượt 11 ca ngày 21/10.
+- Group-share blob `5c2c07d5497a44a200248e226e2beb10a7b38e45` khớp nguyên manual
+  của lượt guard ngày 24/10. So với nguồn 11 ca, chỉ chuyển hai lệnh ghi/in exit
+  vào heredoc root đã có guard; các bước G01–G03 giữ nguyên. Thay đổi này đã có
+  bằng chứng 4 ca guard, không cần chạy lại chỉ vì merge tài liệu.
+- Setup/verifier khớp nguồn W1-Q `2d91c39`; interface chỉ đổi câu tiến độ cuối,
+  hợp đồng user/group/path/mode/manifest giữ nguyên. Bốn helper lịch sử khớp
+  execution-source của lượt 11 ca; verify_main_report.py khớp runner của lượt 4 ca.
+- 14 kiểm thử helper, 26 Bash block manual, cú pháp Bash/Python và 6 bộ checksum
+  lịch sử đều đạt. Đây là kiểm tra nguồn/helper, không phải kết quả thực nghiệm VM mới.
+- 11 PASS vẫn thuộc nguồn W1-Q `2d91c39`, Việt `4a56506`, Phong `79c3309`,
+  HEAD local `4d91643` dirty. 4 PASS guard vẫn thuộc main `dccdee4`, HEAD local
+  `2eceba3` dirty. Không gộp thành 15 ca hoặc ghi 11 PASS trên main cuối.
+
+[Bằng chứng đối chiếu, giới hạn và lời xác nhận gửi Quyền](../raw/dai-vuong/20261025-main-integration-audit-r01/README.md).
+Quyền cập nhật README/tài liệu tiến độ và biên bản thuộc phần mình sau review;
+Khanh dùng kết quả kèm đúng nguồn. Các trạng thái chờ merge bên dưới là lịch sử.
+
+## Nội dung bàn giao trước xác nhận nguồn ngày 25/10/2026
+
 **11 PASS lịch sử ngày 21/10; 4 PASS guard report.txt trên nguồn main mới ngày 24/10.**
 Hai lượt có phạm vi và nguồn riêng; tuần 1 chưa chốt.
 

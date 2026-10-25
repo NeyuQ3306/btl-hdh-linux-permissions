@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2026-10-25T10:05:23.536473+07:00",
+  "kind": "read_only_source_audit",
+  "pinned_main": "af9a505d2c0c9ae5b6f3486034de9c5584ff881d",
+  "local_head": "88d378f24c4ae7f331e9d8c852bfc4520c69a553",
+  "local_status": "## test/vuong-main-report-review-20261024\n?? AGENTS.md\n",
+  "source_transport": "GitHub connector: pinned recursive tree; existing local Git blobs reused by SHA, missing blobs fetched and verified",
+  "main_tree_blobs_verified_before_edit": 254,
+  "materialized_source": "/tmp/w1-final-integration/main",
+  "new_vm_execution": false,
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "note": "Local HEAD is not the pinned main. No scenario, account, fixture, setup or reset executed."
+}

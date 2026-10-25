@@ -1,0 +1,116 @@
+{
+  "kind": "source_audit_not_vm_execution",
+  "pinned_main": "af9a505d2c0c9ae5b6f3486034de9c5584ff881d",
+  "verified_main_blobs": 252,
+  "excluded_living_documents": [
+    "tests/manual/HANDOFF.md",
+    "results/summary/week-1.md"
+  ],
+  "source_comparisons": [
+    {
+      "path": "demos/private/manual.md",
+      "reference": "tests/manual/handoffs/12/demos/private/manual.md",
+      "current_blob": "ce47b013e3b68bf9ddb866b050790b85a2bce8bd",
+      "reference_blob": "ce47b013e3b68bf9ddb866b050790b85a2bce8bd",
+      "equal": true
+    },
+    {
+      "path": "demos/shared-dir/manual.md",
+      "reference": "tests/manual/handoffs/11/demos/shared-dir/manual.md",
+      "current_blob": "78adf34b76e79b09c83eaf7d56cf53f5650ffe21",
+      "reference_blob": "78adf34b76e79b09c83eaf7d56cf53f5650ffe21",
+      "equal": true
+    },
+    {
+      "path": "demos/group-share/manual.md",
+      "reference": "results/raw/dai-vuong/20261024-094838-main-report-r01/manual.md",
+      "current_blob": "5c2c07d5497a44a200248e226e2beb10a7b38e45",
+      "reference_blob": "5c2c07d5497a44a200248e226e2beb10a7b38e45",
+      "equal": true
+    },
+    {
+      "path": "scripts/common/week1-setup.md",
+      "reference": "tests/manual/handoffs/main/scripts/common/week1-setup.md",
+      "current_blob": "86f4a85d374dff6f8c1d62cb2fd715dc230e5564",
+      "reference_blob": "86f4a85d374dff6f8c1d62cb2fd715dc230e5564",
+      "equal": true
+    },
+    {
+      "path": "scripts/common/verify-week1-env.sh",
+      "reference": "tests/manual/handoffs/main/scripts/common/verify-week1-env.sh",
+      "current_blob": "bb06466891779fd015a9f652b854c83ab7c92c65",
+      "reference_blob": "bb06466891779fd015a9f652b854c83ab7c92c65",
+      "equal": true
+    },
+    {
+      "path": "tests/manual/evidence.py",
+      "reference": "results/raw/dai-vuong/20261021-231610-manual-r01/execution-source/tests/manual/evidence.py",
+      "current_blob": "0818b0a020b2877a93c1edf4a5d1b7e186c597b1",
+      "reference_blob": "0818b0a020b2877a93c1edf4a5d1b7e186c597b1",
+      "equal": true
+    },
+    {
+      "path": "tests/manual/fixtures.py",
+      "reference": "results/raw/dai-vuong/20261021-231610-manual-r01/execution-source/tests/manual/fixtures.py",
+      "current_blob": "c03ec1fccda408c24199f2c0c32b31ee73d0c59f",
+      "reference_blob": "c03ec1fccda408c24199f2c0c32b31ee73d0c59f",
+      "equal": true
+    },
+    {
+      "path": "tests/manual/peer_state.py",
+      "reference": "results/raw/dai-vuong/20261021-231610-manual-r01/execution-source/tests/manual/peer_state.py",
+      "current_blob": "1c855954fd9de8ceb8ecd55539518d0136bc9de9",
+      "reference_blob": "1c855954fd9de8ceb8ecd55539518d0136bc9de9",
+      "equal": true
+    },
+    {
+      "path": "tests/manual/replay_handoffs.py",
+      "reference": "results/raw/dai-vuong/20261021-231610-manual-r01/execution-source/tests/manual/replay_handoffs.py",
+      "current_blob": "553e5e84e75217039e8d13ac16f02a2af5bcc12f",
+      "reference_blob": "553e5e84e75217039e8d13ac16f02a2af5bcc12f",
+      "equal": true
+    },
+    {
+      "path": "tests/manual/verify_main_report.py",
+      "reference": "results/raw/dai-vuong/20261024-094838-main-report-r01/runner.py",
+      "current_blob": "c772ca43815d5c83478c591962b0dbd939c1b360",
+      "reference_blob": "c772ca43815d5c83478c591962b0dbd939c1b360",
+      "equal": true
+    }
+  ],
+  "interface_change": "Only final progress sentence; contract lines identical",
+  "runtime_changes_since_guard_source": [],
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "tests/manual/test_helpers.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.040s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/manual/test_peer_replay.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.099s\n\nOK\n"
+    }
+  ],
+  "python_ast_files": 7,
+  "bash_files": 3,
+  "manual_bash_blocks": 26,
+  "historical_checksum_manifests": [
+    "results/raw/dai-vuong/20261019-204030-preflight-r01/SHA256SUMS",
+    "results/raw/dai-vuong/20261021-231133-manual-r01/SHA256SUMS",
+    "results/raw/dai-vuong/20261021-231610-manual-r01/SHA256SUMS",
+    "results/raw/dai-vuong/20261024-094733-main-report-r01/SHA256SUMS",
+    "results/raw/dai-vuong/20261024-094838-main-report-r01/SHA256SUMS",
+    "results/raw/dai-vuong/20261024-review-pr15/SHA256SUMS"
+  ],
+  "new_vm_runs": 0,
+  "conclusion": "Source continuity confirmed; no changed runtime requires VM rerun"
+}
