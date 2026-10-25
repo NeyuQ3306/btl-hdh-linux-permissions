@@ -155,6 +155,95 @@ raise SystemExit(m.Scenario().run())
         self.assertEqual(sentinel.read_text(), 'untouched')
 
 
+@unittest.skipUnless(os.geteuid() == 0, 'isolated ownership checks require UID 0')
+class PutTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(prefix='phong-put-regression-')
+        self.base = Path(self.temp.name)
+        self.base.chmod(0o1770)
+        self.fd = os.open(self.base, module.FLAGS)
+        self.scenario = module.Scenario()
+        # Test-only identity mapping. Does not claim to exercise real Alice/Bob.
+        self.scenario.team = 0
+        self.scenario.actor_info = {'hdperm_alice': (0, 0, [0])}
+
+    def tearDown(self):
+        os.close(self.fd)
+        self.temp.cleanup()
+
+    def test_restore_existing_avoids_creat_under_emulated_protected_regular(self):
+        target = self.base / 'alice.txt'
+        target.write_bytes(module.ALICE + module.APPEND)
+        target.chmod(0o644)
+        inode = target.stat().st_ino
+        real_open = os.open
+        seen = []
+        def protected_open(name, flags, *args, **kwargs):
+            if name == 'alice.txt' and kwargs.get('dir_fd') == self.fd:
+                seen.append(flags)
+                if flags & os.O_CREAT and target.exists():
+                    raise PermissionError(13, 'emulated protected_regular=2', name)
+            return real_open(name, flags, *args, **kwargs)
+        with patch.object(module.os, 'open', side_effect=protected_open):
+            self.scenario.put(self.fd, 'alice.txt', module.ALICE)
+        self.assertTrue(seen)
+        self.assertTrue(all(not flags & (os.O_CREAT | os.O_TRUNC) for flags in seen))
+        self.assertEqual(target.read_bytes(), module.ALICE)
+        self.assertEqual(target.stat().st_ino, inode)
+        self.assertEqual(target.stat().st_mode & 0o7777, 0o644)
+        self.assertEqual((target.stat().st_uid, target.stat().st_gid), (0, 0))
+        self.assertEqual(self.base.stat().st_mode & 0o7777, 0o1770)
+
+    def test_new_fixture_uses_exclusive_creation(self):
+        real_open = os.open
+        flags_seen = []
+        def trace(name, flags, *args, **kwargs):
+            flags_seen.append(flags)
+            return real_open(name, flags, *args, **kwargs)
+        with patch.object(module.os, 'open', side_effect=trace):
+            self.scenario.put(self.fd, 'alice.txt', module.ALICE)
+        create_flags = [f for f in flags_seen if f & os.O_CREAT]
+        self.assertEqual(len(create_flags), 1)
+        self.assertTrue(create_flags[0] & os.O_EXCL)
+        self.assertEqual((self.base / 'alice.txt').read_bytes(), module.ALICE)
+
+    def test_racing_creation_preserves_other_entry(self):
+        target = self.base / 'alice.txt'
+        real_open = os.open
+        def race(name, flags, *args, **kwargs):
+            if flags & os.O_CREAT:
+                target.write_bytes(b'foreign data')
+            return real_open(name, flags, *args, **kwargs)
+        with patch.object(module.os, 'open', side_effect=race):
+            with self.assertRaises(FileExistsError):
+                self.scenario.put(self.fd, 'alice.txt', module.ALICE)
+        self.assertEqual(target.read_bytes(), b'foreign data')
+
+    def test_existing_wrong_owner_preserved(self):
+        target = self.base / 'alice.txt'
+        target.write_bytes(b'foreign data')
+        target.chmod(0o644)
+        self.scenario.actor_info['hdperm_alice'] = (61001, 0, [0])
+        with self.assertRaisesRegex(RuntimeError, 'unrecognized existing fixture'):
+            self.scenario.put(self.fd, 'alice.txt', module.ALICE)
+        self.assertEqual(target.read_bytes(), b'foreign data')
+
+    def test_links_cannot_overwrite_outside_file(self):
+        outside = self.base / 'outside'
+        outside.write_bytes(b'foreign data')
+        target = self.base / 'alice.txt'
+        for kind in ('symlink', 'hardlink'):
+            with self.subTest(kind=kind):
+                if kind == 'symlink':
+                    target.symlink_to(outside)
+                else:
+                    os.link(outside, target)
+                with self.assertRaises((OSError, RuntimeError)):
+                    self.scenario.put(self.fd, 'alice.txt', module.ALICE)
+                self.assertEqual(outside.read_bytes(), b'foreign data')
+                target.unlink()
+
+
 class EvidenceTests(unittest.TestCase):
     def capture(self, events):
         worker = SimpleNamespace(stdout=io.StringIO(''.join(json.dumps(e) + '\n' for e in events)),

@@ -223,15 +223,29 @@ class Scenario:
                 and data['data'].encode() in contents, 'unrecognized fixture: ' + name)
 
     def put(self, directory, name, data):
-        # Open without truncation, validate the opened inode, then change it.
-        f = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600,
-                    dir_fd=directory)
+        # O_CREAT on an existing Alice file in root's sticky directory can be
+        # refused by fs.protected_regular=2, even for root. Never use it to reopen.
+        flags = os.O_WRONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+        created = False
+        try:
+            f = os.open(name, flags, dir_fd=directory)
+        except FileNotFoundError:
+            # A racing entry must fail with EEXIST, never be followed/overwritten.
+            f = os.open(name, flags | os.O_CREAT | os.O_EXCL, 0o600, dir_fd=directory)
+            created = True
         try:
             s = os.fstat(f)
             require(stat.S_ISREG(s.st_mode) and s.st_nlink == 1, 'unsafe write target')
+            entry = os.stat(name, dir_fd=directory, follow_symlinks=False)
+            require((s.st_dev, s.st_ino) == (entry.st_dev, entry.st_ino), 'write target replaced')
+            uid, gid, _ = self.actor_info['hdperm_alice']
+            if created:
+                require(s.st_uid == 0 and stat.S_IMODE(s.st_mode) == 0o600, 'unsafe created fixture')
+            else:
+                require(s.st_uid == uid and s.st_gid in (gid, self.team)
+                        and stat.S_IMODE(s.st_mode) in (0o644, 0o664), 'unrecognized existing fixture')
             os.ftruncate(f, 0)
             os.write(f, data)
-            uid, gid, _ = self.actor_info['hdperm_alice']
             os.fchown(f, uid, gid)
             os.fchmod(f, 0o644)
         finally:
@@ -363,6 +377,10 @@ def coordinate():
                     kind='shared-dir-automated-execution', platform=os.uname(), coordinator_uid=os.getuid(),
                     source_sha256={p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                                    for p in (Path(__file__), HERE / 'run.sh')})
+    try:
+        metadata['fs.protected_regular'] = Path('/proc/sys/fs/protected_regular').read_text().strip()
+    except OSError as exc:
+        metadata['fs.protected_regular'] = dict(read_error=str(exc))
     for key, args in [('git_sha', ['git', 'rev-parse', 'HEAD']),
                       ('git_status', ['git', 'status', '--short']),
                       ('virtualization', ['systemd-detect-virt']),
