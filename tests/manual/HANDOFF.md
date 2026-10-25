@@ -1,5 +1,71 @@
 # Bàn giao W1-W — Đại Vương
 
+## Cập nhật 24/10/2026 — main mới và review #15
+
+**Guard report.txt: 4 PASS / 0 FAIL / 0 NOT_RUN. Tài liệu #15 đã approve. Tuần 1 chưa chốt.**
+
+[Review #15](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/15#pullrequestreview-5636478823)
+tại head `3e4c4382254bbbc66a962af5f1918f91beb9d182`, base/main
+`dccdee4278d360dcb2d866e557d87e09c409b77d`: đã đọc đủ 5 tệp, đối chiếu trạng thái
+#14/#10 và nguồn bằng chứng; workflow Syntax check success. Không phát hiện lỗi chặn
+duyệt tài liệu; không merge. Review được gửi trước lượt VM thành công bên dưới.
+
+Run VM: [20261024-094838-main-report-r01](../../results/raw/dai-vuong/20261024-094838-main-report-r01/).
+Người dùng chạy trên Terminal VM; Codex chuẩn bị helper và đối chiếu log/snapshot.
+Ubuntu 24.04.4, kernel 7.0.0-38-generic, ext4 `/dev/sda2`.
+
+| Nguồn | SHA / trạng thái |
+|---|---|
+| Main qua GitHub connector | `dccdee4278d360dcb2d866e557d87e09c409b77d` |
+| Blob manual group-share đã thực thi | `5c2c07d5497a44a200248e226e2beb10a7b38e45` |
+| HEAD local khi chạy | `2eceba337e647582fbccd973890711f36cd43978`, **dirty** |
+| Private/shared-dir | Nguyên blob so với snapshot lịch sử đã chạy; không chạy lại P/G/D trong lượt này |
+
+Git fetch HTTPS thiếu credentials nên lấy nguồn qua connector, ghim SHA và kiểm tra
+Git blob hash. Helper trích nguyên khối chuẩn bị fixture của manual main, không dùng
+replay_handoffs.py cũ. Root chuẩn bị; lệnh ghi chạy qua `sudo -u hdperm_alice`.
+Mount namespace riêng bind project rỗng vào đúng đường dẫn demo, root:hdperm_team 2770.
+Không đổi nội dung manual, không đổi account/group hoặc fixture gốc.
+
+| Ca | Expected / actual | Kết luận |
+|---|---|---|
+| REPORT_EXISTING | Tệp sẵn Bob:Bob 0640; exit 1, giữ nguyên byte/hash/owner/group/mode/inode/mtime/ctime | PASS |
+| REPORT_NEW | Tệp vắng; exit 0; đúng `Bao cao cua nhom` + LF, Alice:hdperm_team 0660 | PASS |
+| REPORT_REPEAT | Chạy lại với tệp vừa tạo; exit 1, toàn bộ trạng thái không đổi | PASS |
+| REPORT_SYMLINK | Symlink treo; exit 1, link/inode không đổi, không tạo đích | PASS |
+
+Sau unmount, report.txt gốc vẫn inode `812115`, Alice:hdperm_team 0660, 33 byte,
+SHA-256 `2d18f69000b85c7822ac2381fca4041a54e03072ab558c822d1ff0e4f61d1c5b`.
+Snapshot đối chiếu cả nội dung/hash/quyền/inode/mtime/ctime; loại atime vì đọc có thể đổi nó.
+
+- [Log](../../results/raw/dai-vuong/20261024-094838-main-report-r01/terminal.log),
+  [snapshot/result](../../results/raw/dai-vuong/20261024-094838-main-report-r01/worker-result.json),
+  [CSV](../../results/raw/dai-vuong/20261024-094838-main-report-r01/result.csv),
+  [metadata](../../results/raw/dai-vuong/20261024-094838-main-report-r01/metadata.txt); checksum đã đối chiếu.
+- [Nguồn/review/kết luận](../../results/raw/dai-vuong/20261024-review-pr15/conclusion.md).
+- Lượt [09:47:33](../../results/raw/dai-vuong/20261024-094733-main-report-r01/) dừng trước
+  ca đầu vì findmnt tra tệp chưa có: **4 NOT_RUN**, lỗi helper W1-W đã sửa, tệp gốc
+  nguyên trạng. Giữ nguyên log/script/checksum lượt lỗi.
+
+Kết luận mới xác nhận guard main dccdee4 trong VM với mount namespace riêng,
+cùng đối chiếu blob private/shared-dir không đổi. Không gọi 4 ca này là chạy lại
+11 ca hoặc nghiệm thu main cuối sau các PR chưa tích hợp. 11 PASS lịch sử vẫn giữ nguồn cũ.
+#13 đã được Việt/Phong review và merge 1893f8a; trạng thái chờ review bên dưới là lịch sử.
+
+| Người | Việc tiếp theo |
+|---|---|
+| Việt / Phong | Review bằng chứng/helper mới của Vương theo CONTRIBUTING; Việt còn review P/G #10 |
+| Quyền | Nhận approval #15, kiểm tra CI/review và tích hợp khi đủ điều kiện; nhận kiểm chứng mới để cập nhật tài liệu thuộc phần Quyền; tích hợp #10 sau đủ review |
+| Khanh | Xử lý góp ý P/G #10 nếu có; đồng bộ main, dẫn đúng nguồn bằng chứng |
+| Vương | Đối chiếu main cuối sau tích hợp #10/#15/gói này; chạy lại phần bị ảnh hưởng nếu hành vi/giao diện đổi; kết luận đúng phạm vi trước khi Quyền chốt tuần |
+
+Không cần chạy lại setup tạo user hoặc xóa report.txt gốc. Không merge/xác nhận thay thành viên.
+Tài liệu sống thuộc Quyền do Quyền cập nhật; phần này chỉ sửa tệp W1-W.
+
+## Lịch sử bàn giao 21–22/10 — trạng thái tại thời điểm đó
+
+Phần dưới giữ nguyên từ main để truy vết; trạng thái hiện tại được ghi ở trên.
+
 ## Kết quả chuyển review
 
 **11 PASS / 0 FAIL / 0 NOT_RUN** ở lượt hoàn chỉnh trên VM Vương ngày 21/10/2026,
