@@ -78,3 +78,26 @@
     - Kiểm tra nghiêm ngặt sự tồn tại của `marker file` định danh sandbox trước khi thực thi xóa.
     - Không can thiệp vào thư mục cá nhân (`/home/*`) hay dữ liệu hệ thống thật.
     - Giữ nguyên thư mục lưu trữ log kiểm thử để phục vụ đối chiếu.
+
+---
+
+### Q9: Làm thế nào script kiểm thử tự động (`run_all.sh`) nhận biết được một thao tác là Thành công (PASS) hay Thất bại (FAIL) mà không cần mắt người nhìn?
+- **Trả lời:**
+  - Script sử dụng cơ chế bắt **mã thoát (Exit Code)** của hệ điều hành. Khi một lệnh chạy thành công, nó trả về mã `0`; khi bị từ chối quyền (Permission denied), nó trả về mã khác `0` (thường là `1` hoặc `126`/`127`).
+  - Ngoài exit code, script còn kết hợp lệnh `stat -c "%a"` để kiểm tra tính chính xác của mode phân quyền trên tệp và bắt luồng lỗi chuẩn (stderr) để đối chiếu đúng với kỳ vọng.
+
+---
+
+### Q10: Việc chạy script khôi phục (`reset.sh`) có nguy cơ vô tình xóa nhầm dữ liệu thật của hệ thống hay không? Nhóm phòng chống thế nào?
+- **Trả lời:**
+  - Hoàn toàn **KHÔNG**. Nhóm sử dụng kỹ thuật **Marker File** (Tệp đánh dấu) để khóa an toàn. 
+  - Trong quá trình `setup.sh`, script sẽ tạo một tệp ẩn đặc biệt (ví dụ `.hdperm_sandbox_marker`) tại `/srv/hdh-permissions-demo`. 
+  - Lệnh `reset.sh` được lập trình để kiểm tra: chỉ khi nào tìm thấy chính xác marker file này, nó mới kích hoạt lệnh `rm -rf`. Nếu chạy nhầm ở thư mục gốc `/` hoặc `/home`, script sẽ báo lỗi và dừng ngay lập tức.
+
+---
+
+### Q11: Tại sao các lệnh kiểm chứng yêu cầu mô phỏng quyền User thường, nhưng bản thân script `run_all.sh` lại yêu cầu chạy dưới quyền `sudo/root`?
+- **Trả lời:**
+  - Script tổng `run_all.sh` cần quyền quản trị `sudo` để đóng vai trò làm **người điều phối (orchestrator)**. 
+  - Nó cần đặc quyền này để thiết lập môi trường tĩnh (fixture) ở trạng thái chuẩn, sau đó ép tiến trình mượn quyền của các user test thông qua cú pháp `sudo -u hdperm_bob -- lệnh_cần_chạy`. Bản thân lệnh thực thi bên trong vẫn bị giới hạn quyền như một user bình thường.
+  

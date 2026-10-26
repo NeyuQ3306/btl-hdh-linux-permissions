@@ -1,22 +1,19 @@
-# Kịch bản Mục tiêu Demo (Thời lượng: ≤ 10 phút)
+# Kịch bản Mục tiêu Demo Tuần 2 (Thời lượng: ≤ 9 phút)
 
 **Ghi chú chung:**
-- Tổng thời lượng thực tế phải kiểm soát nghiêm ngặt ≤ 10 phút.
-- Minh Quyền đại diện thao tác trực tiếp trên Terminal duy nhất để giảm thiểu thời gian chuyển đổi máy/màn hình.
+- Tổng thời lượng thực tế kiểm soát nghiêm ngặt ≤ 9 phút.
+- **Trọng tâm Tuần 2:** Minh Quyền chạy các script tự động (`setup.sh`, các script tình huống, `run_all.sh`, `reset.sh`) trên Terminal duy nhất. Người trình bày giải thích chi tiết diễn biến từng ca kiểm thử theo script.
 
 ---
 
-| Thời gian | Nội dung trình bày & Thao tác | Người phụ trách |
+| Thời gian | Nội dung trình bày & Thao tác kiểm chứng chi tiết | Người phụ trách |
 |---|---|---|
-| **0:00–0:45** | **Tình huống & Mục tiêu:**<br>- Mở đầu, giới thiệu nhóm 5 và đề tài Quản lý quyền truy cập/chia sẻ dữ liệu trên Linux.<br>- Nêu ngắn gọn 3 tình huống demo cốt lõi. | **Khanh** |
-| **0:45–2:00** | **Cơ sở môi trường & Lý thuyết:**<br>- Trình bày mô hình 3 user (`hdperm_alice`, `hdperm_bob`, `hdperm_outside`) và nhóm `hdperm_team`.<br>- Giải thích cơ bản về `rwx`, `u/g/o` và vị trí môi trường thử nghiệm sandbox. | **Quyền** |
-| **2:00–4:00** | **Tình huống 1 (Tệp riêng tư):**<br>- *Chuẩn bị:* Vì `private/` không cấp quyền ghi cho Alice, `root` chuẩn bị sẵn tệp `secret.txt` (mode `0600`, sở hữu bởi `hdperm_alice`).<br>- *Thao tác 1:* `hdperm_alice` kiểm chứng đọc/ghi thành công. `hdperm_bob` cố truy cập bị từ chối.<br>- *Thao tác 2:* Đổi mode thành `0640` **và đổi group thành `hdperm_team`**. `hdperm_bob` đọc thành công nhưng không thể sửa. | **Việt** |
-| **4:00–5:30** | **Tình huống 2 (Chia sẻ trong nhóm):**<br>- *Thao tác:* Tại thư mục `project/` (`root:hdperm_team`, mode `2770`). Tệp `report.txt` (`Alice:hdperm_team`, mode `0660`) cho phép Alice/Bob cùng đọc, sửa. Người ngoài bị chặn.<br>- *Giải thích:* Bật `setgid` để giữ group cho tệp mới; kết hợp `umask 0002` để có group-write (vì bản thân `setgid` không tự cấp quyền ghi). | **Việt** |
-| **5:30–7:30** | **Tình huống 3 (Quyền xóa thư mục, Traversal & Sticky bit):**<br>- **D01 (Traversal):** Tại thư mục `shared/traversal`, rút quyền `x` (mode `0760`) khiến Bob bị chặn đọc tệp. Sau đó đổi `0760` -> `0770` (khôi phục `x` trước các thao tác kế tiếp) và đối chứng việc Bob đọc thành công cùng tệp `0644`.<br>- **D02 (Xóa tệp chưa có sticky):** Tại thư mục `shared/` (mode `0770`), Bob xóa thành công tệp `0644` của Alice.<br>- **D03 (Sticky bit):** Tạo lại tệp Alice rồi cấp mode `1770` cho thư mục `shared/`. Bob cố xóa/đổi tên tệp của Alice nhưng bị từ chối.<br>- **D04 (Quyền cá nhân trong sticky bit):** Bob tự tạo, đổi tên và xóa tệp của chính mình trong thư mục `shared/` (`1770`) thành công. | **Phong** |
-| **7:30–8:30** | **Đối chiếu Kiểm thử & Hướng đi Tuần 2:**<br>- Báo cáo kết quả chạy kiểm thử thủ công ở Tuần 1.<br>- Trình bày hướng thiết kế tự động hóa cho Tuần 2: Xây dựng script setup/reset đưa môi trường về trạng thái sạch mà không xóa log, không ảnh hưởng hệ thống thật. | **Vương** |
-| **8:30–9:00** | **Kết luận & Hạn chế:**<br>- Tóm tắt kết quả đạt được qua 3 tình huống.<br>- Nêu ngắn gọn hạn chế của phân quyền POSIX chuẩn. | **Khanh** |
-| **9:00–10:00**| **Quỹ thời gian dự phòng:**<br>- Dành cho các thao tác gõ lệnh phát sinh hoặc xử lý sự cố kịch bản. | **Cả nhóm** |
+| **0:00–1:00** | **Tình huống & Mục tiêu:**<br>- **Khanh:** Giới thiệu nhóm 5, đề tài Quản lý quyền truy cập/chia sẻ dữ liệu trên Linux và 3 tình huống cốt lõi.<br>- **Quyền (Thao tác):** Chạy `scripts/setup.sh` để tự động khởi tạo không gian sandbox `/srv/hdh-permissions-demo`, tạo 3 user demo (`hdperm_alice`, `hdperm_bob`, `hdperm_outside`), nhóm `hdperm_team`, khóa mật khẩu và gán shell `nologin`. | **Khanh & Quyền** |
+| **1:00–2:30** | **Tình huống 1 (Tệp riêng tư - Run `demos/private/run.sh`):**<br>- *Chuẩn bị:* Vì `private/` không có quyền ghi cho Alice, `root` chuẩn bị sẵn tệp `secret.txt` (mode `0600`, thuộc `hdperm_alice`).<br>- **P01 & P02 (Mode 0600):** `hdperm_alice` kiểm chứng đọc/ghi thành công. `hdperm_bob` cố truy cập bị từ chối hoàn toàn, nội dung/hash tệp giữ nguyên.<br>- **P03 & P04 (Mode 0640):** Đổi mode thành `0640` và cấp group `hdperm_team`. `hdperm_bob` đọc đúng nội dung nhưng bị từ chối khi cố ghi/sửa tệp. | **Việt** |
+| **2:30–4:00** | **Tình huống 2 (Chia sẻ trong nhóm - Run `demos/group-share/run.sh`):**<br>- **G01 (Đồng kiểm soát):** Cấu hình thư mục `project/` (`root:hdperm_team`, mode `2770`). Tệp `report.txt` (mode `0660`) cho phép Alice và Bob cùng đọc và thêm dòng báo cáo thành công.<br>- **G02 (Chặn người ngoài):** `hdperm_outside` bị từ chối `cd` và đọc nội dung trong thư mục nhóm.<br>- **G03 (Kế thừa umask & setgid):** Bob tạo tệp mới trong thư mục nhóm. Nhờ `setgid` (`g+s`) kết hợp `umask 0002`, tệp mới tự động thuộc group `hdperm_team` với mode `0664` (đảm bảo `group-write`). Giải thích: `umask` chỉ loại bỏ quyền, không tự cấp thêm nếu lệnh tạo tệp không yêu cầu. | **Việt** |
+| **4:00–5:45** | **Tình huống 3 (Quyền xóa thư mục, Traversal & Sticky bit - Run `demos/shared-dir/run.sh`):**<br>- **D01 (Traversal):** Tại `shared/traversal`, rút quyền `x` (mode `0760`) khiến Bob bị chặn đọc tệp. Đổi `0760` -> `0770` (khôi phục `x`) để đối chứng Bob đọc lại tệp `0644` thành công.<br>- **D02 (Xóa tệp chưa sticky):** Tại `shared/` (mode `0770`), Bob xóa thành công tệp `0644` của Alice vì Bob có quyền `w+x` trên thư mục cha.<br>- **D03 (Sticky bit `1770`):** Re-create tệp Alice rồi đổi mode thư mục lên `1770` (`drwxrwx--T`). Bob cố xóa hoặc đổi tên tệp của Alice nhưng bị hệ thống từ chối.<br>- **D04 (Quyền cá nhân):** Bob tự tạo, đổi tên và xóa tệp của chính mình trong `shared/` (`1770`) thành công. | **Phong** |
+| **5:45–7:30** | **Đối chiếu Kiểm thử & Tự động hóa:**<br>- **Vương (Thao tác 1):** Chạy `tests/automated/run_all.sh` tự động quét ma trận kiểm thử, bắt mã thoát (exit code `0` / non-zero) và kiểm tra `stat mode` $\rightarrow$ Xuất báo cáo **11 PASS, 0 FAIL, 0 NOT_RUN**.<br>- **Vương (Thao tác 2):** Chạy `scripts/reset.sh`. Giải thích cơ chế an toàn: Script kiểm tra **Marker File** (`.hdperm_sandbox_marker`) trước khi dọn dẹp, không xóa log và không ảnh hưởng hệ thống thật. | **Vương** |
+| **7:30–8:15** | **Kết luận & Hạn chế:**<br>- **Khanh:** Tổng kết thành công của mô hình phân quyền POSIX chuẩn, `setgid`, `umask` và `sticky bit` được tự động hóa hoàn toàn.<br>- Nêu hạn chế cứng 3 cấp (`u/g/o`) của POSIX và hướng mở rộng sang ACL/SELinux cho doanh nghiệp. | **Khanh** |
+| **8:15–9:00** | **Quỹ thời gian dự phòng:**<br>- Dành cho độ trễ hệ thống hoặc trả lời câu hỏi nhanh. | **Cả nhóm** |
 
 ---
-
-*Lưu ý: Tuần 3 cả nhóm phải tổ chức tổng duyệt ít nhất 3 lượt và ghi chép thời lượng thực tế vào biên bản.*
