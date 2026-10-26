@@ -3,7 +3,7 @@
 ## Triển khai W2-Q — bản chờ review và nghiệm thu VM
 
 Đã bổ sung setup/reset/verify/launcher và helper chuyển user. Xem [giao diện, cách chạy và thứ tự công việc tuần 2](docs/plan/thu-tu-cong-viec-tuan-2.md).
-Chưa nghiệm thu W2-Q trên VM; chưa có đủ run.sh của ba scenario trong main. Launcher từ chối scenario chưa bàn giao; không coi bộ khung này là demo trọn bộ đã đạt.
+Đã có bằng chứng VM cho setup mới trên clone, adopt/helper/reset lặp và launcher shared-dir; chờ Vương kết luận review W2-Q. Chưa tích hợp đủ ba scenario vào main hoặc nghiệm thu launcher all. Xem cập nhật ngày 26/10 trong tài liệu bàn giao.
 
 
 ## Chốt tuần 1 — 25/10/2026

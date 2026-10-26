@@ -1,7 +1,19 @@
 # W2-Q — Giao diện đóng gói và thứ tự bàn giao tuần 2
 
 Ngày 25/10/2026; hạn helper Quyền 26/10, scenario Việt/Phong 27/10, kiểm thử 29/10, chốt 30/10.
-Trạng thái: bản triển khai để review; chưa nghiệm thu setup/reset/launcher trên VM. Reviewer W2-Q: Đại Vương.
+Trạng thái hiện tại: có bằng chứng VM theo cập nhật 26/10 bên dưới, chờ reviewer Đại Vương kết luận. Các mục kiểm tra ngày 25/10 là lịch sử.
+
+## Cập nhật bàn giao ngày 26/10/2026
+
+W2-Q đã có bằng chứng VM, chờ Đại Vương kết luận review; chưa nghiệm thu toàn bộ tuần 2.
+
+- Code môi trường: 05127aa. Hai P2 mount/ancestor đã được Vương tái kiểm; hai test mount thật đạt theo review 5643924467.
+- Theo review Vương 5644065090 và 5644136265: adopt/verify/helper thật, reset hai lượt và launcher shared-dir đạt trên VM; account hashes, sentinel và 279 tệp lịch sử được bảo toàn trong phạm vi theo dõi. Nguồn kết hợp W2-Q 05127aa với shared-dir d938e82; không phải lượt launcher all.
+- Bằng chứng Quyền: results/raw/minh-quyen/20261026-003640-w2-fresh-demo-clone-r02/. Nguồn chạy 05127aa, commit đóng gói b8a37a6; setup tạo mới và verify exit 0, bốn checksum khớp. Đây là Full Clone đã dọn account/group/sandbox demo, không phải Ubuntu cài mới hoặc nghiệm thu VM thứ hai độc lập.
+- PR #20 của Phong đã Ready và Vương approve tại d938e82. PR #22 của Việt tại b277c5f đã bàn giao P/G; review Quyền phát hiện sáu result.csv trên GitHub bị đổi CRLF thành LF, không khớp checksum. Chờ Việt khôi phục byte gốc và bảo vệ khỏi chuẩn hóa newline; chưa duyệt PR #22.
+- Còn: Vương kết luận #21; Việt sửa gói bằng chứng #22; Quyền tích hợp sau review; Vương bàn giao run_all.sh và xác nhận 11 ca/launcher all/reset trên nguồn chung; Vương cùng Khanh nghiệm thu VM thứ hai. Khanh cập nhật báo cáo, slide, kịch bản 9 phút và Q&A.
+
+Các kết quả lịch sử bên dưới giữ nguyên nguồn/phạm vi; không gán PASS cho bản tích hợp chưa chạy.
 
 ## 1. Chạy trên VM Ubuntu
 
@@ -23,7 +35,7 @@ bash scripts/run_demo.sh all
 ```
 
 Launcher kiểm tra đủ run.sh trước khi reset; thiếu scenario thì dừng, không báo chạy thành công.
-Hiện main chưa có run.sh của Việt/Phong; Phong có draft #20, không tự merge hoặc sửa phần Phong.
+Main chưa tích hợp run.sh: Phong có PR #20 đã Ready/approve; Việt có PR #22 chờ xử lý review. Tích hợp sau đủ điều kiện.
 Không dùng manual nguyên khối ngay sau một lượt scenario chưa reset vì fixture có guard tồn tại.
 Setup không tự reset dữ liệu có sẵn. Nếu tạo mới lỗi giữa chừng, giữ log và phục hồi snapshot; không xóa account để chạy tiếp.
 
@@ -57,7 +69,7 @@ Setup không tự reset dữ liệu có sẵn. Nếu tạo mới lỗi giữa ch
 
 Không chờ tuần tự toàn bộ: Việt/Phong/Vương có thể phát triển từ nhánh W2-Q để phản hồi giao diện; chỉ nghiệm thu trên nguồn commit cụ thể. Không push main hoặc tự duyệt phần của mình.
 
-## 4. Kiểm tra đã làm và còn thiếu
+## 4. Lịch sử kiểm tra trước các lượt VM ngày 25–26/10
 
 Cục bộ: 7 kiểm thử isolated reset/guard/khóa đạt; Bash syntax và Python AST/CLI help được kiểm tra. Kiểm thử dùng thư mục tạm và UID của host, không gọi /srv, useradd, sudo hoặc scenario VM.
 Chưa chạy setup mới/adopt/actor thật/launcher đủ ba scenario trên Ubuntu VM; chưa xác nhận hai lượt nghiệm thu W2-Q. Không công bố phần W2-Q hoàn tất nghiệm thu trước Vương review và log VM.
