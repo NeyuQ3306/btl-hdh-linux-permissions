@@ -83,16 +83,16 @@
 
 ### Q9: Làm thế nào script kiểm thử tự động (`run_all.sh`) nhận biết được một thao tác là Thành công (PASS) hay Thất bại (FAIL) mà không cần mắt người nhìn?
 - **Trả lời:**
-  - Script sử dụng cơ chế bắt **mã thoát (Exit Code)** của hệ điều hành. Khi một lệnh chạy thành công, nó trả về mã `0`; khi bị từ chối quyền (Permission denied), nó trả về mã khác `0` (thường là `1` hoặc `126`/`127`).
-  - Ngoài exit code, script còn kết hợp lệnh `stat -c "%a"` để kiểm tra tính chính xác của mode phân quyền trên tệp và bắt luồng lỗi chuẩn (stderr) để đối chiếu đúng với kỳ vọng.
+  - Kịch bản không chỉ bắt mã thoát (exit code), mà còn phải kiểm tra thông báo lỗi cụ thể để xác nhận đúng nguyên nhân.
+  - Các mã `126` (Permission denied khi thực thi) hoặc `127` (Command not found) không đủ để chứng minh một hành động bị từ chối quyền (denial) đúng như mong đợi của kịch bản (ví dụ: bị từ chối quyền đọc/ghi).
+  - Do đó, script kết hợp kiểm tra: (1) Exit code trả về; (2) Luồng lỗi chuẩn (stderr) phải chứa chuỗi báo lỗi "Permission denied" tương ứng; và (3) Lệnh `stat -c "%a"` để kiểm tra tính chính xác của mode phân quyền trên tệp.
 
 ---
 
 ### Q10: Việc chạy script khôi phục (`reset.sh`) có nguy cơ vô tình xóa nhầm dữ liệu thật của hệ thống hay không? Nhóm phòng chống thế nào?
 - **Trả lời:**
-  - Hoàn toàn **KHÔNG**. Nhóm sử dụng kỹ thuật **Marker File** (Tệp đánh dấu) để khóa an toàn. 
-  - Trong quá trình `setup.sh`, script sẽ tạo một tệp ẩn đặc biệt (ví dụ `.hdperm_sandbox_marker`) tại `/srv/hdh-permissions-demo`. 
-  - Lệnh `reset.sh` được lập trình để kiểm tra: chỉ khi nào tìm thấy chính xác marker file này, nó mới kích hoạt lệnh `rm -rf`. Nếu chạy nhầm ở thư mục gốc `/` hoặc `/home`, script sẽ báo lỗi và dừng ngay lập tức.
+  - Hoàn toàn **KHÔNG**. Nhóm không sử dụng các lệnh xóa đệ quy nguy hiểm (như `rm -rf` thư mục cha) mà dùng cơ chế **kiểm tra danh mục (catalog)**.
+  - Script `reset.sh` kiểm tra sự tồn tại của tệp `.hdperm-manifest` (do `setup.sh` sinh ra). Nó sẽ đọc tệp manifest này, dò tìm chính xác từng file/thư mục fixture đã tạo trước đó, và chỉ xóa các đường dẫn cụ thể được liệt kê. Điều này đảm bảo an toàn tuyệt đối cho các tệp hệ thống xung quanh.
 
 ---
 
