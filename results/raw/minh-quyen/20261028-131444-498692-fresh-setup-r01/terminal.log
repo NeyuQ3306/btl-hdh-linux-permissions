@@ -1,0 +1,111 @@
+$ id
+uid=1000(minh-quyen) gid=1000(minh-quyen) groups=1000(minh-quyen),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),114(lpadmin),123(lxd)
+
+exit_code=0
+$ uname -a
+Linux minh-quyen-VirtualBox 7.0.0-38-generic #38~24.04.4-Ubuntu SMP PREEMPT_DYNAMIC Mon Sep 14 16:37:11 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+
+exit_code=0
+$ cat /etc/os-release
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+
+exit_code=0
+$ systemd-detect-virt --vm
+oracle
+
+exit_code=0
+$ findmnt -T /srv
+TARGET SOURCE    FSTYPE OPTIONS
+/      /dev/sda2 ext4   rw,relatime
+
+exit_code=0
+$ git rev-parse HEAD
+fatal: not a git repository (or any of the parent directories): .git
+
+exit_code=128
+$ git status --short
+fatal: not a git repository (or any of the parent directories): .git
+
+exit_code=128
+$ sudo -n -- id
+uid=0(root) gid=0(root) groups=0(root)
+
+exit_code=0
+$ sudo -n -- test '!' -e /srv/hdh-permissions-demo
+
+exit_code=0
+$ sudo -n -- test '!' -L /srv/hdh-permissions-demo
+
+exit_code=0
+$ getent passwd hdperm_alice
+
+exit_code=2
+$ getent passwd hdperm_bob
+
+exit_code=2
+$ getent passwd hdperm_outside
+
+exit_code=2
+$ getent passwd hdperm_team
+
+exit_code=2
+$ getent group hdperm_alice
+
+exit_code=2
+$ getent group hdperm_bob
+
+exit_code=2
+$ getent group hdperm_outside
+
+exit_code=2
+$ getent group hdperm_team
+
+exit_code=2
+$ sudo -n -- bash -x scripts/setup.sh
+passwd: password changed.
+passwd: password changed.
+passwd: password changed.
+Đã chuẩn bị nền; tiếp tục kiểm tra bước 4.
++ set -euo pipefail
++ export PATH=/usr/sbin:/usr/bin:/sbin:/bin
++ PATH=/usr/sbin:/usr/bin:/sbin:/bin
++++ dirname -- scripts/setup.sh
+++ cd -- scripts
+++ pwd -P
++ here=/home/minh-quyen/w2-collector-run/fresh-setup-package/source/scripts
++ exec python3 /home/minh-quyen/w2-collector-run/fresh-setup-package/source/scripts/common/environment.py setup
+
+exit_code=0
+$ sudo -n -- bash -x scripts/verify.sh
+Environment verified (not scenario PASS)
++ set -euo pipefail
++ export PATH=/usr/sbin:/usr/bin:/sbin:/bin
++ PATH=/usr/sbin:/usr/bin:/sbin:/bin
++++ dirname -- scripts/verify.sh
+++ cd -- scripts
+++ pwd -P
++ here=/home/minh-quyen/w2-collector-run/fresh-setup-package/source/scripts
++ exec python3 /home/minh-quyen/w2-collector-run/fresh-setup-package/source/scripts/common/environment.py verify
+
+exit_code=0
+$ sudo -n -- python3 /home/minh-quyen/w2-collector-run/fresh-setup-package/results/20261028-131444-498692-fresh-setup-r01/collector-source.py --snapshot
+{"accounts": {"hdperm_alice": {"gid": 1002, "groups": [1001, 1002], "shell": "/usr/sbin/nologin", "uid": 1001}, "hdperm_bob": {"gid": 1003, "groups": [1001, 1003], "shell": "/usr/sbin/nologin", "uid": 1002}, "hdperm_outside": {"gid": 1004, "groups": [1004], "shell": "/usr/sbin/nologin", "uid": 1003}}, "directories": {"base": {"device": 2050, "entries": [".hdperm-manifest", "private", "project", "shared"], "gid": 0, "inode": 270496, "mode": "0o755", "uid": 0}, "private": {"device": 2050, "entries": [], "gid": 0, "inode": 270501, "mode": "0o755", "uid": 0}, "project": {"device": 2050, "entries": [], "gid": 1001, "inode": 270502, "mode": "0o2770", "uid": 0}, "shared": {"device": 2050, "entries": [], "gid": 1001, "inode": 270503, "mode": "0o770", "uid": 0}}, "gid": 0, "groups": [0], "manifest": "hdh-permissions-demo:manual-v1\ngroup hdperm_team 1001\nuser hdperm_alice 1001 1002\nuser hdperm_bob 1002 1003\nuser hdperm_outside 1003 1004\ncomplete\n", "team": 1001, "uid": 0}
+
+exit_code=0
+$ findmnt -T /srv/hdh-permissions-demo
+TARGET SOURCE    FSTYPE OPTIONS
+/      /dev/sda2 ext4   rw,relatime
+
+exit_code=0
