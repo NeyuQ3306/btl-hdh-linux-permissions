@@ -1,0 +1,13 @@
+2026-10-25T16:29:48+09:00
+..s...
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+OK (skipped=1)
+usage: scenario.py [-h]
+
+W2-P shared-dir. Privileged preparation; actual operations use fresh sudo
+users.
+
+options:
+  -h, --help  show this help message and exit

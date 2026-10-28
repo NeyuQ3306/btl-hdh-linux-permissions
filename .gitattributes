@@ -7,3 +7,6 @@
 *.docx binary
 *.pptx binary
 *.png binary
+
+# Raw evidence is byte-exact: preserve CRLF/ANSI and source snapshots.
+results/raw/** -text -eol
