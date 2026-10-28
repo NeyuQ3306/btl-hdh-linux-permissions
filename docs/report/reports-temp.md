@@ -49,22 +49,19 @@
 ---
 
 ## 4. Triển khai Tự động hóa (Kết quả Tuần 2)
-- Nhóm đang hoàn thiện chuyển đổi từ thao tác thủ công sang tự động hóa bằng bash script và runner:
-  - `scripts/setup.sh --adopt-w1`: Khởi tạo môi trường sandbox trên nền đã có.
-  - `scripts/reset.sh`: Xác minh inventory từ `specs()` trong `environment.py` và tệp `.hdperm-manifest` trước khi thực hiện `unlink` fixture.
-  - `run_demo.sh` & các scenario tự động (`shared-dir`, ...).
-- **Quy trình kiểm thử tự động (Dự kiến):** Kịch bản `run_all.sh` đang trong quá trình tích hợp (chờ bàn giao runner chính thức). Khi hoàn thiện, script sẽ bắt exit code, mã lỗi `errno` dạng JSON từ Python actor và trạng thái tệp (owner/group/mode/hash/inode) để đánh giá PASS/FAIL. Nhánh `main` mới hiện vẫn chờ nghiệm thu đủ 11 ca tích hợp, launcher all, reset lặp và VM thứ hai.
+- Nhóm đã hoàn thành đóng gói và nghiệm thu kỹ thuật kịch bản tự động hóa trên bản nguồn tích hợp (commit `9bf3724`):
+  - `scripts/setup.sh --adopt-w1`: Khởi tạo và chuẩn hóa môi trường sandbox `/srv/hdh-permissions-demo`.
+  - `scripts/reset.sh`: Kiểm tra catalog `specs()` tại `environment.py` và `.hdperm-manifest` trước khi thực hiện `unlink` các fixture.
+  - `run_demo.sh` và bộ kịch bản tự động cho từng tình huống (`private`, `group-share`, `shared-dir`).
+- **Quy trình kiểm thử tự động:** Kịch bản launcher tổng đã thực thi và nghiệm thu kỹ thuật thành công 11/11 ca kiểm thử trên VM Ubuntu 24.04.4 LTS (ngày 28/10/2026). Kịch bản bắt mã thoát actor, mã lỗi `errno` dạng JSON từ Python actor (như `EPERM=1` cho sticky bit, `EACCES=13` cho tệp `0644`/thiếu `x`) và trạng thái tệp (owner/group/mode/hash/inode) để đánh giá PASS/FAIL. (Hiện nhánh `test/vuong-w2-automated-checks` đang chờ peer review và merge vào `main`).
 
 ---
 
 ## 5. Kết quả thực nghiệm
 
-- **Môi trường chạy thực tế:** Máy ảo Ubuntu 24.04.4 LTS (kernel 7.0.0-38-generic), chạy trên nền VirtualBox với hệ thống tệp ext4. Các thao tác đọc/ghi/tạo/xóa đều được thực thi dưới quyền người dùng demo thông qua lệnh `sudo -u` để đảm bảo tính phân lập.
-- **Kết quả Tuần 1 (Kiểm thử thủ công ngày 21/10/2026):** Hoàn tất 11/11 ca kiểm thử, kết quả đạt **11 PASS, 0 FAIL, 0 NOT_RUN** (người chạy: Đại Vương; ghim bằng chứng tại commit `2eceba3` gồm `result.csv`, `terminal.log`, `metadata.txt`, `review.json`).
-- **Tiến độ kiểm thử Tuần 2:**
-  - Đã nghiệm thu kết quả W2-D (phần thư mục chung / sticky bit của Phong) chạy 3 lượt, được Vương approve tại PR #20 (commit `d938e82`).
-  - Đã có kết quả W2-Q tại commit `05127aa`.
-  - Kết quả tổng hợp `run_all.sh` 11 ca trên nhánh `main` mới sẽ được cập nhật sau khi tích hợp xong.
+- **Môi trường chạy thực tế:** Máy ảo Ubuntu 24.04.4 LTS (kernel `7.0.0-38-generic`, VirtualBox), đĩa ext4.
+- **Kết quả Tuần 1 (Kiểm thử thủ công ngày 21/10/2026):** Hoàn tất 11/11 ca kiểm thử thủ công (đạt 11 PASS, ghim bằng chứng tại commit `2eceba3`).
+- **Kết quả Tuần 2 (Tự động hóa ngày 28/10/2026):** Vương đã thực thi nghiệm thu kỹ thuật lượt `all-r01` và `all-r02` trên mã nguồn tích hợp `9bf3724`, đạt **11/11 PASS** chính thức cho cả 3 tình huống (P01–P04, G01–G03, D01–D04).
 
 ---
 
