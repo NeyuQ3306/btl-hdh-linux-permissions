@@ -49,11 +49,11 @@
 ---
 
 ## 4. Triển khai Tự động hóa (Kết quả Tuần 2)
-- Nhóm đã hoàn thành đóng gói và nghiệm thu kỹ thuật kịch bản tự động hóa trên bản nguồn tích hợp (commit `9bf3724`):
-  - `scripts/setup.sh --adopt-w1`: Khởi tạo và chuẩn hóa môi trường sandbox `/srv/hdh-permissions-demo`.
-  - `scripts/reset.sh`: Kiểm tra catalog `specs()` tại `environment.py` và `.hdperm-manifest` trước khi thực hiện `unlink` các fixture.
-  - `run_demo.sh` và bộ kịch bản tự động cho từng tình huống (`private`, `group-share`, `shared-dir`).
-- **Quy trình kiểm thử tự động:** Kịch bản launcher tổng đã thực thi và nghiệm thu kỹ thuật thành công 11/11 ca kiểm thử trên VM Ubuntu 24.04.4 LTS (ngày 28/10/2026). Kịch bản bắt mã thoát actor, mã lỗi `errno` dạng JSON từ Python actor (như `EPERM=1` cho sticky bit, `EACCES=13` cho tệp `0644`/thiếu `x`) và trạng thái tệp (owner/group/mode/hash/inode) để đánh giá PASS/FAIL. (Hiện nhánh `test/vuong-w2-automated-checks` đang chờ peer review và merge vào `main`).
+- Nhóm đã hoàn thành đóng gói và tích hợp từ thao tác thủ công sang tự động hóa bằng bash script và runner:
+  - `scripts/setup.sh --adopt-w1`: Lệnh này dùng để nhận diện, tiếp quản và chuẩn hóa môi trường sandbox `/srv/hdh-permissions-demo` đã tồn tại từ Tuần 1. Nó không thực hiện chạy lại `fresh setup` (cài đặt mới từ đầu) hay `mount-ancestor` chỉ để phục vụ cho việc tổng hợp bằng chứng.
+  - `scripts/reset.sh`: Xác minh inventory từ `specs()` trong `environment.py` và tệp `.hdperm-manifest` trước khi thực hiện `unlink` fixture. Hai lượt chạy reset cho `exit 0`, bảo toàn nguyên vẹn snapshot.
+  - `run_demo.sh` & các scenario tự động (`private`, `group-share`, `shared-dir`, `all`).
+- **Quy trình kiểm thử tự động:** Script tổng (`run_all.sh` / launcher) đã chính thức được bàn giao và nghiệm thu. Script bắt exit code, mã lỗi `errno` dạng JSON từ Python actor và đối chiếu đa tầng trạng thái tệp (owner/group/mode/hash/inode) để đánh giá PASS/FAIL chính xác.
 
 ---
 

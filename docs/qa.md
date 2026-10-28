@@ -100,5 +100,5 @@
 
 ### Q11: Tại sao các lệnh kiểm chứng yêu cầu mô phỏng quyền User thường, nhưng bản thân script `run_all.sh` lại yêu cầu chạy dưới quyền `sudo/root`?
 - **Trả lời:**
-  - Script tổng `run_all.sh` (dự kiến) đóng vai trò làm **người điều phối (orchestrator)**.
+  - Script tổng `run_all.sh` (runner/launcher) đóng vai trò làm **người điều phối (orchestrator)**.
   - Nó cần đặc quyền quản trị `sudo` để khởi tạo trạng thái môi trường tĩnh (fixture), sau đó chuyển đổi ngữ cảnh tiến trình sang user thử nghiệm (thông qua Python actor / `sudo -u USER`) để thực thi lệnh. Bản thân các thao tác kiểm thử bên trong vẫn chạy dưới giới hạn quyền của người dùng thường.
