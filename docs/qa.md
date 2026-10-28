@@ -71,11 +71,10 @@
 - **Trả lời:**
   - **Phần nhóm tự phát triển:**
     - Toàn bộ kịch bản tình huống thực nghiệm.
-    - Script khởi tạo môi trường (`scripts/setup.sh`) và khôi phục trạng thái (`scripts/reset.sh`) (đang hoàn thiện cho Tuần 2).
+    - Script khởi tạo môi trường (`scripts/setup.sh`) và khôi phục trạng thái (`scripts/reset.sh`).
     - Bộ công cụ kiểm thử tự động kiểm tra mã lỗi và trạng thái tệp.
-  - **Mức độ an toàn của lệnh `reset`:** Script được thiết kế kiểm soát chặt chẽ để không ảnh hưởng dữ liệu ngoài demo:
-    - Chỉ thao tác khoanh vùng chính xác bên trong thư mục sandbox.
-    - Kiểm tra nghiêm ngặt sự tồn tại của `marker file` định danh sandbox trước khi thực thi xóa.
+  - **Mức độ an toàn của lệnh `reset`:** Script được thiết kế kiểm soát trong phạm vi sandbox (giả định đã qua kiểm tra hợp lệ):
+    - Dựa vào danh mục `specs()` trong `scripts/common/environment.py` và tệp `.hdperm-manifest` để xác minh inventory trước khi thực hiện `unlink`.
     - Không can thiệp vào thư mục cá nhân (`/home/*`) hay dữ liệu hệ thống thật.
     - Giữ nguyên thư mục lưu trữ log kiểm thử để phục vụ đối chiếu.
 
@@ -83,21 +82,23 @@
 
 ### Q9: Làm thế nào script kiểm thử tự động (`run_all.sh`) nhận biết được một thao tác là Thành công (PASS) hay Thất bại (FAIL) mà không cần mắt người nhìn?
 - **Trả lời:**
-  - Kịch bản không chỉ bắt mã thoát (exit code), mà còn phải kiểm tra thông báo lỗi cụ thể để xác nhận đúng nguyên nhân.
-  - Các mã `126` (Permission denied khi thực thi) hoặc `127` (Command not found) không đủ để chứng minh một hành động bị từ chối quyền (denial) đúng như mong đợi của kịch bản (ví dụ: bị từ chối quyền đọc/ghi).
-  - Do đó, script kết hợp kiểm tra: (1) Exit code trả về; (2) Luồng lỗi chuẩn (stderr) phải chứa chuỗi báo lỗi "Permission denied" tương ứng; và (3) Lệnh `stat -c "%a"` để kiểm tra tính chính xác của mode phân quyền trên tệp.
+  - Script không dựa vào `stat mode` hay chuỗi `stderr` đơn lẻ, và không xem các mã thoát `126` (Permission denied khi execute) hoặc `127` (Command not found) là bằng chứng chứng minh PASS hay bị từ chối quyền (denial) đúng nguyên nhân.
+  - Script thực hiện kiểm tra đa tầng:
+    1. **Xác minh actor:** Kiểm tra danh tính (UID/GID) và nhóm của tiến trình thực thi.
+    2. **Mã thoát & Errno:** Kết hợp mã thoát tiến trình (`process exit`) với mã lỗi `errno` dạng JSON do Python actor trả về trên stdout. Ví dụ: `D03` thao tác `unlink`/`rename` bị sticky bit chặn trả về `EPERM=1` (Operation not permitted); `D01` thiếu quyền `x` hoặc cố ghi tệp `0644` trả về `EACCES=13` (Permission denied).
+    3. **Đối chiếu trạng thái:** Kiểm tra toàn bộ thuộc tính tệp trước và sau thao tác (owner, group, mode, nội dung tệp, mã băm SHA-256, inode và tên tệp) để đảm bảo dữ liệu không bị thay đổi ngoài ý muốn.
 
 ---
 
 ### Q10: Việc chạy script khôi phục (`reset.sh`) có nguy cơ vô tình xóa nhầm dữ liệu thật của hệ thống hay không? Nhóm phòng chống thế nào?
 - **Trả lời:**
-  - Hoàn toàn **KHÔNG**. Nhóm không sử dụng các lệnh xóa đệ quy nguy hiểm (như `rm -rf` thư mục cha) mà dùng cơ chế **kiểm tra danh mục (catalog)**.
-  - Script `reset.sh` kiểm tra sự tồn tại của tệp `.hdperm-manifest` (do `setup.sh` sinh ra). Nó sẽ đọc tệp manifest này, dò tìm chính xác từng file/thư mục fixture đã tạo trước đó, và chỉ xóa các đường dẫn cụ thể được liệt kê. Điều này đảm bảo an toàn tuyệt đối cho các tệp hệ thống xung quanh.
+  - Thao tác được kiểm soát an toàn trong phạm vi sandbox dựa trên giả định hệ thống đã được kiểm tra.
+  - Tệp `.hdperm-manifest` do `setup.sh` sinh ra được dùng để xác minh đúng môi trường sandbox và tài khoản thử nghiệm. Danh mục (catalog) các tệp fixture không lưu trực tiếp trong manifest mà được quản lý tại hàm `specs()` trong `scripts/common/environment.py`.
+  - Quá trình reset sẽ kiểm tra toàn bộ inventory (đối chiếu tên, owner, group, mode, nội dung, đồng thời loại trừ các symlink, hardlink hoặc điểm gắn mount lạ), sau đó mới thực hiện lệnh `unlink` xóa từng fixture cụ thể. Nhóm tuyệt đối không sử dụng các lệnh xóa đệ quy thiếu kiểm soát như `rm -rf`.
 
 ---
 
 ### Q11: Tại sao các lệnh kiểm chứng yêu cầu mô phỏng quyền User thường, nhưng bản thân script `run_all.sh` lại yêu cầu chạy dưới quyền `sudo/root`?
 - **Trả lời:**
-  - Script tổng `run_all.sh` cần quyền quản trị `sudo` để đóng vai trò làm **người điều phối (orchestrator)**. 
-  - Nó cần đặc quyền này để thiết lập môi trường tĩnh (fixture) ở trạng thái chuẩn, sau đó ép tiến trình mượn quyền của các user test thông qua cú pháp `sudo -u hdperm_bob -- lệnh_cần_chạy`. Bản thân lệnh thực thi bên trong vẫn bị giới hạn quyền như một user bình thường.
-  
+  - Script tổng `run_all.sh` (dự kiến) đóng vai trò làm **người điều phối (orchestrator)**.
+  - Nó cần đặc quyền quản trị `sudo` để khởi tạo trạng thái môi trường tĩnh (fixture), sau đó chuyển đổi ngữ cảnh tiến trình sang user thử nghiệm (thông qua Python actor / `sudo -u USER`) để thực thi lệnh. Bản thân các thao tác kiểm thử bên trong vẫn chạy dưới giới hạn quyền của người dùng thường.
