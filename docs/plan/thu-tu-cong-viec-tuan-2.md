@@ -1,9 +1,44 @@
 # W2-Q — Giao diện đóng gói và thứ tự bàn giao tuần 2
 
 Ngày 25/10/2026; hạn helper Quyền 26/10, scenario Việt/Phong 27/10, kiểm thử 29/10, chốt 30/10.
-Trạng thái hiện tại: có bằng chứng VM theo cập nhật 26/10 bên dưới, chờ reviewer Đại Vương kết luận. Các mục kiểm tra ngày 25/10 là lịch sử.
+Trạng thái hiện tại xem cập nhật 28/10 dưới đây. Các trạng thái chờ ngày 25–26/10 được giữ để truy vết và đã được thay thế.
 
-## Cập nhật bàn giao ngày 26/10/2026
+## Trạng thái và việc tiếp theo — 28/10/2026
+
+Nguồn main tích hợp: `9bf372426aa0d9455bad01308d2e48f2c3cdbca6`. Chưa chốt tuần 2.
+
+| Người | Đã hoàn thành / nguồn | Việc tiếp theo |
+|---|---|---|
+| Quyền | #21 Vương approve tại 75e1edc, merge 5bdb03e; tích hợp #20/#22 sau review và CI | Tích hợp #24/#23 khi đủ review; đối chiếu main cuối và lập biên bản sau nghiệm thu |
+| Việt | #22 approve 93c0865; sáu CSV phục hồi đúng checksum; merge 9bf3724 | Review helper chung/P-G của #24 và tài liệu P/G #23 |
+| Phong | #20 Vương approve d938e82, merge 7a668f3; approve #24 phạm vi D/collector tại c99c800 | Review lại delta D và slide #23 tại 8ea2f63 |
+| Vương | #24 tại c99c800: runner, ma trận, bảng tuần 2 và bằng chứng VM tích hợp; Phong đã approve | Xử lý review Việt, bàn giao; đối chiếu main sau merge, chỉ tái kiểm phần bị ảnh hưởng |
+| Khanh | #23 tại 8ea2f63: sửa báo cáo, Q&A, demo-script và cập nhật slide | Cập nhật theo kết quả #24, sửa mô tả adopt, xin Việt/Phong review lại; phối hợp VM thứ hai |
+
+Bằng chứng fresh setup Quyền mới:
+`results/raw/minh-quyen/20261028-131444-498692-fresh-setup-r01/`.
+Vương approve tại review 5679137059: 17 Git blob/16 checksum khớp, source snapshot/provenance, argv và danh tính/filesystem cùng lượt; setup/verify/state exit 0.
+Đây là clone đã dọn riêng môi trường demo; không dùng làm chứng nhận VM thứ hai độc lập.
+
+Kết quả Vương bàn giao ở [#24](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/24):
+private 4 PASS, group-share 3 PASS, all-r01 và all-r02 mỗi lượt 11 PASS.
+Tổng 29 kết quả của 11 mã ca; hai reset exit 0, baseline giống nhau, verify đầu/cuối exit 0.
+Nguồn thực thi là main 9bf3724; chưa coi commit đóng gói c99c800 là nguồn scenario mới đã chạy.
+Phong đã approve phần D/collector; còn Việt review P/G. Người cập nhật tài liệu chưa tái nghiệm thu toàn bộ gói mới.
+Gói capture gốc và dẫn xuất có recovery-provenance như mô tả #24; giữ giới hạn từng bằng chứng.
+
+Thứ tự hiện tại:
+1. Việt hoàn tất review #24; Vương xử lý lỗi nếu có.
+2. Quyền đồng bộ main, kiểm tra delta/CI và tích hợp #24 khi đủ review; Vương đối chiếu nguồn cuối.
+3. Khanh cập nhật báo cáo/slide theo kết quả đã xác nhận; Việt/Phong review #23 cả Markdown và slide.
+4. Vương cùng Khanh chạy trên VM thứ hai theo README, lưu SHA/môi trường/identity/lệnh/trạng thái/CSV/checksum; ghi rõ máy và snapshot thực tế.
+5. Quyền cập nhật biên bản chốt khi đủ bằng chứng và xác nhận; hạn tuần 2 là 30/10.
+Tuần 3 tổng duyệt ít nhất ba lượt, giới hạn mỗi lượt 10 phút; 9 phút là mục tiêu chưa đo.
+
+#24 chưa đủ review để merge; #23 còn Request changes cũ và chưa có kết luận lại trên head mới.
+Không tự duyệt tài liệu Quyền; cập nhật này cần Đại Vương review theo CONTRIBUTING.
+
+## Lịch sử bàn giao ngày 26/10/2026
 
 W2-Q đã có bằng chứng VM, chờ Đại Vương kết luận review; chưa nghiệm thu toàn bộ tuần 2.
 
@@ -35,7 +70,7 @@ bash scripts/run_demo.sh all
 ```
 
 Launcher kiểm tra đủ run.sh trước khi reset; thiếu scenario thì dừng, không báo chạy thành công.
-Main chưa tích hợp run.sh: Phong có PR #20 đã Ready/approve; Việt có PR #22 chờ xử lý review. Tích hợp sau đủ điều kiện.
+Cập nhật 28/10: main đã có đủ ba run.sh qua #20/#22. Các lượt all mới được bàn giao tại #24; xem phạm vi review ở đầu tài liệu.
 Không dùng manual nguyên khối ngay sau một lượt scenario chưa reset vì fixture có guard tồn tại.
 Setup không tự reset dữ liệu có sẵn. Nếu tạo mới lỗi giữa chừng, giữ log và phục hồi snapshot; không xóa account để chạy tiếp.
 

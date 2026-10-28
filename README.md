@@ -1,10 +1,18 @@
 # Quản lý quyền truy cập và chia sẻ dữ liệu trên Linux
 
-## Triển khai W2-Q — bản chờ review và nghiệm thu VM
+## Tiến độ tuần 2 — 28/10/2026
 
-Đã bổ sung setup/reset/verify/launcher và helper chuyển user. Xem [giao diện, cách chạy và thứ tự công việc tuần 2](docs/plan/thu-tu-cong-viec-tuan-2.md).
-Đã có bằng chứng VM cho setup mới trên clone, adopt/helper/reset lặp và launcher shared-dir; chờ Vương kết luận review W2-Q. Chưa tích hợp đủ ba scenario vào main hoặc nghiệm thu launcher all. Xem cập nhật ngày 26/10 trong tài liệu bàn giao.
+Môi trường và cả ba scenario tự động đã tích hợp trên main `9bf372426aa0d9455bad01308d2e48f2c3cdbca6`:
+Quyền #21 (`5bdb03e`), Phong #20 (`7a668f3`), Việt #22 (`9bf3724`), sau review đúng chủ phần.
 
+[PR #24 — W2-W](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/24) tại `c99c800` bàn giao runner và bằng chứng trên nguồn tích hợp:
+private 4 PASS, group-share 3 PASS, hai lượt all mỗi lượt 11/11 PASS; reset hai lượt exit 0 với trạng thái baseline giống nhau.
+Đây là 29 kết quả của 11 mã ca. Phong đã approve phần D/collector liên quan; còn Việt review P/G. PR chưa merge.
+Kết quả VM này do Vương bàn giao, không phải lượt chạy mới của người cập nhật README.
+
+[PR #23 — W2-K](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/23) tại `8ea2f63` bổ sung tài liệu và slide, chờ Việt/Phong review lại.
+Chưa chốt tuần 2: còn review/tích hợp #24 và #23, đối chiếu nguồn cuối và kiểm chứng VM thứ hai.
+Xem [thứ tự công việc và bàn giao](docs/plan/thu-tu-cong-viec-tuan-2.md).
 
 ## Chốt tuần 1 — 25/10/2026
 
@@ -69,19 +77,33 @@ dữ liệu trên đĩa Linux. Dùng Bash và các công cụ hệ thống, chư
    ```bash
    bash scripts/check.sh
    ```
-4. Trên VM mới, làm theo [setup thủ công tuần 1](scripts/common/week1-setup.md).
-   Lệnh tạo môi trường sẽ dừng khi account hoặc sandbox đã tồn tại;
-   VM của Quyền đã chuẩn bị xong nên không chạy lại khối tạo.
-5. Kiểm tra nền trước khi chạy scenario:
+4. Trên VM chưa có account/sandbox demo, tạo mới:
    ```bash
-   sudo bash scripts/common/verify-week1-env.sh
+   sudo bash scripts/setup.sh
    ```
-6. Thực hiện từng hướng dẫn thủ công: [private](demos/private/manual.md),
-   [group-share](demos/group-share/manual.md), [shared-dir](demos/shared-dir/manual.md).
-   Đọc điều kiện và kiểm tra fixture trước khi chạy; không dán toàn bộ cả ba manual như một script.
-   Sau shared-dir, shared có mode 1770; verifier nền yêu cầu 0770 nên không dùng kết quả sau demo để kết luận ca sai.
+   Với môi trường demo đã quản lý, kiểm tra và nhận môi trường hiện có:
+   ```bash
+   sudo bash scripts/setup.sh --adopt-w1
+   ```
+   Adopt không sửa hoặc chuẩn hóa cấu hình sai. Giữ snapshot trước thay đổi; nếu setup lỗi giữa chừng, giữ log và xử lý theo hướng dẫn bàn giao.
+5. Kiểm tra môi trường:
+   ```bash
+   sudo bash scripts/verify.sh
+   ```
+6. Chạy launcher bằng tài khoản điều phối thường có sudo:
+   ```bash
+   bash scripts/run_demo.sh all
+   ```
+   Có thể chọn `private`, `group-share` hoặc `shared-dir`. Launcher reset trước lượt và gọi scenario tuần tự.
+7. Đưa fixture về trạng thái vắng để bàn giao:
+   ```bash
+   sudo bash scripts/reset.sh
+   sudo bash scripts/verify.sh
+   ```
 
-setup.sh, reset.sh, verify.sh và run_demo.sh đã có bản W2-Q chờ nghiệm thu VM. tests/automated/run_all.sh và các scenario run.sh chờ chủ phần bàn giao; chưa xác nhận chạy trọn bộ demo.
+Scenario/launcher tạo bằng chứng theo lượt; verify môi trường exit 0 không thay kết quả P/G/D.
+Runner kiểm chứng của Vương đang ở PR #24, chưa có trên main tại mốc cập nhật này.
+Các manual W1 vẫn được giữ để học và truy vết; đọc guard fixture trước khi dùng.
 
 ## Thành viên và bàn giao
 | Thành viên | Phần phụ trách | Reviewer |
@@ -99,10 +121,10 @@ không được tạo khi git pull.
 ## Cấu trúc đang sử dụng
 | Đường dẫn | Nội dung |
 |---|---|
-| scripts/common/ | Hướng dẫn setup thủ công và verifier môi trường |
+| scripts/common/ | Setup, reset, verify, launcher và helper actor; hướng dẫn W1 |
 | demos/private/, demos/group-share/ | Phần tình huống của Việt |
 | demos/shared-dir/ | Phần tình huống của Phong |
-| tests/manual/, tests/automated/ | Ma trận thủ công và chỗ dành cho kiểm thử tự động |
+| tests/manual/, tests/automated/ | Ma trận thủ công; kiểm thử tự động đang bàn giao tại #24 |
 | results/raw/, results/summary/ | Log thực tế theo người/lượt và bảng tổng hợp |
 | docs/interface.md, docs/technical/ | Giao diện và giải thích kỹ thuật |
 | docs/plan/ | Phân công, tiến độ, bàn giao |
