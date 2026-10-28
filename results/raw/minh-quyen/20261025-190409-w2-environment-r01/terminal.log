@@ -1,0 +1,48 @@
+Script started on 2026-10-25 19:04:22+07:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="119" LINES="59"]
+[?2004h]0;minh-quyen@minh-quyen-VirtualBox: ~/btl-hdh-cgroups-v2[01;32mminh-quyen@minh-quyen-VirtualBox[00m:[01;34m~/btl-hdh-cgroups-v2[00m$ ^[[200~sudo bash scripts/setup.sh --adopt-w1
+[?2004l[200~sudo: command not found
+[?2004h]0;minh-quyen@minh-quyen-VirtualBox: ~/btl-hdh-cgroups-v2[01;32mminh-quyen@minh-quyen-VirtualBox[00m:[01;34m~/btl-hdh-cgroups-v2[00m$ echo "adopt_exit=$?"~[7msudo bash scripts/setup.sh --adopt-w1[27m
+[7mecho "adopt_exit=$?"[27m[A]0;minh-quyen@minh-quyen-VirtualBox: ~/btl-hdh-cgroups-v2[01;32mminh-quyen@minh-quyen-VirtualBox[00m:[01;34m~/btl-hdh-cgroups-v2[00m$ [C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo bash scripts/setup.sh --adopt-w1
+echo "adopt_exit=$?"
+[?2004ladopt_exit=127~sudo bash scripts/setup.sh --adopt-w1
+adopt_exit=0
+[?2004h]0;minh-quyen@minh-quyen-VirtualBox: ~/btl-hdh-cgroups-v2[01;32mminh-quyen@minh-quyen-VirtualBox[00m:[01;34m~/btl-hdh-cgroups-v2[00m$ [7msudo bash scripts/verify.sh[27m
+[7mecho "verify_exit=$?"[27m[A]0;minh-quyen@minh-quyen-VirtualBox: ~/btl-hdh-cgroups-v2[01;32mminh-quyen@minh-quyen-VirtualBox[00m:[01;34m~/btl-hdh-cgroups-v2[00m$ sudo bash scripts/verify.sh
+echo "verify_exit=$?"
+[?2004l[sudo] password for minh-quyen: 
+Environment verified (not scenario PASS)
+verify_exit=0
+[?2004h]0;minh-quyen@minh-quyen-VirtualBox: ~/btl-hdh-cgroups-v2[01;32mminh-quyen@minh-quyen-VirtualBox[00m:[01;34m~/btl-hdh-cgroups-v2[00m$ [7msudo bash scripts/setup.sh --adopt-w1[27msudo bash scripts/setup.sh --adopt-w1
+[?2004lExisting manual-v1 environment validated; no account or fixture changed
+[?2004h]0;minh-quyen@minh-quyen-VirtualBox: ~/btl-hdh-cgroups-v2[01;32mminh-quyen@minh-quyen-VirtualBox[00m:[01;34m~/btl-hdh-cgroups-v2[00m$ [7mecho "adopt_exit=$?"[27mecho "adopt_exit=$?"
+[?2004ladopt_exit=0
+[?2004h]0;minh-quyen@minh-quyen-VirtualBox: ~/btl-hdh-cgroups-v2[01;32mminh-quyen@minh-quyen-VirtualBox[00m:[01;34m~/btl-hdh-cgroups-v2[00m$ [7msudo bash scripts/reset.sh[27m
+[7mecho "reset_1_exit=$?"[27m[A]0;minh-quyen@minh-quyen-VirtualBox: ~/btl-hdh-cgroups-v2[01;32mminh-quyen@minh-quyen-VirtualBox[00m:[01;34m~/btl-hdh-cgroups-v2[00m$ sudo bash scripts/reset.sh
+echo "reset_1_exit=$?"
+[?2004lBaseline restored; fixture names absent; logs/accounts unchanged
+reset_1_exit=0
+[?2004h]0;minh-quyen@minh-quyen-VirtualBox: ~/btl-hdh-cgroups-v2[01;32mminh-quyen@minh-quyen-VirtualBox[00m:[01;34m~/btl-hdh-cgroups-v2[00m$ [7msudo bash scripts/reset.sh[27m
+[7mecho "reset_2_exit=$?"[27m[A]0;minh-quyen@minh-quyen-VirtualBox: ~/btl-hdh-cgroups-v2[01;32mminh-quyen@minh-quyen-VirtualBox[00m:[01;34m~/btl-hdh-cgroups-v2[00m$ sudo bash scripts/reset.sh
+echo "reset_2_exit=$?"
+[?2004lBaseline restored; fixture names absent; logs/accounts unchanged
+reset_2_exit=0
+[?2004h]0;minh-quyen@minh-quyen-VirtualBox: ~/btl-hdh-cgroups-v2[01;32mminh-quyen@minh-quyen-VirtualBox[00m:[01;34m~/btl-hdh-cgroups-v2[00m$ [7msudo bash scripts/verify.sh[27m
+[7mecho "verify_after_reset_exit=$?"[27m[A]0;minh-quyen@minh-quyen-VirtualBox: ~/btl-hdh-cgroups-v2[01;32mminh-quyen@minh-quyen-VirtualBox[00m:[01;34m~/btl-hdh-cgroups-v2[00m$ sudo bash scripts/verify.sh
+echo "verify_after_reset_exit=$?"
+[?2004lEnvironment verified (not scenario PASS)
+verify_after_reset_exit=0
+[?2004h]0;minh-quyen@minh-quyen-VirtualBox: ~/btl-hdh-cgroups-v2[01;32mminh-quyen@minh-quyen-VirtualBox[00m:[01;34m~/btl-hdh-cgroups-v2[00m$ [7mgit rev-parse HEAD[27m
+[7mgit status --short[27m
+[7msudo stat -c '%a %U:%G %n' /srv/hdh-permissions-demo/{private,project,shared}[27m
+[7mexit[27m[A[A[A]0;minh-quyen@minh-quyen-VirtualBox: ~/btl-hdh-cgroups-v2[01;32mminh-quyen@minh-quyen-VirtualBox[00m:[01;34m~/btl-hdh-cgroups-v2[00m$ git rev-parse HEAD
+git status --short
+sudo stat -c '%a %U:%G %n' /srv/hdh-permissions-demo/{private,project,shared}
+exit
+[?2004l39a0253156492fc1c919c0e40e900a1a834062d2
+[31m??[m results/raw/minh-quyen/20261025-190409-w2-environment-r01/
+755 root:root /srv/hdh-permissions-demo/private
+2770 root:hdperm_team /srv/hdh-permissions-demo/project
+770 root:hdperm_team /srv/hdh-permissions-demo/shared
+exit
+
+Script done on 2026-10-25 19:08:38+07:00 [COMMAND_EXIT_CODE="0"]
