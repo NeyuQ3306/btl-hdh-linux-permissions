@@ -1,0 +1,25 @@
+2eceba337e647582fbccd973890711f36cd43978
+?? results/raw/dai-vuong/20261024-094733-main-report-r01/
+?? results/raw/dai-vuong/20261024-094838-main-report-r01/
+?? results/raw/dai-vuong/20261024-review-pr15/
+?? tests/manual/verify_main_report.py
+Linux ubuntu-cgroups 7.0.0-38-generic #38~24.04.4-Ubuntu SMP PREEMPT_DYNAMIC Mon Sep 14 16:37:11 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.4 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+uid=1000(vuong) gid=1000(vuong) groups=1000(vuong),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),114(lpadmin)
+source_main=dccdee4278d360dcb2d866e557d87e09c409b77d
+source_blob=5c2c07d5497a44a200248e226e2beb10a7b38e45
+scope=report guard only; exact main block, private mount namespace; not 11-case certification
+timestamp=2026-10-24T09:48:38.111074+07:00
+runner_sha256=1992bd379feeadcee17036d62ea3aaf019428bddee8412535b96da31b9c5ff61

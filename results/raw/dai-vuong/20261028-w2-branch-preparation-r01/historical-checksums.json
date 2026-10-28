@@ -1,0 +1,54 @@
+{
+  "original_raw_paths_byte_and_mode_equal": 625,
+  "root_manifests": [
+    {
+      "directory": "results/raw/dai-vuong/20261025-234500-609732-w2-automated-r01",
+      "verified_manifest_entries": 6
+    },
+    {
+      "directory": "results/raw/dai-vuong/20261025-234500-844124-w2-automated-r01",
+      "verified_manifest_entries": 7
+    },
+    {
+      "directory": "results/raw/dai-vuong/20261025-234500-990270-w2-automated-r01",
+      "verified_manifest_entries": 6
+    },
+    {
+      "directory": "results/raw/dai-vuong/20261025-vm-preapprove-attempt-r03",
+      "verified_manifest_entries": 7
+    },
+    {
+      "directory": "results/raw/dai-vuong/20261027-200936-966502-w2-automated-r01",
+      "verified_manifest_entries": 7
+    },
+    {
+      "directory": "results/raw/dai-vuong/20261027-201043-789551-w2-automated-r01",
+      "verified_manifest_entries": 39
+    },
+    {
+      "directory": "results/raw/dai-vuong/20261027-pg-review-r01",
+      "verified_manifest_entries": 34
+    },
+    {
+      "directory": "results/raw/dai-vuong/20261027-pr21-followup-r01",
+      "verified_manifest_entries": 32
+    },
+    {
+      "directory": "results/raw/dai-vuong/20261028-pr21-final-review-r01",
+      "verified_manifest_entries": 0
+    },
+    {
+      "directory": "results/raw/dai-vuong/20261028-integrated-source-audit-r01",
+      "verified_manifest_entries": 411
+    },
+    {
+      "directory": "results/raw/dai-vuong/20261028-integrated-launcher-preparation-r01",
+      "verified_manifest_entries": 19
+    },
+    {
+      "directory": "results/raw/dai-vuong/20261028-integrated-launcher-verification-r01",
+      "verified_manifest_entries": 27
+    }
+  ],
+  "manifest_entries": 595
+}

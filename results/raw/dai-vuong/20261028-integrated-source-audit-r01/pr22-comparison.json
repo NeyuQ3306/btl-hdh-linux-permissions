@@ -1,0 +1,202 @@
+[
+  {
+    "path": "demos/group-share/README.md",
+    "reviewed": {
+      "path": "demos/group-share/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "540df6c4dea36d865b0c7fa4d7d14968e31566aa",
+      "size": 308,
+      "url": "https://api.github.com/repos/NeyuQ3306/btl-hdh-linux-permissions/git/blobs/540df6c4dea36d865b0c7fa4d7d14968e31566aa"
+    },
+    "integrated": {
+      "path": "demos/group-share/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "540df6c4dea36d865b0c7fa4d7d14968e31566aa",
+      "size": 308,
+      "url": "https://api.github.com/repos/NeyuQ3306/btl-hdh-linux-permissions/git/blobs/540df6c4dea36d865b0c7fa4d7d14968e31566aa"
+    },
+    "equal": true
+  },
+  {
+    "path": "demos/group-share/W2-HANDOFF.md",
+    "reviewed": {
+      "path": "demos/group-share/W2-HANDOFF.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "05493b120fa188bbc74ba106e2324e74099dc793",
+      "size": 418,
+      "url": "https://api.github.com/repos/NeyuQ3306/btl-hdh-linux-permissions/git/blobs/05493b120fa188bbc74ba106e2324e74099dc793"
+    },
+    "integrated": {
+      "path": "demos/group-share/W2-HANDOFF.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "05493b120fa188bbc74ba106e2324e74099dc793",
+      "size": 418,
+      "url": "https://api.github.com/repos/NeyuQ3306/btl-hdh-linux-permissions/git/blobs/05493b120fa188bbc74ba106e2324e74099dc793"
+    },
+    "equal": true
+  },
+  {
+    "path": "demos/group-share/manual.md",
+    "reviewed": {
+      "path": "demos/group-share/manual.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c2c07d5497a44a200248e226e2beb10a7b38e45",
+      "size": 4506,
+      "url": "https://api.github.com/repos/NeyuQ3306/btl-hdh-linux-permissions/git/blobs/5c2c07d5497a44a200248e226e2beb10a7b38e45"
+    },
+    "integrated": {
+      "path": "demos/group-share/manual.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c2c07d5497a44a200248e226e2beb10a7b38e45",
+      "size": 4506,
+      "url": "https://api.github.com/repos/NeyuQ3306/btl-hdh-linux-permissions/git/blobs/5c2c07d5497a44a200248e226e2beb10a7b38e45"
+    },
+    "equal": true
+  },
+  {
+    "path": "demos/group-share/run.sh",
+    "reviewed": {
+      "path": "demos/group-share/run.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "b45ea66adfdd4cd6640573f538a8c2c0ca85d81d",
+      "size": 201,
+      "url": "https://api.github.com/repos/NeyuQ3306/btl-hdh-linux-permissions/git/blobs/b45ea66adfdd4cd6640573f538a8c2c0ca85d81d"
+    },
+    "integrated": {
+      "path": "demos/group-share/run.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "b45ea66adfdd4cd6640573f538a8c2c0ca85d81d",
+      "size": 201,
+      "url": "https://api.github.com/repos/NeyuQ3306/btl-hdh-linux-permissions/git/blobs/b45ea66adfdd4cd6640573f538a8c2c0ca85d81d"
+    },
+    "equal": true
+  },
+  {
+    "path": "demos/private/README.md",
+    "reviewed": {
+      "path": "demos/private/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0971a3d019dc9f8e4db03699c62ccdcb98b7c9ec",
+      "size": 339,
+      "url": "https://api.github.com/repos/NeyuQ3306/btl-hdh-linux-permissions/git/blobs/0971a3d019dc9f8e4db03699c62ccdcb98b7c9ec"
+    },
+    "integrated": {
+      "path": "demos/private/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0971a3d019dc9f8e4db03699c62ccdcb98b7c9ec",
+      "size": 339,
+      "url": "https://api.github.com/repos/NeyuQ3306/btl-hdh-linux-permissions/git/blobs/0971a3d019dc9f8e4db03699c62ccdcb98b7c9ec"
+    },
+    "equal": true
+  },
+  {
+    "path": "demos/private/W2-HANDOFF.md",
+    "reviewed": {
+      "path": "demos/private/W2-HANDOFF.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ccbc732ca22849efa755b3ca287f4dc4b2eacefd",
+      "size": 7699,
+      "url": "https://api.github.com/repos/NeyuQ3306/btl-hdh-linux-permissions/git/blobs/ccbc732ca22849efa755b3ca287f4dc4b2eacefd"
+    },
+    "integrated": {
+      "path": "demos/private/W2-HANDOFF.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ccbc732ca22849efa755b3ca287f4dc4b2eacefd",
+      "size": 7699,
+      "url": "https://api.github.com/repos/NeyuQ3306/btl-hdh-linux-permissions/git/blobs/ccbc732ca22849efa755b3ca287f4dc4b2eacefd"
+    },
+    "equal": true
+  },
+  {
+    "path": "demos/private/manual.md",
+    "reviewed": {
+      "path": "demos/private/manual.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce47b013e3b68bf9ddb866b050790b85a2bce8bd",
+      "size": 4401,
+      "url": "https://api.github.com/repos/NeyuQ3306/btl-hdh-linux-permissions/git/blobs/ce47b013e3b68bf9ddb866b050790b85a2bce8bd"
+    },
+    "integrated": {
+      "path": "demos/private/manual.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce47b013e3b68bf9ddb866b050790b85a2bce8bd",
+      "size": 4401,
+      "url": "https://api.github.com/repos/NeyuQ3306/btl-hdh-linux-permissions/git/blobs/ce47b013e3b68bf9ddb866b050790b85a2bce8bd"
+    },
+    "equal": true
+  },
+  {
+    "path": "demos/private/run.sh",
+    "reviewed": {
+      "path": "demos/private/run.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "e02659c3c4b586181531d818dccab251892ee218",
+      "size": 251,
+      "url": "https://api.github.com/repos/NeyuQ3306/btl-hdh-linux-permissions/git/blobs/e02659c3c4b586181531d818dccab251892ee218"
+    },
+    "integrated": {
+      "path": "demos/private/run.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "e02659c3c4b586181531d818dccab251892ee218",
+      "size": 251,
+      "url": "https://api.github.com/repos/NeyuQ3306/btl-hdh-linux-permissions/git/blobs/e02659c3c4b586181531d818dccab251892ee218"
+    },
+    "equal": true
+  },
+  {
+    "path": "demos/private/scenario.py",
+    "reviewed": {
+      "path": "demos/private/scenario.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24738b14e05d0f15955d30ef3312f79e6608b079",
+      "size": 18236,
+      "url": "https://api.github.com/repos/NeyuQ3306/btl-hdh-linux-permissions/git/blobs/24738b14e05d0f15955d30ef3312f79e6608b079"
+    },
+    "integrated": {
+      "path": "demos/private/scenario.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24738b14e05d0f15955d30ef3312f79e6608b079",
+      "size": 18236,
+      "url": "https://api.github.com/repos/NeyuQ3306/btl-hdh-linux-permissions/git/blobs/24738b14e05d0f15955d30ef3312f79e6608b079"
+    },
+    "equal": true
+  },
+  {
+    "path": "demos/private/test_scenario.py",
+    "reviewed": {
+      "path": "demos/private/test_scenario.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3df9b54f67decb5f5197cc74a55f5aef8fcd3666",
+      "size": 11403,
+      "url": "https://api.github.com/repos/NeyuQ3306/btl-hdh-linux-permissions/git/blobs/3df9b54f67decb5f5197cc74a55f5aef8fcd3666"
+    },
+    "integrated": {
+      "path": "demos/private/test_scenario.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3df9b54f67decb5f5197cc74a55f5aef8fcd3666",
+      "size": 11403,
+      "url": "https://api.github.com/repos/NeyuQ3306/btl-hdh-linux-permissions/git/blobs/3df9b54f67decb5f5197cc74a55f5aef8fcd3666"
+    },
+    "equal": true
+  }
+]

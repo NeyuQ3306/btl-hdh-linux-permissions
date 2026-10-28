@@ -1,0 +1,13 @@
+{
+  "label": "bob",
+  "time": "2026-10-19T13:40:30.363017+00:00",
+  "argv": [
+    "getent",
+    "passwd",
+    "hdperm_bob"
+  ],
+  "cwd": "/home/vuong/btl-hdh-cgroups-v2",
+  "exit_code": 2,
+  "stdout": "",
+  "stderr": ""
+}

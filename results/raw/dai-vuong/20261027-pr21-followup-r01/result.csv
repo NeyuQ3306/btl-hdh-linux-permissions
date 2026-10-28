@@ -1,0 +1,2 @@
+case_id,actor,action,expected,actual,exit_code,status,evidence_path
+Q-setup-fresh-supplement,root,focused fresh setup/verify on isolated VM,traceable commands/metadata/state,,,NOT_RUN,

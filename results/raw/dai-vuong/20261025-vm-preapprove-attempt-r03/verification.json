@@ -1,0 +1,21 @@
+{
+  "archive": "/home/vuong/w2-preapprove-oc7Rstkk.tar.gz",
+  "archive_sha256": "64b7d4c58b3d66892c9401977e2826ee384931d393fc11c6656488c398d37747",
+  "runs": [
+    "./source/results/raw/the-phong/20261025-232753-321599-shared-dir-auto-r01",
+    "./source/results/raw/the-phong/20261025-232747-914678-shared-dir-auto-r01",
+    "./source/results/raw/the-phong/20261025-232748-630373-shared-dir-auto-r01"
+  ],
+  "verified": [
+    "all nested checksum manifests",
+    "9 original source blob IDs",
+    "3 x 4 PASS CSV rows",
+    "D03 restore exact original metadata/content/inode",
+    "Bob owner UID1002 before delete",
+    "Bob rename preserves metadata/content/inode",
+    "Alice unchanged in D04",
+    "sysctl2 in all3 metadata",
+    "accounts/sentinel stable all stages",
+    "reset1 snapshot equals reset2"
+  ]
+}

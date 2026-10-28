@@ -1,0 +1,21 @@
+{
+  "kind": "read-only PR21 delta/evidence review; preparation only",
+  "head": "9fbf3f0636ac4bc8d5f984614e78568f09339a01",
+  "base": "df0099e58e01c55998c04b26d249b24551ee784e",
+  "old_execution_source": "05127aa05a11112d49a1611579036af27d4831b6",
+  "old_packaging_commit": "b8a37a65deb4aa7ad3d3fc7e09063dc850153bd6",
+  "git_blobs_verified": 14,
+  "historical_checksums_verified": 4,
+  "guard_tests": 5,
+  "new_VM_execution": false,
+  "review": "COMMENT",
+  "blocker": "No contemporaneous argv/id/filesystem records in r02; no confirmed clean clone access",
+  "user_reply_about_clone": "tôi không biết",
+  "old_VM_results_reused": [
+    "mount/ancestor",
+    "adopt/verify",
+    "real actor helper",
+    "reset twice",
+    "launcher shared-dir"
+  ]
+}

@@ -1,0 +1,22 @@
+test_account_change_rejected (__main__.IntegrationTests.test_account_change_rejected) ... ok
+test_changed_source_manifest_rejected (__main__.IntegrationTests.test_changed_source_manifest_rejected) ... ok
+test_child_order_uses_iso_offset_not_folder_timezone (__main__.IntegrationTests.test_child_order_uses_iso_offset_not_folder_timezone) ... ok
+test_collector_snapshot_keeps_source_tarball_and_nested_manifest (__main__.IntegrationTests.test_collector_snapshot_keeps_source_tarball_and_nested_manifest) ... ok
+test_collector_snapshot_rejects_mismatched_dependency (__main__.IntegrationTests.test_collector_snapshot_rejects_mismatched_dependency) ... ok
+test_dirty_source_record_rejected_even_with_ok_flag (__main__.IntegrationTests.test_dirty_source_record_rejected_even_with_ok_flag) ... ok
+test_history_change_rejected (__main__.IntegrationTests.test_history_change_rejected) ... ok
+test_missing_all_child_rejected (__main__.IntegrationTests.test_missing_all_child_rejected) ... ok
+test_named_actor_mapping_mismatch_rejected (__main__.IntegrationTests.test_named_actor_mapping_mismatch_rejected) ... ok
+test_old_source_sha_rejected (__main__.IntegrationTests.test_old_source_sha_rejected) ... ok
+test_reset_leftover_rejected (__main__.IntegrationTests.test_reset_leftover_rejected) ... ok
+test_reusing_child_as_fresh_evidence_rejected (__main__.IntegrationTests.test_reusing_child_as_fresh_evidence_rejected) ... ok
+test_source_extraction_and_tracked_mutation_guard (__main__.IntegrationTests.test_source_extraction_and_tracked_mutation_guard) ... ok
+test_synthetic_complete_envelope_verifies_real_child_contracts (__main__.IntegrationTests.test_synthetic_complete_envelope_verifies_real_child_contracts) ... ok
+test_top_coordinator_mismatch_rejected (__main__.IntegrationTests.test_top_coordinator_mismatch_rejected) ... ok
+test_unsafe_archive_rejected (__main__.IntegrationTests.test_unsafe_archive_rejected) ... ok
+test_wrong_reset_invocation_rejected (__main__.IntegrationTests.test_wrong_reset_invocation_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.637s
+
+OK

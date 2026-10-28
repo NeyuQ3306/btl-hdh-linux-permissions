@@ -1,0 +1,440 @@
+{
+  "task": "W2-W summary and PR draft only",
+  "source_sha": "9bf372426aa0d9455bad01308d2e48f2c3cdbca6",
+  "summary_unique_cases": 11,
+  "verified_csv_rows": 11,
+  "all_r01_csv_rows": 11,
+  "local_markdown_links_verified": 28,
+  "include_files": 650,
+  "existing_regular_files_checked": 1025,
+  "modified_existing_files": [
+    "tests/automated/VALIDATION.md",
+    "tests/automated/README.md"
+  ],
+  "unexpected_existing_modifications": [],
+  "source_and_vm_execution_this_turn": false,
+  "unit_tests_rerun_this_turn": false,
+  "unit_test_claim": "17 passed from immutable isolated-tests-r02.txt, not a new test run",
+  "peer_audit": "One authorized read-only subagent; recommendations reflected in scope and limits. Not human peer approval.",
+  "checksums": {
+    "evidence_checks": [
+      {
+        "directory": "results/raw/dai-vuong/20261025-234500-609732-w2-automated-r01",
+        "root_manifest_entries_verified": 6,
+        "root_manifest_present": true
+      },
+      {
+        "directory": "results/raw/dai-vuong/20261025-234500-844124-w2-automated-r01",
+        "root_manifest_entries_verified": 7,
+        "root_manifest_present": true
+      },
+      {
+        "directory": "results/raw/dai-vuong/20261025-234500-990270-w2-automated-r01",
+        "root_manifest_entries_verified": 6,
+        "root_manifest_present": true
+      },
+      {
+        "directory": "results/raw/dai-vuong/20261025-vm-preapprove-attempt-r03",
+        "root_manifest_entries_verified": 7,
+        "root_manifest_present": true
+      },
+      {
+        "directory": "results/raw/dai-vuong/20261027-200936-966502-w2-automated-r01",
+        "root_manifest_entries_verified": 7,
+        "root_manifest_present": true
+      },
+      {
+        "directory": "results/raw/dai-vuong/20261027-201043-789551-w2-automated-r01",
+        "root_manifest_entries_verified": 39,
+        "root_manifest_present": true
+      },
+      {
+        "directory": "results/raw/dai-vuong/20261027-pg-review-r01",
+        "root_manifest_entries_verified": 34,
+        "root_manifest_present": true
+      },
+      {
+        "directory": "results/raw/dai-vuong/20261027-pr21-followup-r01",
+        "root_manifest_entries_verified": 32,
+        "root_manifest_present": true
+      },
+      {
+        "directory": "results/raw/dai-vuong/20261028-pr21-final-review-r01",
+        "root_manifest_entries_verified": 0,
+        "root_manifest_present": false
+      },
+      {
+        "directory": "results/raw/dai-vuong/20261028-integrated-source-audit-r01",
+        "root_manifest_entries_verified": 411,
+        "root_manifest_present": true
+      },
+      {
+        "directory": "results/raw/dai-vuong/20261028-integrated-launcher-preparation-r01",
+        "root_manifest_entries_verified": 19,
+        "root_manifest_present": true
+      },
+      {
+        "directory": "results/raw/dai-vuong/20261028-integrated-launcher-verification-r01",
+        "root_manifest_entries_verified": 27,
+        "root_manifest_present": true
+      }
+    ]
+  },
+  "attributes": {
+    "root_manifest_targets_in_allowlist": true,
+    "raw_paths": 625,
+    "raw_paths_text_filter_not_unset": [
+      {
+        "path": "results/raw/dai-vuong/20261027-pr21-followup-r01/source/.gitattributes",
+        "text": "auto"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261027-pr21-followup-r01/source/docs/plan/w2-q-setup-clone-provenance.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/.editorconfig",
+        "text": "auto"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/.gitattributes",
+        "text": "auto"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/.github/ISSUE_TEMPLATE/task.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/.github/pull_request_template.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/.github/workflows/syntax.yml",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/.gitignore",
+        "text": "auto"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/CONTRIBUTING.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/README.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/archive/cgroups/main/.github/ISSUE_TEMPLATE/task.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/archive/cgroups/main/.github/pull_request_template.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/archive/cgroups/main/.github/workflows/syntax.yml",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/archive/cgroups/main/CONTRIBUTING.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/archive/cgroups/main/README.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/archive/cgroups/main/docs/data-format.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/archive/cgroups/main/docs/interface.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/archive/cgroups/main/docs/release.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/demos/group-share/README.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/demos/group-share/W2-HANDOFF.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/demos/group-share/manual.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/demos/group-share/run.sh",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/demos/private/README.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/demos/private/W2-HANDOFF.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/demos/private/manual.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/demos/private/run.sh",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/demos/private/scenario.py",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/demos/private/test_scenario.py",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/demos/shared-dir/README.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/demos/shared-dir/W2-HANDOFF.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/demos/shared-dir/manual.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/demos/shared-dir/run.sh",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/demos/shared-dir/scenario.py",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/demos/shared-dir/test_scenario.py",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/demos/shared-dir/validation-protected-regular.txt",
+        "text": "auto"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/demos/shared-dir/validation-review-fixes.txt",
+        "text": "auto"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/demos/shared-dir/validation.txt",
+        "text": "auto"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/docs/demo-script.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/docs/evidence-format.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/docs/interface.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/docs/plan/bien-ban-chot-tuan-1-20261025.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/docs/plan/bien-ban-tuan-1-20261023.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/docs/plan/cong-viec-con-lai-tuan-1.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/docs/plan/phan-cong-3-tuan.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/docs/plan/repo-submission.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/docs/plan/thu-tu-cong-viec-tuan-2.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/docs/plan/tien-do.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/docs/plan/w1-quyen.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/docs/plan/w2-q-setup-clone-provenance.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/docs/qa.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/docs/references.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/docs/release.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/docs/report/outline.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/docs/slides/README.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/docs/technical/directory-and-sticky.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/docs/technical/file-and-group.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/docs/transition.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/results/summary/README.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/results/summary/week-1.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/scripts/check.sh",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/scripts/common/README.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/scripts/common/actor.sh",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/scripts/common/environment.py",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/scripts/common/test_environment.py",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/scripts/common/test_mount_reset.py",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/scripts/common/verify-week1-env.sh",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/scripts/common/week1-setup.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/scripts/reset.sh",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/scripts/run_demo.sh",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/scripts/setup.sh",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/scripts/verify.sh",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/tests/automated/README.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/tests/manual/HANDOFF-REVIEW-20261021.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/tests/manual/HANDOFF.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/tests/manual/W1-PREPARATION.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/tests/manual/acceptance.md",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/tests/manual/evidence.py",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/tests/manual/fixtures.py",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/tests/manual/peer_state.py",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/tests/manual/replay_handoffs.py",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/tests/manual/templates/week1-result.csv",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/tests/manual/test_helpers.py",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/tests/manual/test_peer_replay.py",
+        "text": "set"
+      },
+      {
+        "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-source/tests/manual/verify_main_report.py",
+        "text": "set"
+      }
+    ],
+    "historical_ignored_targets": [
+      "results/raw/dai-vuong/20261027-pg-review-r01/vm-source/scripts/common/__pycache__/environment.cpython-312.pyc"
+    ],
+    "filtered_raw_blob_comparisons": 84,
+    "normalization_blob_mismatches": []
+  },
+  "D_test_fixture_repo_copy_sha256": "64b7d4c58b3d66892c9401977e2826ee384931d393fc11c6656488c398d37747",
+  "D_fixture_repo_copy_equals_local_archive": true,
+  "pending_before_ready_review": [
+    "Replace integration unit test hardcoded local fixture with repo/configuration path and verify isolated tests in prepared checkout",
+    "Recheck current main and scope against actual branch base",
+    "Stage byte-exact evidence including manifest-covered ignored historical .pyc target, verify blobs/checksums"
+  ],
+  "git_head": "88d378f24c4ae7f331e9d8c852bfc4520c69a553",
+  "git_branch": "test/vuong-main-report-review-20261024",
+  "pushed_or_pr_opened": false
+}

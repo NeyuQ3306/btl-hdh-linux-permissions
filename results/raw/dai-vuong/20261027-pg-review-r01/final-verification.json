@@ -1,0 +1,95 @@
+{
+  "kind": "read-only final verification; no scenario execution",
+  "runs": {
+    "results/raw/dai-vuong/20261027-pg-review-r01/pr22-historical-evidence.tar.gz": {
+      "source/results/raw/van-viet/20261026-101444-056714-private-auto-r01": [
+        "P01",
+        "P02",
+        "P03",
+        "P04"
+      ],
+      "source/results/raw/van-viet/20261026-101649-209921-private-auto-r01": [
+        "P01",
+        "P02",
+        "P03",
+        "P04"
+      ],
+      "source/results/raw/van-viet/20261026-101717-822826-group-share-auto-r01": [
+        "G01",
+        "G02",
+        "G03"
+      ],
+      "source/results/raw/van-viet/20261026-101937-358993-group-share-auto-r01": [
+        "G01",
+        "G02",
+        "G03"
+      ],
+      "source/results/raw/van-viet/20261026-102125-596043-private-auto-r01": [
+        "P01",
+        "P02",
+        "P03",
+        "P04"
+      ],
+      "source/results/raw/van-viet/20261026-102305-424668-group-share-auto-r01": [
+        "G01",
+        "G02",
+        "G03"
+      ]
+    },
+    "results/raw/dai-vuong/20261027-201043-789551-w2-automated-r01/executed-pg-evidence.tar.gz": {
+      "source/results/raw/van-viet/20261027-201045-904172-private-auto-r01": [
+        "P01",
+        "P02",
+        "P03",
+        "P04"
+      ],
+      "source/results/raw/van-viet/20261027-201046-709214-group-share-auto-r01": [
+        "G01",
+        "G02",
+        "G03"
+      ]
+    },
+    "results/raw/dai-vuong/20261027-201043-789551-w2-automated-r01/input-pg-1.tar.gz": {
+      "source/results/raw/van-viet/20261027-201045-904172-private-auto-r01": [
+        "P01",
+        "P02",
+        "P03",
+        "P04"
+      ],
+      "source/results/raw/van-viet/20261027-201046-709214-group-share-auto-r01": [
+        "G01",
+        "G02",
+        "G03"
+      ]
+    },
+    "results/raw/dai-vuong/20261027-201043-789551-w2-automated-r01/input-evidence.tar.gz": {
+      "source/results/raw/the-phong/20261025-232747-914678-shared-dir-auto-r01": [
+        "D01",
+        "D02",
+        "D03",
+        "D04"
+      ],
+      "source/results/raw/the-phong/20261025-232748-630373-shared-dir-auto-r01": [
+        "D01",
+        "D02",
+        "D03",
+        "D04"
+      ],
+      "source/results/raw/the-phong/20261025-232753-321599-shared-dir-auto-r01": [
+        "D01",
+        "D02",
+        "D03",
+        "D04"
+      ]
+    }
+  },
+  "live_outer_checksum_entries": 39,
+  "csv_byte_preservation": {
+    "results/raw/dai-vuong/20261027-201043-789551-w2-automated-r01/result.csv": "c84b397c86e11ee4417f1305da7c970e4cde9906",
+    "results/raw/dai-vuong/20261027-pg-review-r01/vm-source/results/raw/van-viet/20261027-201045-904172-private-auto-r01/result.csv": "038528027e52b2a96492a3043fac2789b1af17a6",
+    "results/raw/dai-vuong/20261027-pg-review-r01/vm-source/results/raw/van-viet/20261027-201046-709214-group-share-auto-r01/result.csv": "3fade5cf7362b36e4f7e2a7be7c8080116abec19"
+  },
+  "compile": 0,
+  "bash_syntax": 0,
+  "diff_check": 0
+}

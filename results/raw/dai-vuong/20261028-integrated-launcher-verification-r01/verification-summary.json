@@ -1,0 +1,55 @@
+{
+  "main_sha": "9bf372426aa0d9455bad01308d2e48f2c3cdbca6",
+  "coordinator": {
+    "argv": [
+      "id"
+    ],
+    "cwd": "/home/vuong/w2-integrated-rf1ingqr/source",
+    "started_at": "2026-10-28T14:30:26.404236+00:00",
+    "finished_at": "2026-10-28T14:30:26.408210+00:00",
+    "exit_code": 0,
+    "stdout": "uid=1000(vuong) gid=1000(vuong) groups=1000(vuong),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),114(lpadmin)\n",
+    "stderr": ""
+  },
+  "vm": {
+    "argv": [
+      "systemd-detect-virt",
+      "--vm"
+    ],
+    "cwd": "/home/vuong/w2-integrated-rf1ingqr/source",
+    "started_at": "2026-10-28T14:30:26.414326+00:00",
+    "finished_at": "2026-10-28T14:30:26.425183+00:00",
+    "exit_code": 0,
+    "stdout": "oracle\n",
+    "stderr": ""
+  },
+  "filesystem": {
+    "argv": [
+      "findmnt",
+      "-T",
+      "/srv/hdh-permissions-demo"
+    ],
+    "cwd": "/home/vuong/w2-integrated-rf1ingqr/source",
+    "started_at": "2026-10-28T14:30:26.426096+00:00",
+    "finished_at": "2026-10-28T14:30:26.436140+00:00",
+    "exit_code": 0,
+    "stdout": "TARGET SOURCE    FSTYPE OPTIONS\n/      /dev/sda2 ext4   rw,relatime\n",
+    "stderr": ""
+  },
+  "started_at": "2026-10-28T14:30:26.896510+00:00",
+  "finished_at": "2026-10-28T14:31:08.827013+00:00",
+  "fresh_vm_run": true,
+  "analysis_reran_vm": false,
+  "launcher_private": 4,
+  "launcher_group_share": 3,
+  "all_r01": 11,
+  "all_r02": 11,
+  "reset_1_equals_reset_2": true,
+  "source_checks": 9,
+  "snapshots": 15,
+  "historical_files_preserved": 1143,
+  "account_hashes_and_anchors_preserved": true,
+  "original_capture_sha256": "7e74d7629ce027d73665530fa76030ec2987d084a532d7f739955f0fa2357de3",
+  "supplemented_capture_sha256": "2033dd2f9fd2befc0a9fc4481598d92d54e5ed1dda8aa39a5ee0378e889a2417",
+  "accepted": true
+}

@@ -1,0 +1,8 @@
+{
+  "kind": "summary of observed tool results, not a VM run",
+  "tests": 5,
+  "failures": 0,
+  "skipped": 0,
+  "command": "python3 -m unittest discover -s tests/automated -p 'test_fresh_setup.py' -v",
+  "syntax": "Python compile and git diff --check passed"
+}

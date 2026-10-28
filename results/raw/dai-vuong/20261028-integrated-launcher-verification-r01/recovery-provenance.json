@@ -1,0 +1,12 @@
+{
+  "original_capture_path": "/home/vuong/w2-integrated-rf1ingqr/capture.tar.gz",
+  "original_capture_sha256": "7e74d7629ce027d73665530fa76030ec2987d084a532d7f739955f0fa2357de3",
+  "original_outer_manifest_verified": true,
+  "original_file_members": 117,
+  "added_member": "collector-source/integrated-main-9bf3724.tar.gz",
+  "added_member_sha256": "46397680830b512df8918e6c6914a4a7bc14fe49ca9ddd53b8f7e180c568e517",
+  "source_archive_path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01/integrated-main-9bf3724.tar.gz",
+  "reason": "Collector snapshot omitted archive but retained its package manifest. Supplement exact pinned archive; no execution or modification of original capture.",
+  "unchanged_original_members_except_outer_manifest": true,
+  "new_vm_execution": false
+}

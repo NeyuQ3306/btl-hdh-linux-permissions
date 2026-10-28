@@ -1,0 +1,25 @@
+name: Syntax check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Bash syntax only
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' path; do
+            bash -n "$path"
+          done < <(find scripts demos tests -type f -name '*.sh' -print0)
+      - name: Check optional Python syntax only
+        run: |
+          python3 - <<'PYCODE'
+          import ast
+          from pathlib import Path
+          for folder in ('scripts', 'demos', 'tests'):
+              for path in Path(folder).rglob('*.py'):
+                  ast.parse(path.read_text(encoding='utf-8'), filename=str(path))
+          PYCODE
