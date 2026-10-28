@@ -1,0 +1,5 @@
+adopt_w1_exit=0
+verify_before_reset_exit=0
+reset_1_exit=0
+reset_2_exit=0
+verify_after_reset_exit=0

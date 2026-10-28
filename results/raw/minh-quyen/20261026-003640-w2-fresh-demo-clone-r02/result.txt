@@ -1,0 +1,12 @@
+verify_before_cleanup_exit=0
+sandbox_absent_exit=0
+absence_passwd_hdperm_alice_exit=2
+absence_passwd_hdperm_bob_exit=2
+absence_passwd_hdperm_outside_exit=2
+absence_passwd_hdperm_team_exit=2
+absence_group_hdperm_alice_exit=2
+absence_group_hdperm_bob_exit=2
+absence_group_hdperm_outside_exit=2
+absence_group_hdperm_team_exit=2
+setup_fresh_exit=0
+verify_after_setup_exit=0
