@@ -40,7 +40,7 @@
 - **Cấu hình môi trường:**
   - Thao tác trong thư mục sandbox phân lập tại `/srv/hdh-permissions-demo` trên đĩa Linux native (Ubuntu 24.04 LTS), không dùng thư mục chia sẻ Windows. Thư mục gốc này do `root` sở hữu với mode `0755` nhằm đảm bảo tính phân lập, mọi thư mục cha đều được cấu hình cho phép user thử nghiệm đi qua.
   - Khởi tạo 3 người dùng test: `hdperm_alice`, `hdperm_bob` (cùng thuộc nhóm `hdperm_team`) và `hdperm_outside` (người dùng ngoài nhóm).
-  - **Đặc tả bảo mật:** Các user thí nghiệm bị khóa mật khẩu, sử dụng shell `/usr/sbin/nologin`, không được tạo thư mục `home` và không có quyền `sudo`. Mọi thao tác kiểm chứng được điều phối an toàn thông qua lệnh `sudo -u USER -- COMMAND`.
+  - **Đặc tả bảo mật:** Các user thí nghiệm bị khóa mật khẩu, sử dụng shell `/usr/sbin/nologin`, không được tạo thư mục `home` và không có quyền `sudo`. Khi thực thi, coordinator chạy bằng user thường để điều phối; worker root (`sudo`) xác minh môi trường, chuẩn bị fixture, thực hiện reset và thu snapshot; các syscall kiểm thử quyền chạy dưới tiến trình actor không-root riêng qua `sudo -u USER` (ghi nhận rõ UID/GID/groups).
 - **Thiết kế 3 tình huống demo:**
   1. *Tình huống 1 (Tệp riêng tư):* Tại thư mục `private/` (Alice chỉ có quyền traversal, không có `w`), `root` chuẩn bị sẵn tệp `secret.txt` (mode `0600`, thuộc về `hdperm_alice`). `hdperm_alice` kiểm chứng việc đọc/ghi thành công; `hdperm_bob` cố đọc/sửa nhưng bị từ chối -> Đổi mode thành `0640` và cấp group `hdperm_team` để `hdperm_bob` chỉ có thể đọc.
   2. *Tình huống 2 (Chia sẻ nhóm):* Cấu hình thư mục `project/` (`root:hdperm_team`, mode `2770`). Tệp `report.txt` (mode `0660`) cho phép Alice và Bob cùng đọc, sửa; người ngoài bị chặn. Bật `setgid` kết hợp `umask 0002` để tệp mới tự động có group-write (vì bản thân `setgid` không tự cấp quyền ghi).
@@ -60,8 +60,11 @@
 ## 5. Kết quả thực nghiệm
 - **Môi trường chạy thực tế:** Máy ảo Ubuntu 24.04.4 LTS (kernel 7.0.0-38-generic), chạy trên nền VirtualBox với hệ thống tệp ext4 (thuộc tính `protected_regular=2`).
 - **Kết quả Tuần 1 (Kiểm thử thủ công ngày 21/10):** Hoàn tất 11/11 ca kiểm thử, kết quả đạt **11 PASS, 0 FAIL, 0 NOT_RUN** (người chạy: Đại Vương; ghim bằng chứng tại commit `2eceba3`).
-- **Kết quả Tuần 2 (Tự động hóa ngày 28/10):** Vương đã kiểm chứng thành công kịch bản tổng trên VM của mình.
+- **Kết quả Tuần 2 (Tự động hóa ngày 28/10):** Vương đã kiểm chứng thành công kịch bản tổng trên VM của mình:
   - **Nguồn đối chiếu:** Chạy scenario trên nguồn tích hợp `9bf3724`; nhánh main `3f7b877` đã được đối chiếu (không phải chạy lại VM).
+  - **Số liệu:** Đạt **11/11 PASS**, ghi nhận **29 kết quả qua bốn lượt launcher: 4 private + 3 group-share + 11 all-r01 + 11 all-r02; trong đó có hai lượt all**.
+  - **Trạng thái & Giới hạn:** Reset 2 lần thành công, baseline sau reset giống nhau; verify đầu/cuối đạt. Chỉ kiểm chứng trên 1 VM (VM thứ hai không còn là điều kiện chốt).
+  - **Bằng chứng truy vết:** Lưu tại `results/summary/week-2.md`, `results/raw/dai-vuong/20261028-integrated-launcher-verification-r01/assessment.md`, `verified-results.json` và `result.csv`.
   - - **Số liệu:** Đạt **11/11 PASS**. Ghi nhận **29 kết quả qua bốn lượt launcher: 4 private + 3 group-share + 11 all-r01 + 11 all-r02; trong đó có hai lượt all**.
   - **Trạng thái:** Reset 2 lần thành công, baseline sau reset giống nhau; verify đầu/cuối đạt.
   - **Giới hạn:** Chỉ mới kiểm chứng trên 1 VM (nhóm đã thống nhất loại bỏ yêu cầu chạy VM thứ hai).

@@ -25,7 +25,7 @@
 *(Chi tiết P01-P04: Quyền đọc ghi trên tệp cá nhân)*
 
 ![Slide 7 - Tình huống 2: Chia sẻ trong nhóm](./slide-images/7.png)
-*(Chi tiết G01-G03: Quyền làm việc nhóm, kế thừa group-write)*
+*(Chi tiết G01-G03: Quyền làm việc nhóm, kế thừa group sở hữu; quyền group-write phụ thuộc mode yêu cầu và umask)*
 
 ![Slide 8 - Tình huống 3: Traversal & Sticky Bit](./slide-images/8.png)
 *(Chi tiết D01-D04: Giới hạn của sticky bit trên thư mục chung)*
