@@ -1,6 +1,6 @@
 # Kiểm thử W2-W — Vương
 
-## Trạng thái bàn giao ngày 28/10/2026
+## Trạng thái bàn giao ngày 29/10/2026
 
 Đã nghiệm thu 11/11 ca trên nguồn tích hợp `9bf372426aa0d9455bad01308d2e48f2c3cdbca6`:
 launcher private/group-share, hai lượt all và reset lặp. Xem
@@ -8,14 +8,25 @@ launcher private/group-share, hai lượt all và reset lặp. Xem
 [collector tích hợp](integration/README.md). Collector riêng không thêm lệnh
 `run_all.sh --execute all`. Lỗi thiếu archive trong snapshot collector r01 đã
 được xử lý bằng capture dẫn xuất và package-r02; log gốc giữ nguyên, không cần
-chạy lại VM. Collector r02 có 17 test lịch sử đã đạt; checkout chuẩn bị PR nay
-đạt 32 helper/guard + 19 test tích hợp, không SKIP. Fixture D/P-G/manifest có
+chạy lại VM. Collector r02 có 17 test lịch sử đã đạt; checkout chuẩn bị PR ngày
+28/10 đã đạt 32 helper/guard + 19 test tích hợp, không SKIP. Fixture D/P-G/manifest có
 sẵn trong repo và được kiểm SHA256 trước khi đọc ở test tích hợp; không cần
 archive tại đường dẫn home riêng của Vương.
 
-[Danh sách PR](handoff/W2-W-FILES.md) và [mô tả dự thảo](handoff/W2-W-PR.md)
-đã chuẩn bị; chưa push/mở PR. Các phần dưới mô tả giai đoạn export D/P/G trước
-tích hợp, giữ nguyên nguồn và phạm vi kết quả theo thời điểm đó.
+[PR #24](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/24) đã được
+Việt/Phong approve và merge ngày 29/10, head cuối `59202f5`, main `3f7b877`.
+[Đối chiếu sau merge](../../results/summary/w2-postmerge-audit-20261029.md)
+xác nhận 1.035/1.037 blob/mode giữ nguyên so với bản W2-W `c99c800`; chỉ README
+gốc và kế hoạch tuần 2 khác. Cả 31 blob/mode trong scripts/demos khớp nguồn VM
+`9bf3724`; fixture, bằng chứng và dependency đã kiểm vẫn nguyên vẹn. Không chạy
+lại test suite/VM trong đối chiếu này; 51 test và 29 kết quả của 11 mã ca giữ
+nguyên nguồn/ngày thực hiện, không phải PASS mới trên main `3f7b877`.
+
+[Danh sách PR](handoff/W2-W-FILES.md), [mô tả dự thảo](handoff/W2-W-PR.md) và
+hồ sơ chuẩn bị giữ trạng thái lịch sử lúc soạn. Các phần dưới mô tả giai đoạn
+export D/P/G trước tích hợp, giữ nguyên nguồn và phạm vi kết quả theo thời điểm đó.
+Chưa xác nhận đã gửi bàn giao cho Khanh hoặc chốt tuần 2; xem bảng tuần 2 về
+giới hạn một VM và phạm vi VM thứ hai cần thống nhất với kế hoạch chung.
 
 Ma trận 11 ca: [MATRIX.md](MATRIX.md), bản máy đọc [matrix.json](matrix.json).
 D dùng JSON/state/syscall tại PR20 `d938e82`; P/G dùng hợp đồng đã review tại
