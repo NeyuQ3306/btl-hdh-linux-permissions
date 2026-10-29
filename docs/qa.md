@@ -98,7 +98,10 @@
 
 ---
 
-### Q11: Tại sao các lệnh kiểm chứng yêu cầu mô phỏng quyền User thường, nhưng bản thân script `run_all.sh` lại yêu cầu chạy dưới quyền `sudo/root`?
+### Q11: Tại sao các lệnh kiểm chứng yêu cầu mô phỏng quyền User thường, nhưng quá trình tự động lại cần chuyển ngữ cảnh linh hoạt?
 - **Trả lời:**
-  - Script tổng `run_all.sh` (runner/launcher) đóng vai trò làm **người điều phối (orchestrator)**.
-  - Nó cần đặc quyền quản trị `sudo` để khởi tạo trạng thái môi trường tĩnh (fixture), sau đó chuyển đổi ngữ cảnh tiến trình sang user thử nghiệm (thông qua Python actor / `sudo -u USER`) để thực thi lệnh. Bản thân các thao tác kiểm thử bên trong vẫn chạy dưới giới hạn quyền của người dùng thường.
+  - Kịch bản tự động được chia làm nhiều tầng để đảm bảo an toàn:
+    1. **Runner (`run_all.sh`):** Công cụ đọc lại bằng chứng và đối chiếu kết quả. (Không mặc định yêu cầu quyền root).
+    2. **Launcher / Coordinator (`scripts/run_demo.sh all`):** Đóng vai trò điều phối luồng thực thi các scenario dưới quyền người dùng thông thường. 
+    3. **Python actor (`sudo -u USER`):** Chỉ khi bắt đầu thực hiện hành động thao tác file, hệ thống mới dùng `sudo` để mượn quyền giới hạn của các user thử nghiệm (Alice, Bob). 
+  - Mô hình này giúp cô lập hoàn toàn môi trường, lệnh kiểm thử bị giới hạn quyền như user thường, nhưng vẫn được điều phối linh hoạt.

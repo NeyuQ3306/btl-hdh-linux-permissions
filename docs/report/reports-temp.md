@@ -49,19 +49,22 @@
 ---
 
 ## 4. Triển khai Tự động hóa (Kết quả Tuần 2)
-- Nhóm đã hoàn thành đóng gói và tích hợp từ thao tác thủ công sang tự động hóa bằng bash script và runner:
-  - `scripts/setup.sh --adopt-w1`: Lệnh này dùng để nhận diện, tiếp quản và chuẩn hóa môi trường sandbox `/srv/hdh-permissions-demo` đã tồn tại từ Tuần 1. Nó không thực hiện chạy lại `fresh setup` (cài đặt mới từ đầu) hay `mount-ancestor` chỉ để phục vụ cho việc tổng hợp bằng chứng.
-  - `scripts/reset.sh`: Xác minh inventory từ `specs()` trong `environment.py` và tệp `.hdperm-manifest` trước khi thực hiện `unlink` fixture. Hai lượt chạy reset cho `exit 0`, bảo toàn nguyên vẹn snapshot.
-  - `run_demo.sh` & các scenario tự động (`private`, `group-share`, `shared-dir`, `all`).
-- **Quy trình kiểm thử tự động:** Script tổng (`run_all.sh` / launcher) đã chính thức được bàn giao và nghiệm thu. Script bắt exit code, mã lỗi `errno` dạng JSON từ Python actor và đối chiếu đa tầng trạng thái tệp (owner/group/mode/hash/inode) để đánh giá PASS/FAIL chính xác.
+- Nhóm đã hoàn thành đóng gói và tích hợp từ thao tác thủ công sang tự động hóa bằng bash script:
+  - `scripts/setup.sh --adopt-w1`: Lệnh kiểm tra và tiếp nhận môi trường sandbox `/srv/hdh-permissions-demo` có sẵn (không tự sửa cấu hình sai, không chạy lại fresh setup/adopt).
+  - `scripts/reset.sh`: Xác minh inventory từ `specs()` trong `environment.py` và tệp `.hdperm-manifest` trước khi thực hiện `unlink` fixture. Hai lượt chạy reset cho exit 0, bảo toàn nguyên vẹn snapshot.
+  - `scripts/run_demo.sh all`: Launcher điều phối thực thi tuần tự cả 3 scenario (`private`, `group-share`, `shared-dir`).
+- **Quy trình kiểm thử tự động:** Công cụ runner kiểm chứng (`run_all.sh`) đã chính thức được bàn giao. Script đọc và kiểm chứng bằng chứng, bắt exit code, mã lỗi `errno` dạng JSON từ Python actor và đối chiếu đa tầng trạng thái tệp (owner/group/mode/hash/inode) để đánh giá PASS/FAIL chính xác.
 
 ---
 
 ## 5. Kết quả thực nghiệm
-
-- **Môi trường chạy thực tế:** Máy ảo Ubuntu 24.04.4 LTS (kernel `7.0.0-38-generic`, VirtualBox), đĩa ext4.
-- **Kết quả Tuần 1 (Kiểm thử thủ công ngày 21/10/2026):** Hoàn tất 11/11 ca kiểm thử thủ công (đạt 11 PASS, ghim bằng chứng tại commit `2eceba3`).
-- **Kết quả Tuần 2 (Tự động hóa ngày 28/10/2026):** Vương đã thực thi nghiệm thu kỹ thuật lượt `all-r01` và `all-r02` trên mã nguồn tích hợp `9bf3724`, đạt **11/11 PASS** chính thức cho cả 3 tình huống (P01–P04, G01–G03, D01–D04).
+- **Môi trường chạy thực tế:** Máy ảo Ubuntu 24.04.4 LTS (kernel 7.0.0-38-generic), chạy trên nền VirtualBox với hệ thống tệp ext4 (thuộc tính `protected_regular=2`).
+- **Kết quả Tuần 1 (Kiểm thử thủ công ngày 21/10):** Hoàn tất 11/11 ca kiểm thử, kết quả đạt **11 PASS, 0 FAIL, 0 NOT_RUN** (người chạy: Đại Vương; ghim bằng chứng tại commit `2eceba3`).
+- **Kết quả Tuần 2 (Tự động hóa ngày 28/10):** Vương đã kiểm chứng thành công kịch bản tổng trên VM của mình.
+  - **Nguồn đối chiếu:** Chạy trên nguồn tích hợp `9bf3724`; nhánh main `3f7b877` đã được đối chiếu (không phải chạy lại VM).
+  - **Số liệu:** Đạt **11/11 PASS**. Tổng cộng **29 kết quả** qua hai lượt (Chi tiết: 4 private + 3 group-share + 11 all-r01 + 11 all-r02).
+  - **Trạng thái:** Reset 2 lần thành công, baseline sau reset giống nhau; verify đầu/cuối đạt.
+  - **Giới hạn:** Chỉ mới kiểm chứng trên 1 VM (nhóm đã thống nhất loại bỏ yêu cầu chạy VM thứ hai).
 
 ---
 
