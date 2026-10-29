@@ -1,4 +1,0 @@
-drwxrwx--T 1770 root:hdperm_team /srv/hdh-permissions-demo/shared
--rw-r--r-- 644 hdperm_alice:hdperm_alice /srv/hdh-permissions-demo/shared/alice.txt
-drwxrwx--- 770 root:hdperm_team /srv/hdh-permissions-demo/shared/traversal
--rw-r--r-- 644 hdperm_alice:hdperm_alice /srv/hdh-permissions-demo/shared/traversal/readme.txt

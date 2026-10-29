@@ -1,186 +1,0 @@
-Script started on 2026-10-19 19:49:36+07:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="108" LINES="55"]
-[?2004h]0;minh-quyen@minh-quyen-VirtualBox: ~/btl-hdh-cgroups-v2[01;32mminh-quyen@minh-quyen-VirtualBox[00m:[01;34m~/btl-hdh-cgroups-v2[00m$ [7mgetent passwd hdperm_alice hdperm_bob hdperm_outside[27m
-[7mgetent group hdperm_alice hdperm_bob hdperm_outside hdperm_team[27m
-[7mls -ld /srv/hdh-permissions-demo[27m[A[A]0;minh-quyen@minh-quyen-VirtualBox: ~/btl-hdh-cgroups-v2[01;32mminh-quyen@minh-quyen-VirtualBox[00m:[01;34m~/btl-hdh-cgroups-v2[00m$ getent passwd hdperm_alice hdperm_bob hdperm_outside
-getent group hdperm_alice hdperm_bob hdperm_outside hdperm_team
-ls -ld /srv/hdh-permissions-demo
-[?2004lls: cannot access '/srv/hdh-permissions-demo': No such file or directory
-[?2004h]0;minh-quyen@minh-quyen-VirtualBox: ~/btl-hdh-cgroups-v2[01;32mminh-quyen@minh-quyen-VirtualBox[00m:[01;34m~/btl-hdh-cgroups-v2[00m$ sudo bash <<'ROOT'
-set -euo pipefail
-export PATH=/usr/sbin:/usr/bin:/sbin:/bin
-umask 077
-base=/srv/hdh-permissions-demo
-
-[7m# Kiểm tra trước khi tạo.[27m
-[7m[ -d /srv ] && [ ! -L /srv ][27m
-[7m[ "$(stat -c %u /srv)" = 0 ][27m
-[7mmode=$(stat -c %a /srv)[27m
-[7m(( (8#$mode & 0022) == 0 ))[27m
-[7m(( (8#$mode & 0001) != 0 ))[27m
-[7m[ ! -e "$base" ] && [ ! -L "$base" ] || {[27m
-[7m  echo "DỪNG: sandbox đã tồn tại"; exit 1;[27m
-[7m}[27m
-[7mcase "$(findmnt -n -o FSTYPE -T /srv)" in[27m
-[7m  ext4|xfs|btrfs) ;;[27m
-[7m  *) echo "DỪNG: filesystem không phù hợp"; exit 1 ;;[27m
-[7mesac[27m
-
-[7mfor name in hdperm_alice hdperm_bob hdperm_outside hdperm_team; do[27m
-[7m  for database in passwd group; do[27m
-[7m    if getent "$database" "$name" >/dev/null; then[27m
-[7m      echo "DỪNG: trùng $database $name"; exit 1[27m
-[7m    else[27m
-[7m      rc=$?[27m
-[7m      [ "$rc" = 2 ] || exit 1[27m
-[7m    fi[27m
-[7m  done[27m
-[7mdone[27m
-[7m[ -x /usr/sbin/nologin ][27m
-
-[7m# Tạo sandbox và lưu dấu nhận diện.[27m
-[7minstall -d -o root -g root -m 0755 "$base"[27m
-[7mprintf '%s\n' 'hdh-permissions-demo:manual-v1' > "$base/.hdperm-manifest"[27m
-[7mchmod 0600 "$base/.hdperm-manifest"[27m
-
-[7mgroupadd hdperm_team[27m
-[7mprintf 'group %s %s\n' hdperm_team \[27m
-[7m  "$(getent group hdperm_team | cut -d: -f3)" >> "$base/.hdperm-manifest"[27m
-
-[7m# Tạo ba tài khoản thí nghiệm, khóa mật khẩu.[27m
-[7mfor actor in hdperm_alice hdperm_bob hdperm_outside; do[27m
-[7m  useradd --no-create-home --user-group --shell /usr/sbin/nologin "$actor"[27m
-[7m  passwd --lock "$actor"[27m
-[7m  printf 'user %s %s %s\n' "$actor" "$(id -u "$actor")" \[27m
-[7m    "$(id -g "$actor")" >> "$base/.hdperm-manifest"[27m
-[7mdone[27m
-
-[7musermod -a -G hdperm_team hdperm_alice[27m
-[7musermod -a -G hdperm_team hdperm_bob[27m
-
-[7m# Tạo thư mục nền cho Việt và Phong.[27m
-[7minstall -d -o root -g root -m 0755 "$base/private"[27m
-[7minstall -d -o root -g hdperm_team -m 2770 "$base/project"[27m
-[7minstall -d -o root -g hdperm_team -m 0770 "$base/shared"[27m[7mprintf '%s\n' complete >> "$base/.hdperm-manifest"[27m[7mecho "ĐÃ TẠO XONG MÔI TRƯỜNG NỀN"[27m[7mROOT[27m[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A# Kiểm tra trước khi tạo.
-[ -d /srv ] && [ ! -L /srv ]
-[ "$(stat -c %u /srv)" = 0 ]
-mode=$(stat -c %a /srv)
-(( (8#$mode & 0022) == 0 ))
-(( (8#$mode & 0001) != 0 ))
-[ ! -e "$base" ] && [ ! -L "$base" ] || {
-  echo "DỪNG: sandbox đã tồn tại"; exit 1;
-}
-case "$(findmnt -n -o FSTYPE -T /srv)" in
-  ext4|xfs|btrfs) ;;
-  *) echo "DỪNG: filesystem không phù hợp"; exit 1 ;;
-esac
-
-for name in hdperm_alice hdperm_bob hdperm_outside hdperm_team; do
-  for database in passwd group; do
-    if getent "$database" "$name" >/dev/null; then
-      echo "DỪNG: trùng $database $name"; exit 1
-    else
-      rc=$?
-      [ "$rc" = 2 ] || exit 1
-    fi
-  done
-done
-[ -x /usr/sbin/nologin ]
-
-# Tạo sandbox và lưu dấu nhận diện.
-install -d -o root -g root -m 0755 "$base"
-printf '%s\n' 'hdh-permissions-demo:manual-v1' > "$base/.hdperm-manifest"
-chmod 0600 "$base/.hdperm-manifest"
-
-groupadd hdperm_team
-printf 'group %s %s\n' hdperm_team \
-  "$(getent group hdperm_team | cut -d: -f3)" >> "$base/.hdperm-manifest"
-
-# Tạo ba tài khoản thí nghiệm, khóa mật khẩu.
-for actor in hdperm_alice hdperm_bob hdperm_outside; do
-  useradd --no-create-home --user-group --shell /usr/sbin/nologin "$actor"
-  passwd --lock "$actor"
-  printf 'user %s %s %s\n' "$actor" "$(id -u "$actor")" \
-    "$(id -g "$actor")" >> "$base/.hdperm-manifest"
-done
-
-usermod -a -G hdperm_team hdperm_alice
-usermod -a -G hdperm_team hdperm_bob
-
-# Tạo thư mục nền cho Việt và Phong.
-install -d -o root -g root -m 0755 "$base/private"
-install -d -o root -g hdperm_team -m 2770 "$base/project"
-install -d -o root -g hdperm_team -m 0770 "$base/shared"printf '%s\n' complete >> "$base/.hdperm-manifest"echo "ĐÃ TẠO XONG MÔI TRƯỜNG NỀN"ROOT
-[?2004l[sudo] password for minh-quyen: 
-passwd: password changed.
-passwd: password changed.
-passwd: password changed.
-ĐÃ TẠO XONG MÔI TRƯỜNG NỀN
-[?2004h]0;minh-quyen@minh-quyen-VirtualBox: ~/btl-hdh-cgroups-v2[01;32mminh-quyen@minh-quyen-VirtualBox[00m:[01;34m~/btl-hdh-cgroups-v2[00m$ [7msudo bash scripts/common/verify-week1-env.sh[27m
-[7mecho "verify_exit=$?"[27m[A]0;minh-quyen@minh-quyen-VirtualBox: ~/btl-hdh-cgroups-v2[01;32mminh-quyen@minh-quyen-VirtualBox[00m:[01;34m~/btl-hdh-cgroups-v2[00m$ sudo bash scripts/common/verify-week1-env.sh
-echo "verify_exit=$?"
-[?2004lOK filesystem=ext4
-OK sandbox root:root 755
-OK manifest version
-OK manifest complete
-OK manifest line count
-OK team exists
-OK manifest team
-uid=1001(hdperm_alice) gid=1002(hdperm_alice) groups=1002(hdperm_alice),1001(hdperm_team)
-OK hdperm_alice non-root
-OK hdperm_alice manifest
-OK hdperm_alice nologin
-OK hdperm_alice password locked
-OK hdperm_alice in team
-OK hdperm_alice outside root
-OK hdperm_alice outside sudo
-OK hdperm_alice outside admin
-OK hdperm_alice outside wheel
-uid=1001(hdperm_alice) gid=1002(hdperm_alice) groups=1002(hdperm_alice),1001(hdperm_team)
-OK hdperm_alice fresh identity
-OK hdperm_alice traverses sandbox
-OK hdperm_alice traverses private
-uid=1002(hdperm_bob) gid=1003(hdperm_bob) groups=1003(hdperm_bob),1001(hdperm_team)
-OK hdperm_bob non-root
-OK hdperm_bob manifest
-OK hdperm_bob nologin
-OK hdperm_bob password locked
-OK hdperm_bob in team
-OK hdperm_bob outside root
-OK hdperm_bob outside sudo
-OK hdperm_bob outside admin
-OK hdperm_bob outside wheel
-uid=1002(hdperm_bob) gid=1003(hdperm_bob) groups=1003(hdperm_bob),1001(hdperm_team)
-OK hdperm_bob fresh identity
-OK hdperm_bob traverses sandbox
-OK hdperm_bob traverses private
-uid=1003(hdperm_outside) gid=1004(hdperm_outside) groups=1004(hdperm_outside)
-OK hdperm_outside non-root
-OK hdperm_outside manifest
-OK hdperm_outside nologin
-OK hdperm_outside password locked
-OK hdperm_outside outside team
-OK hdperm_outside outside root
-OK hdperm_outside outside sudo
-OK hdperm_outside outside admin
-OK hdperm_outside outside wheel
-uid=1003(hdperm_outside) gid=1004(hdperm_outside) groups=1004(hdperm_outside)
-OK hdperm_outside fresh identity
-OK hdperm_outside traverses sandbox
-OK hdperm_outside traverses private
-OK private owner/group/mode
-OK project owner/group/mode
-OK shared owner/group/mode
-Baseline only. Review sudo -l -U for each account separately; P/G/D not tested.
-verify_exit=0
-[?2004h]0;minh-quyen@minh-quyen-VirtualBox: ~/btl-hdh-cgroups-v2[01;32mminh-quyen@minh-quyen-VirtualBox[00m:[01;34m~/btl-hdh-cgroups-v2[00m$ [7msudo -l -U hdperm_alice[27m
-[7msudo -l -U hdperm_bob[27m
-[7msudo -l -U hdperm_outside[27m[A[A]0;minh-quyen@minh-quyen-VirtualBox: ~/btl-hdh-cgroups-v2[01;32mminh-quyen@minh-quyen-VirtualBox[00m:[01;34m~/btl-hdh-cgroups-v2[00m$ sudo -l -U hdperm_alice
-sudo -l -U hdperm_bob
-sudo -l -U hdperm_outside
-[?2004lUser hdperm_alice is not allowed to run sudo on minh-quyen-VirtualBox.
-User hdperm_bob is not allowed to run sudo on minh-quyen-VirtualBox.
-User hdperm_outside is not allowed to run sudo on minh-quyen-VirtualBox.
-[?2004h]0;minh-quyen@minh-quyen-VirtualBox: ~/btl-hdh-cgroups-v2[01;32mminh-quyen@minh-quyen-VirtualBox[00m:[01;34m~/btl-hdh-cgroups-v2[00m$ V[K[7mexit[27mexit
-[?2004lexit
-
-Script done on 2026-10-19 20:00:28+07:00 [COMMAND_EXIT_CODE="0"]

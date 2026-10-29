@@ -1,4 +1,0 @@
-case_id,actor,action,expected,actual,exit_code,status,evidence_path
-G01,hdperm_bob,read/write report 0660,read/write allowed,read=0; write=0; content updated,0;0,PASS,results/raw/van-viet/20261021-202557-group-share-r01/terminal.log
-G02,hdperm_outside,cd project/read report,both denied; content unchanged,cd=1; read=1; hash unchanged,1;1,PASS,results/raw/van-viet/20261021-202557-group-share-r01/terminal.log
-G03,hdperm_bob,create file with umask 0002,create allowed; group hdperm_team; mode 0664,create=0; group hdperm_team; mode 0664,0,PASS,results/raw/van-viet/20261021-202557-group-share-r01/terminal.log

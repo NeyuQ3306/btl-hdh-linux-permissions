@@ -1,8 +1,0 @@
-2d91c396c0ab66223d7beb37845cacc458e89130
-
-Bo sung khi dong goi bang chung:
-environment_metadata_ref=results/raw/van-viet/20261021-195700-environment-r01/metadata.txt
-Trang thai Git luc chay scenario khong duoc ghi rieng;
-khong suy dien tu trang thai Git hien tai.
-result.csv la tong hop thu cong tu ket qua da quan sat;
-reviewer can doi chieu terminal.log.

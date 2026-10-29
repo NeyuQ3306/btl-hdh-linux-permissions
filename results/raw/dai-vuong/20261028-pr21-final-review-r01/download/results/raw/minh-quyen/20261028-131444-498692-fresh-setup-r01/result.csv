@@ -1,2 +1,0 @@
-case_id,actor,action,expected,actual,exit_code,status,evidence_path
-Q-setup-fresh,root,create demo environment then verify,absent sandbox/identities; setup and verify exit0; exact manifest/directory state,new setup/verify and independent state checks passed,setup=0;verify=0;state=0,PASS,terminal.log

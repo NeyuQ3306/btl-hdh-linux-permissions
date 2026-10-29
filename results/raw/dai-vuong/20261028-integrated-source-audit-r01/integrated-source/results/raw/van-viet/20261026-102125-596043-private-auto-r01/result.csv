@@ -1,5 +1,0 @@
-case_id,actor,action,expected,actual,exit_code,status,evidence_path
-P01,see terminal.log,private P01,Alice read/write 0600; exact content and metadata,Alice read/write 0600; exact content and metadata: verified,hdperm_alice/secret-read=0/errno:0;hdperm_alice/secret-write=0/errno:0,PASS,terminal.log
-P02,see terminal.log,private P02,Bob read/write EACCES; Alice control succeeds; file unchanged,Bob read/write EACCES; Alice control succeeds; file unchanged: verified,hdperm_bob/private-enter=0/errno:0;hdperm_alice/secret-read=0/errno:0;hdperm_bob/secret-read=1/errno:13;hdperm_bob/secret-denied-write=1/errno:13,PASS,terminal.log
-P03,see terminal.log,private P03,Bob reads 0640 via team; file unchanged,Bob reads 0640 via team; file unchanged: verified,hdperm_bob/secret-read=0/errno:0,PASS,terminal.log
-P04,see terminal.log,private P04,Bob write EACCES; read control succeeds; file unchanged,Bob write EACCES; read control succeeds; file unchanged: verified,hdperm_bob/secret-read=0/errno:0;hdperm_bob/secret-denied-write=1/errno:13,PASS,terminal.log
