@@ -100,8 +100,8 @@
 
 ### Q11: Tại sao các lệnh kiểm chứng yêu cầu mô phỏng quyền User thường, nhưng quá trình tự động lại cần chuyển ngữ cảnh linh hoạt?
 - **Trả lời:**
-  - Kịch bản tự động được chia làm nhiều tầng để đảm bảo an toàn:
-    1. **Runner (`run_all.sh`):** Công cụ đọc lại bằng chứng và đối chiếu kết quả. (Không mặc định yêu cầu quyền root).
-    2. **Launcher / Coordinator (`scripts/run_demo.sh all`):** Đóng vai trò điều phối luồng thực thi các scenario dưới quyền người dùng thông thường. 
-    3. **Python actor (`sudo -u USER`):** Chỉ khi bắt đầu thực hiện hành động thao tác file, hệ thống mới dùng `sudo` để mượn quyền giới hạn của các user thử nghiệm (Alice, Bob). 
-  - Mô hình này giúp cô lập hoàn toàn môi trường, lệnh kiểm thử bị giới hạn quyền như user thường, nhưng vẫn được điều phối linh hoạt.
+  - Kịch bản tự động được chia làm nhiều tầng để đảm bảo tính chính xác và an toàn phân quyền:
+    1. **Coordinator thường (Launcher):** Đóng vai trò khởi tạo luồng, điều phối các scenario dưới quyền người dùng thông thường.
+    2. **Worker root (`sudo`):** Có nhiệm vụ xác minh, chuẩn bị fixture, thay đổi owner/mode, thực hiện reset và thu thập trạng thái (snapshot).
+    3. **Tiến trình actor riêng (`sudo -u USER`):** Các phép thử quyền đọc/ghi thực sự (như P/G/D) chỉ được chạy dưới actor không-root. Lệnh gọi qua sudo mượn quyền giới hạn để tạo system call chuẩn xác, ghi nhận cụ thể UID/GID và các groups bổ sung.
+  - Mô hình này giúp kiểm soát an toàn thao tác trong phạm vi sandbox dựa trên giả định môi trường đã được kiểm tra hợp lệ.

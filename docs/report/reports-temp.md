@@ -52,8 +52,8 @@
 - Nhóm đã hoàn thành đóng gói và tích hợp từ thao tác thủ công sang tự động hóa bằng bash script:
   - `scripts/setup.sh --adopt-w1`: Lệnh kiểm tra và tiếp nhận môi trường sandbox `/srv/hdh-permissions-demo` có sẵn (không tự sửa cấu hình sai, không chạy lại fresh setup/adopt).
   - `scripts/reset.sh`: Xác minh inventory từ `specs()` trong `environment.py` và tệp `.hdperm-manifest` trước khi thực hiện `unlink` fixture. Hai lượt chạy reset cho exit 0, bảo toàn nguyên vẹn snapshot.
-  - `scripts/run_demo.sh all`: Launcher điều phối thực thi tuần tự cả 3 scenario (`private`, `group-share`, `shared-dir`).
-- **Quy trình kiểm thử tự động:** Công cụ runner kiểm chứng (`run_all.sh`) đã chính thức được bàn giao. Script đọc và kiểm chứng bằng chứng, bắt exit code, mã lỗi `errno` dạng JSON từ Python actor và đối chiếu đa tầng trạng thái tệp (owner/group/mode/hash/inode) để đánh giá PASS/FAIL chính xác.
+  - `bash scripts/run_demo.sh all` và `bash scripts/run_demo.sh shared-dir`: Launcher điều phối thực thi tuần tự các scenario.
+- **Quy trình kiểm thử tự động:** Lượt chạy 29 kết quả được điều phối bởi collector tích hợp (`package-r02/run.sh`) và kiểm chứng bằng verifier (`tests/automated/integration/verify.py`). Công cụ `run_all.sh` đóng vai trò là runner đọc lại bằng chứng hoặc chạy `--execute pg/shared-dir` với đầu vào ghim.
 
 ---
 
@@ -61,8 +61,8 @@
 - **Môi trường chạy thực tế:** Máy ảo Ubuntu 24.04.4 LTS (kernel 7.0.0-38-generic), chạy trên nền VirtualBox với hệ thống tệp ext4 (thuộc tính `protected_regular=2`).
 - **Kết quả Tuần 1 (Kiểm thử thủ công ngày 21/10):** Hoàn tất 11/11 ca kiểm thử, kết quả đạt **11 PASS, 0 FAIL, 0 NOT_RUN** (người chạy: Đại Vương; ghim bằng chứng tại commit `2eceba3`).
 - **Kết quả Tuần 2 (Tự động hóa ngày 28/10):** Vương đã kiểm chứng thành công kịch bản tổng trên VM của mình.
-  - **Nguồn đối chiếu:** Chạy trên nguồn tích hợp `9bf3724`; nhánh main `3f7b877` đã được đối chiếu (không phải chạy lại VM).
-  - **Số liệu:** Đạt **11/11 PASS**. Tổng cộng **29 kết quả** qua hai lượt (Chi tiết: 4 private + 3 group-share + 11 all-r01 + 11 all-r02).
+  - **Nguồn đối chiếu:** Chạy scenario trên nguồn tích hợp `9bf3724`; nhánh main `3f7b877` đã được đối chiếu (không phải chạy lại VM).
+  - **Số liệu:** Đạt **11/11 PASS**. Tổng cộng **29 kết quả qua bốn lượt launcher, trong đó hai lượt all** (Chi tiết: 4 private + 3 group-share + 11 all-r01 + 11 all-r02).
   - **Trạng thái:** Reset 2 lần thành công, baseline sau reset giống nhau; verify đầu/cuối đạt.
   - **Giới hạn:** Chỉ mới kiểm chứng trên 1 VM (nhóm đã thống nhất loại bỏ yêu cầu chạy VM thứ hai).
 
