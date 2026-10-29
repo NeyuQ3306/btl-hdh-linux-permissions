@@ -1,0 +1,12 @@
+{
+  "label": "kernel",
+  "time": "2026-10-19T13:40:30.263780+00:00",
+  "argv": [
+    "uname",
+    "-sr"
+  ],
+  "cwd": "/home/vuong/btl-hdh-cgroups-v2",
+  "exit_code": 0,
+  "stdout": "Linux 7.0.0-38-generic\n",
+  "stderr": ""
+}

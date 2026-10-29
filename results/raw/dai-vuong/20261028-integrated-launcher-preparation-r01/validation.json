@@ -1,0 +1,30 @@
+{
+  "source_sha": "9bf372426aa0d9455bad01308d2e48f2c3cdbca6",
+  "source_archive_sha256": "46397680830b512df8918e6c6914a4a7bc14fe49ca9ddd53b8f7e180c568e517",
+  "prior_audit_checksums_verified": true,
+  "isolated_adapter_tests": {
+    "exit_code": 0,
+    "count": 15,
+    "skip": 0,
+    "note": "Historical logs transformed only in temporary synthetic unit fixtures; not a VM run."
+  },
+  "package_ast_parse": true,
+  "bash_n": true,
+  "package_help_exit": 0,
+  "vm_execution": "NOT_RUN",
+  "reason": "Real VM identity is reachable outside sandbox; sudo -n true requires password. Snapshot existence not established by this session. No setup/reset/scenario launched.",
+  "runtime_source_overlay": [],
+  "collector_package_sha256": {
+    "PACKAGE-SHA256SUMS": "804a232f37f190f3e6ec57e07e119955959eb5cc33bd8af363bec15212d3eb7b",
+    "evidence.py": "74417b9c74c183a7d127243b372a0907c532df0238d806efef8eebae349b4378",
+    "run.sh": "82a8e53c80a8c84ecb06c3cb34b2c81a147f79f34d8b12a888a27f0accbbccb0",
+    "run.py": "97fa17584d761a029009c47ca45fc788b77dc006d9f7ec00414fe59708403b98",
+    "integrated-main-9bf3724.tar.gz": "46397680830b512df8918e6c6914a4a7bc14fe49ca9ddd53b8f7e180c568e517",
+    "README.md": "ff7908015aa46c2b377f8cd56e33826360bffa9911eca065a448cf62c520d266",
+    "source-manifest.json": "06fe524a7c6644dab0f497660423201fa7285ddc05fd1114cbdd27a35b082284",
+    "pg_evidence.py": "533e1efc5601c6f866280fcff12167a1a107c5e1b74ee6a56a1a979ed06fc94f",
+    "verify.py": "c95fa9df2f343a80765fda5da4db8250419d8b323a1b36daf1b96219df9359a4",
+    "capture.py": "e4d87c379a9b5f4c46efa817ea505f2e1ea04b0a96fa42bba0e215e81bf2f4dc",
+    "pg_capture.py": "a76dd1af23ff983cf894edb75ff6276fe6091e7fa73aecb6cc7637d2ebdbcf88"
+  }
+}

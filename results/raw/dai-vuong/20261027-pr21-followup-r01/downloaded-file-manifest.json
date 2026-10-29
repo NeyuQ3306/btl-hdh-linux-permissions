@@ -1,0 +1,86 @@
+[
+  {
+    "path": "docs/plan/w2-q-setup-clone-provenance.md",
+    "git_blob": "a46b1d0833217bb9ebd52c8c05e85775e60a0260",
+    "sha256": "660b7922c3f3ccd232d17e66c523860192fd68c7a683f6b74cd18dc3e6cd74cb",
+    "local_path": "source/docs/plan/w2-q-setup-clone-provenance.md"
+  },
+  {
+    "path": ".gitattributes",
+    "git_blob": "6c1c575d20da223582be71b1b0803f235f811fc3",
+    "sha256": "bd6170c3674d1ea08e658ea44b597c3d8bf03aace6a095349bac1772abd6ee91",
+    "local_path": "source/.gitattributes"
+  },
+  {
+    "path": "results/raw/minh-quyen/20261026-003640-w2-fresh-demo-clone-r02/metadata.txt",
+    "git_blob": "c9bcfcc5b8aa047c4ad43605fe32ba9f7f543686",
+    "sha256": "58754932931bfefa20650f64cea66ede1875cbc8f9e4d26d20bf0b3373f3d99a",
+    "local_path": "source/results/raw/minh-quyen/20261026-003640-w2-fresh-demo-clone-r02/metadata.txt"
+  },
+  {
+    "path": "results/raw/minh-quyen/20261026-003640-w2-fresh-demo-clone-r02/setup-test.log",
+    "git_blob": "fc8efb8c307d91ce3f342237b70c92d7dc394782",
+    "sha256": "47c9ac9c8da6ad1910fb175b7f8333bcef1eeaf509eb0c62797ae258f5bedab7",
+    "local_path": "source/results/raw/minh-quyen/20261026-003640-w2-fresh-demo-clone-r02/setup-test.log"
+  },
+  {
+    "path": "results/raw/minh-quyen/20261026-003640-w2-fresh-demo-clone-r02/result.txt",
+    "git_blob": "f92c4fe8c225f51c11c2bd6f9eb4c00f961e602b",
+    "sha256": "28ff7391216f6ca889ef9ad3eee4477a596f0f10bf6466f4310596d32841e58a",
+    "local_path": "source/results/raw/minh-quyen/20261026-003640-w2-fresh-demo-clone-r02/result.txt"
+  },
+  {
+    "path": "results/raw/minh-quyen/20261026-003640-w2-fresh-demo-clone-r02/notes.md",
+    "git_blob": "6f941acbb1b2b3117eb8989dc09305e0c2fffe96",
+    "sha256": "66236dad67d0c17efb0ba0ca5c4b46aaaef72c0c7561b91b490bf50e35735aec",
+    "local_path": "source/results/raw/minh-quyen/20261026-003640-w2-fresh-demo-clone-r02/notes.md"
+  },
+  {
+    "path": "results/raw/minh-quyen/20261026-003640-w2-fresh-demo-clone-r02/SHA256SUMS",
+    "git_blob": "f30bfc370bd136d69b08e191f74eb04938a6eb71",
+    "sha256": "c5093f9c2f15978c29cfc198af81b92460d28bf92ef07ba4f0877b5f977ddc24",
+    "local_path": "source/results/raw/minh-quyen/20261026-003640-w2-fresh-demo-clone-r02/SHA256SUMS"
+  },
+  {
+    "path": "scripts/setup.sh",
+    "git_blob": "3250b4cc7127e1648deb8493f97075459b0badb5",
+    "sha256": "9084f3fa28fcfd4dc782348b369f8eb388f05f6c14a5d0cf8de28f977be5be8a",
+    "local_path": "fresh-setup-package/source/scripts/setup.sh"
+  },
+  {
+    "path": "scripts/verify.sh",
+    "git_blob": "ddc42a42393cd198192152c62fce9034129806bd",
+    "sha256": "5d00a26fee4c67b18eb0befc55d00e02a81b1d86dc949421b8f7c9b492708b84",
+    "local_path": "fresh-setup-package/source/scripts/verify.sh"
+  },
+  {
+    "path": "scripts/reset.sh",
+    "git_blob": "3b2ed3914e3ca3f085dafd8af2ab9d67452175e0",
+    "sha256": "1a0bc2ae8407354b5b02a2933933e18ab371aa1efcf97ac18a591d5516e1e687",
+    "local_path": "fresh-setup-package/source/scripts/reset.sh"
+  },
+  {
+    "path": "scripts/run_demo.sh",
+    "git_blob": "296b4a681e1b9b6cdb2605d972b7b5c4eb8c1c95",
+    "sha256": "079d4a3985bd0a2e421b422b9b8777ae5c5f0772640a473a169ab92c65e9c82d",
+    "local_path": "fresh-setup-package/source/scripts/run_demo.sh"
+  },
+  {
+    "path": "scripts/common/actor.sh",
+    "git_blob": "697676a2a7653e2ce080a9bf389966d6d645c6a9",
+    "sha256": "7904f57eba44e48e6f046eb45c4393c6a85a1e66171a8cf7ef991d7c762f9998",
+    "local_path": "fresh-setup-package/source/scripts/common/actor.sh"
+  },
+  {
+    "path": "scripts/common/environment.py",
+    "git_blob": "da916a1ec723c257e7e1ddac39969174e18518c8",
+    "sha256": "8dda666e83f5e7cc9a5fb4ad7f75d0265f71539007280b0c1ddf69e5c7ac7839",
+    "local_path": "fresh-setup-package/source/scripts/common/environment.py"
+  },
+  {
+    "path": "scripts/common/week1-setup.md",
+    "git_blob": "86f4a85d374dff6f8c1d62cb2fd715dc230e5564",
+    "sha256": "515ff4aa32e39505e2b149c1ddf08c82ccf1cfdc36c0e4deba2154d1f5abea16",
+    "local_path": "fresh-setup-package/source/scripts/common/week1-setup.md"
+  }
+]

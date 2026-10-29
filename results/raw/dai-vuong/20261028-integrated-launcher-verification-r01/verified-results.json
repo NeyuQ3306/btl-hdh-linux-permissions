@@ -1,0 +1,158 @@
+{
+  "private": {
+    "P01": {
+      "status": "PASS",
+      "exit_code": "hdperm_alice/secret-read=0/errno:0;hdperm_alice/secret-write=0/errno:0",
+      "evidence_path": "source/results/raw/van-viet/20261028-213029-514780-private-auto-r01/terminal.log"
+    },
+    "P02": {
+      "status": "PASS",
+      "exit_code": "hdperm_bob/private-enter=0/errno:0;hdperm_alice/secret-read=0/errno:0;hdperm_bob/secret-read=1/errno:13;hdperm_bob/secret-denied-write=1/errno:13",
+      "evidence_path": "source/results/raw/van-viet/20261028-213029-514780-private-auto-r01/terminal.log"
+    },
+    "P03": {
+      "status": "PASS",
+      "exit_code": "hdperm_bob/secret-read=0/errno:0",
+      "evidence_path": "source/results/raw/van-viet/20261028-213029-514780-private-auto-r01/terminal.log"
+    },
+    "P04": {
+      "status": "PASS",
+      "exit_code": "hdperm_bob/secret-read=0/errno:0;hdperm_bob/secret-denied-write=1/errno:13",
+      "evidence_path": "source/results/raw/van-viet/20261028-213029-514780-private-auto-r01/terminal.log"
+    }
+  },
+  "group-share": {
+    "G01": {
+      "status": "PASS",
+      "exit_code": "hdperm_bob/report-read=0/errno:0;hdperm_bob/report-write=0/errno:0",
+      "evidence_path": "source/results/raw/van-viet/20261028-213032-554996-group-share-auto-r01/terminal.log"
+    },
+    "G02": {
+      "status": "PASS",
+      "exit_code": "hdperm_bob/report-read=0/errno:0;hdperm_outside/project-list=1/errno:13;hdperm_outside/project-enter=1/errno:13;hdperm_outside/report-read=1/errno:13",
+      "evidence_path": "source/results/raw/van-viet/20261028-213032-554996-group-share-auto-r01/terminal.log"
+    },
+    "G03": {
+      "status": "PASS",
+      "exit_code": "hdperm_bob/create-0002=0/errno:0;hdperm_bob/create-0022=0/errno:0",
+      "evidence_path": "source/results/raw/van-viet/20261028-213032-554996-group-share-auto-r01/terminal.log"
+    }
+  },
+  "all-r01": {
+    "P01": {
+      "status": "PASS",
+      "exit_code": "hdperm_alice/secret-read=0/errno:0;hdperm_alice/secret-write=0/errno:0",
+      "evidence_path": "source/results/raw/van-viet/20261028-213035-157016-private-auto-r01/terminal.log"
+    },
+    "P02": {
+      "status": "PASS",
+      "exit_code": "hdperm_bob/private-enter=0/errno:0;hdperm_alice/secret-read=0/errno:0;hdperm_bob/secret-read=1/errno:13;hdperm_bob/secret-denied-write=1/errno:13",
+      "evidence_path": "source/results/raw/van-viet/20261028-213035-157016-private-auto-r01/terminal.log"
+    },
+    "P03": {
+      "status": "PASS",
+      "exit_code": "hdperm_bob/secret-read=0/errno:0",
+      "evidence_path": "source/results/raw/van-viet/20261028-213035-157016-private-auto-r01/terminal.log"
+    },
+    "P04": {
+      "status": "PASS",
+      "exit_code": "hdperm_bob/secret-read=0/errno:0;hdperm_bob/secret-denied-write=1/errno:13",
+      "evidence_path": "source/results/raw/van-viet/20261028-213035-157016-private-auto-r01/terminal.log"
+    },
+    "G01": {
+      "status": "PASS",
+      "exit_code": "hdperm_bob/report-read=0/errno:0;hdperm_bob/report-write=0/errno:0",
+      "evidence_path": "source/results/raw/van-viet/20261028-213037-469430-group-share-auto-r01/terminal.log"
+    },
+    "G02": {
+      "status": "PASS",
+      "exit_code": "hdperm_bob/report-read=0/errno:0;hdperm_outside/project-list=1/errno:13;hdperm_outside/project-enter=1/errno:13;hdperm_outside/report-read=1/errno:13",
+      "evidence_path": "source/results/raw/van-viet/20261028-213037-469430-group-share-auto-r01/terminal.log"
+    },
+    "G03": {
+      "status": "PASS",
+      "exit_code": "hdperm_bob/create-0002=0/errno:0;hdperm_bob/create-0022=0/errno:0",
+      "evidence_path": "source/results/raw/van-viet/20261028-213037-469430-group-share-auto-r01/terminal.log"
+    },
+    "D01": {
+      "status": "PASS",
+      "exit_code": "read=1/errno:13;read=0/errno:0",
+      "evidence_path": "source/results/raw/the-phong/20261028-213059-511381-shared-dir-auto-r01/terminal.log"
+    },
+    "D02": {
+      "status": "PASS",
+      "exit_code": "unlink=0/errno:0",
+      "evidence_path": "source/results/raw/the-phong/20261028-213059-511381-shared-dir-auto-r01/terminal.log"
+    },
+    "D03": {
+      "status": "PASS",
+      "exit_code": "unlink=1/errno:1;rename=1/errno:1;write=1/errno:13;write=0/errno:0;unlink-again=1/errno:1",
+      "evidence_path": "source/results/raw/the-phong/20261028-213059-511381-shared-dir-auto-r01/terminal.log"
+    },
+    "D04": {
+      "status": "PASS",
+      "exit_code": "create-own=0/errno:0;rename-own=0/errno:0;delete-own=0/errno:0",
+      "evidence_path": "source/results/raw/the-phong/20261028-213059-511381-shared-dir-auto-r01/terminal.log"
+    }
+  },
+  "reset-1": {},
+  "reset-2": {},
+  "all-r02": {
+    "P01": {
+      "status": "PASS",
+      "exit_code": "hdperm_alice/secret-read=0/errno:0;hdperm_alice/secret-write=0/errno:0",
+      "evidence_path": "source/results/raw/van-viet/20261028-213103-228273-private-auto-r01/terminal.log"
+    },
+    "P02": {
+      "status": "PASS",
+      "exit_code": "hdperm_bob/private-enter=0/errno:0;hdperm_alice/secret-read=0/errno:0;hdperm_bob/secret-read=1/errno:13;hdperm_bob/secret-denied-write=1/errno:13",
+      "evidence_path": "source/results/raw/van-viet/20261028-213103-228273-private-auto-r01/terminal.log"
+    },
+    "P03": {
+      "status": "PASS",
+      "exit_code": "hdperm_bob/secret-read=0/errno:0",
+      "evidence_path": "source/results/raw/van-viet/20261028-213103-228273-private-auto-r01/terminal.log"
+    },
+    "P04": {
+      "status": "PASS",
+      "exit_code": "hdperm_bob/secret-read=0/errno:0;hdperm_bob/secret-denied-write=1/errno:13",
+      "evidence_path": "source/results/raw/van-viet/20261028-213103-228273-private-auto-r01/terminal.log"
+    },
+    "G01": {
+      "status": "PASS",
+      "exit_code": "hdperm_bob/report-read=0/errno:0;hdperm_bob/report-write=0/errno:0",
+      "evidence_path": "source/results/raw/van-viet/20261028-213105-737077-group-share-auto-r01/terminal.log"
+    },
+    "G02": {
+      "status": "PASS",
+      "exit_code": "hdperm_bob/report-read=0/errno:0;hdperm_outside/project-list=1/errno:13;hdperm_outside/project-enter=1/errno:13;hdperm_outside/report-read=1/errno:13",
+      "evidence_path": "source/results/raw/van-viet/20261028-213105-737077-group-share-auto-r01/terminal.log"
+    },
+    "G03": {
+      "status": "PASS",
+      "exit_code": "hdperm_bob/create-0002=0/errno:0;hdperm_bob/create-0022=0/errno:0",
+      "evidence_path": "source/results/raw/van-viet/20261028-213105-737077-group-share-auto-r01/terminal.log"
+    },
+    "D01": {
+      "status": "PASS",
+      "exit_code": "read=1/errno:13;read=0/errno:0",
+      "evidence_path": "source/results/raw/the-phong/20261028-213107-897944-shared-dir-auto-r01/terminal.log"
+    },
+    "D02": {
+      "status": "PASS",
+      "exit_code": "unlink=0/errno:0",
+      "evidence_path": "source/results/raw/the-phong/20261028-213107-897944-shared-dir-auto-r01/terminal.log"
+    },
+    "D03": {
+      "status": "PASS",
+      "exit_code": "unlink=1/errno:1;rename=1/errno:1;write=1/errno:13;write=0/errno:0;unlink-again=1/errno:1",
+      "evidence_path": "source/results/raw/the-phong/20261028-213107-897944-shared-dir-auto-r01/terminal.log"
+    },
+    "D04": {
+      "status": "PASS",
+      "exit_code": "create-own=0/errno:0;rename-own=0/errno:0;delete-own=0/errno:0",
+      "evidence_path": "source/results/raw/the-phong/20261028-213107-897944-shared-dir-auto-r01/terminal.log"
+    }
+  },
+  "verify-final": {}
+}

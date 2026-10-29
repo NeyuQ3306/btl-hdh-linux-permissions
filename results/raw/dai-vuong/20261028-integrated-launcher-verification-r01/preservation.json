@@ -1,0 +1,26 @@
+{
+  "original_capture_unchanged": true,
+  "original_members": 117,
+  "unchanged_original_members_except_outer_manifest": 116,
+  "added_members": [
+    "collector-source/integrated-main-9bf3724.tar.gz",
+    "evidence/recovery-provenance.json"
+  ],
+  "old_audits_unchanged": [
+    {
+      "path": "results/raw/dai-vuong/20261028-integrated-source-audit-r01",
+      "checksum_files_verified_unchanged": 411
+    },
+    {
+      "path": "results/raw/dai-vuong/20261028-integrated-launcher-preparation-r01",
+      "checksum_files_verified_unchanged": 19
+    }
+  ],
+  "current_collector_files": {
+    "tests/automated/integration/test_integration.py": "a022157b62717bdd7b046bfea59f71273cfaed1d2f4c9b3d434b7036da5c4c7e",
+    "tests/automated/integration/run.py": "1fc552f23635285a253ee4524af1d5c7fca7579be0a1cf14030c08f130e63379",
+    "tests/automated/integration/README.md": "37fbc2758e0e5568fd62e9ff47bdd63efbcb2380eb781a9bc29a8dbe6e448688",
+    "tests/automated/integration/verify.py": "c95fa9df2f343a80765fda5da4db8250419d8b323a1b36daf1b96219df9359a4",
+    "tests/automated/integration/capture.py": "e4d87c379a9b5f4c46efa817ea505f2e1ea04b0a96fa42bba0e215e81bf2f4dc"
+  }
+}

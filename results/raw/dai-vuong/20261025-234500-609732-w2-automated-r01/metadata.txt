@@ -1,0 +1,100 @@
+{
+  "kind": "w2-independent-evidence-aggregation",
+  "argv": [
+    "/home/vuong/btl-hdh-cgroups-v2/tests/automated/run_all.py"
+  ],
+  "time": "2026-10-25T23:45:00.610319+07:00",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "88d378f24c4ae7f331e9d8c852bfc4520c69a553\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "exit_code": 0,
+      "stdout": " M results/summary/week-1.md\n M tests/automated/README.md\n M tests/manual/HANDOFF.md\n?? AGENTS.md\n?? results/raw/dai-vuong/20261025-234218-074555-w2-automated-r01/\n?? results/raw/dai-vuong/20261025-main-integration-audit-r01/\n?? results/raw/dai-vuong/20261025-pr20-d03-fix-recheck-r01/\n?? results/raw/dai-vuong/20261025-pr20-pr21-fix-recheck-r01/\n?? results/raw/dai-vuong/20261025-pr20-review-r01/\n?? results/raw/dai-vuong/20261025-pr21-review-r01/\n?? results/raw/dai-vuong/20261025-vm-preapprove-attempt-r01/\n?? results/raw/dai-vuong/20261025-vm-preapprove-attempt-r02/\n?? results/raw/dai-vuong/20261025-vm-preapprove-attempt-r03/\n?? tests/automated/MATRIX.md\n?? tests/automated/evidence.py\n?? tests/automated/matrix.json\n?? tests/automated/run_all.py\n?? tests/automated/run_all.sh\n?? tests/automated/test_evidence.py\n?? tests/manual/w2-preapprove-vm/\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "uname",
+        "-sr"
+      ],
+      "exit_code": 0,
+      "stdout": "Linux 7.0.0-38-generic\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "id"
+      ],
+      "exit_code": 0,
+      "stdout": "uid=1000(vuong) gid=1000(vuong) groups=1000(vuong),65534(nogroup)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemd-detect-virt"
+      ],
+      "exit_code": 0,
+      "stdout": "oracle\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "findmnt",
+        "-T",
+        "/srv"
+      ],
+      "exit_code": 0,
+      "stdout": "TARGET SOURCE    FSTYPE OPTIONS\n/      /dev/sda2 ext4   ro,nosuid,nodev,relatime\n",
+      "stderr": ""
+    }
+  ],
+  "helper_hashes": {
+    "test_evidence.py": "06555336b2da8e3392500efe9093cb468d82227382e920d26a3bc5108d206b17",
+    "run_all.py": "fc4ad351af3d1ba40d42e2f23717f5232a32c498b55200a7efd4b7353200cbcf",
+    "matrix.json": "4cd431d1cbd7a4f79908b80431a036a3e360424af2becb1b874580d29d540777",
+    "MATRIX.md": "4f8cb8084f4881efc5bfa6071532487c6e9f84d2bc5dad1bd1aea4e6f5c10079",
+    "evidence.py": "74417b9c74c183a7d127243b372a0907c532df0238d806efef8eebae349b4378",
+    "run_all.sh": "f2cc70604ead5352cb72eadebd923f8abd04a4da0067b1903510ab12493c4732",
+    "README.md": "3ceb1b645ae25cec5bba6c22b47b43e9c1c970fe24a06d93a7ceb14cedf59465"
+  },
+  "missing_inputs": [
+    "P/G CLI and per-case state/errno adapter not yet handed off in this checkout"
+  ],
+  "diagnostics": [
+    {
+      "kind": "environment",
+      "message": "No input evidence or explicit execution requested; no scenario executed"
+    },
+    {
+      "kind": "missing-input",
+      "cases": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "G01",
+        "G02",
+        "G03",
+        "D01",
+        "D02",
+        "D03",
+        "D04"
+      ],
+      "message": "NOT_RUN has blank actual/exit_code/evidence_path; see metadata for dependencies"
+    }
+  ],
+  "complete": false
+}

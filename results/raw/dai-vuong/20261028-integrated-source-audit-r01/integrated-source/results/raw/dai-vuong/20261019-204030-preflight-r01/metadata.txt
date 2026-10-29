@@ -1,0 +1,17 @@
+run_kind=READ_ONLY_PREFLIGHT
+P/G/D executed=false
+{"label": "time", "time": "2026-10-19T13:40:30.235589+00:00", "argv": ["date", "-Is"], "cwd": "/home/vuong/btl-hdh-cgroups-v2", "exit_code": 0, "stdout": "2026-10-19T20:40:30+07:00\n", "stderr": ""}
+{"label": "head", "time": "2026-10-19T13:40:30.241506+00:00", "argv": ["git", "rev-parse", "HEAD"], "cwd": "/home/vuong/btl-hdh-cgroups-v2", "exit_code": 0, "stdout": "4d916432bc58f948e1053be40fbcf0246cee3ebd\n", "stderr": ""}
+{"label": "branch", "time": "2026-10-19T13:40:30.247794+00:00", "argv": ["git", "branch", "--show-current"], "cwd": "/home/vuong/btl-hdh-cgroups-v2", "exit_code": 0, "stdout": "test/vuong-w1-cases\n", "stderr": ""}
+{"label": "dirty", "time": "2026-10-19T13:40:30.254839+00:00", "argv": ["git", "status", "--short"], "cwd": "/home/vuong/btl-hdh-cgroups-v2", "exit_code": 0, "stdout": " M docs/evidence-format.md\n M tests/manual/acceptance.md\n?? results/raw/dai-vuong/\n?? results/summary/week-1.md\n?? tests/manual/W1-PREPARATION.md\n?? tests/manual/evidence.py\n?? tests/manual/fixtures.py\n?? tests/manual/templates/\n?? tests/manual/test_helpers.py\n", "stderr": ""}
+{"label": "os", "time": "2026-10-19T13:40:30.258028+00:00", "argv": ["cat", "/etc/os-release"], "cwd": "/home/vuong/btl-hdh-cgroups-v2", "exit_code": 0, "stdout": "PRETTY_NAME=\"Ubuntu 24.04.4 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.4 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n", "stderr": ""}
+{"label": "kernel", "time": "2026-10-19T13:40:30.263780+00:00", "argv": ["uname", "-sr"], "cwd": "/home/vuong/btl-hdh-cgroups-v2", "exit_code": 0, "stdout": "Linux 7.0.0-38-generic\n", "stderr": ""}
+{"label": "filesystem", "time": "2026-10-19T13:40:30.273723+00:00", "argv": ["findmnt", "-T", "/srv", "-o", "TARGET,SOURCE,FSTYPE,OPTIONS"], "cwd": "/home/vuong/btl-hdh-cgroups-v2", "exit_code": 0, "stdout": "TARGET SOURCE    FSTYPE OPTIONS\n/      /dev/sda2 ext4   rw,relatime\n", "stderr": ""}
+{"label": "vm", "time": "2026-10-19T13:40:30.279175+00:00", "argv": ["systemd-detect-virt"], "cwd": "/home/vuong/btl-hdh-cgroups-v2", "exit_code": 0, "stdout": "oracle\n", "stderr": ""}
+{"label": "operator", "time": "2026-10-19T13:40:30.282286+00:00", "argv": ["id"], "cwd": "/home/vuong/btl-hdh-cgroups-v2", "exit_code": 0, "stdout": "uid=1000(vuong) gid=1000(vuong) groups=1000(vuong),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),114(lpadmin)\n", "stderr": ""}
+sha256 18b6399a21f7bebe85f1deb8a2549fa2526c8e31161e6e4c59f08a8c17b4a182 tests/manual/evidence.py
+sha256 847927406b605f219a50749c59cb0f2251dd4e7d08405906bc313c1766315cd4 tests/manual/fixtures.py
+sha256 e852f58d6d398af34869d9f7c38e2822e39003c082267393f95843c45a46ef0d tests/manual/test_helpers.py
+sha256 51b38a6592f6b145d6efc53a1b83a33845ccec2db8bfa8542051059b5151c6a6 tests/manual/acceptance.md
+sha256 79a27a2abeebe7412b6e2d14ab6ba94e7ad1dcd504b4382db6d6b8df5fbea337 docs/evidence-format.md
+sha256 f5d568a53554ab5be29c74909f989a95d6ae7874e0beeb6b80e4ba4de43d6641 tests/manual/templates/week1-result.csv

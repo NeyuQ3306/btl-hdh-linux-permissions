@@ -1,0 +1,91 @@
+[
+  {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "filenames": [
+          "README.md",
+          "docs/plan/bien-ban-tuan-1-20261023.md",
+          "docs/plan/cong-viec-con-lai-tuan-1.md",
+          "docs/plan/tien-do.md",
+          "docs/plan/w1-quyen.md"
+        ]
+      },
+      "isError": false
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "reviews": [
+          {
+            "id": "PRR_kwDOU-9gGs8AAAABTrNWKw",
+            "state": "CHANGES_REQUESTED",
+            "body": "Review phần tài liệu Quyền theo phân công Đại Vương tại commit 49b11f38cf806f5ce30fab3b66fe9620ed21052f.\n\nCần sửa một điểm về trạng thái bàn giao trước khi duyệt: PR #13 hiện đã Ready for review (draft=false), nhưng README, bảng tiến độ và danh sách việc còn lại vẫn ghi còn draft/cần chuyển khỏi draft. Đề nghị đồng bộ README.md dòng 16, docs/plan/tien-do.md dòng 10, docs/plan/cong-viec-con-lai-tuan-1.md dòng 20 và 35 cùng mô tả PR #14. Có thể ghi: “#13 đã ready; Việt/Phong đã xác nhận bằng chứng P/G và D trong phạm vi riêng; phần helper còn cần review trước khi tích hợp.” Ready không đồng nghĩa đã đủ review hay được phép merge.\n\nĐã kiểm tra toàn bộ diff 6 tệp; 20 liên kết Markdown tương đối đều có đích tồn tại trong tree của head. Hai check syntax tại head đều success. Đối chiếu metadata #8/#9/#12/#11 đã merge và đúng merge SHA; review e132601 của Quyền và xác nhận D01–D04 của Vương phù hợp mô tả. Hai review ở #13 chỉ xác nhận bằng chứng theo phần, chưa kết luận toàn bộ helper. Phân công reviewer khớp CONTRIBUTING.\n\nPhần phân biệt 11 PASS ở nguồn ghim (manual Việt 4a56506, Phong 79c3309, HEAD local 4d91643 dirty; 2eceba3 là commit đóng gói) với main tích hợp được trình bày đúng theo bảng bằng chứng. Cảnh báo shared 1770 sau demo và verifier nền 0770 khớp manual/verifier. Chưa phát hiện điểm cần sửa khác trong phạm vi diff tài liệu.\n\nReview này kiểm tra tài liệu và truy vết nguồn; không chạy lại VM và không xác nhận 11 ca đã PASS trên main sau tích hợp. Chờ Quyền sửa trạng thái #13 rồi review lại; chưa merge.",
+            "submitted_at": "2026-10-22T13:54:48Z",
+            "author": {
+              "login": "Vuong-it",
+              "name": "Vuong-it",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/200784498?u=4d180acf145f08c7420b54550fe5bd644e1c46a3&v=4",
+              "id": null
+            }
+          },
+          {
+            "id": "PRR_kwDOU-9gGs8AAAABTtjAQA",
+            "state": "APPROVED",
+            "body": "Đại Vương review lại phần tài liệu Quyền tại commit f0650e518c494ce97f469d249da9ffd7190b7540 (Codex hỗ trợ).\n\nĐã kiểm tra diff sáu tệp tài liệu và đối chiếu trạng thái PR #13, review helper của Việt/Phong, cùng sáu nhận xét kỹ thuật của Phong tại PR #10.\n\nYêu cầu sửa ở lượt review trước đã được xử lý: không còn ghi #13 đang draft/chờ chuyển ready; tài liệu đã phản ánh Việt approve helper chung/P-G tại 6bd46c4, Phong review helper D tại 2eceba3 và #13 squash merge thành 1893f8a. Chưa phát hiện lỗi chặn duyệt trong phạm vi diff tài liệu.\n\nTài liệu phân biệt đúng 11 PASS của run 20261021-231610-manual-r01 với nghiệm thu main sau tích hợp: giữ nguồn W1-Q 2d91c39, Việt 4a56506, Phong 79c3309 và HEAD local 4d91643 dirty; 2eceba3 là commit đóng gói, 1893f8a là commit tích hợp. Các việc còn lại ở #10 và điều kiện chốt tuần 1 được nêu rõ.\n\nApprove trong phạm vi tài liệu của #14. Lượt review này không chạy lại VM, không xác nhận 11 ca PASS trên main tích hợp và không chốt tuần 1. Công cụ combined status không trả về CI status ở head này nên chưa xác nhận CI hiện tại; Quyền cần kiểm tra các check trước khi tích hợp theo CONTRIBUTING. Việc kiểm chứng phần bị ảnh hưởng trên VM và xác nhận bản tích hợp cuối vẫn còn.",
+            "submitted_at": "2026-10-22T16:51:21Z",
+            "author": {
+              "login": "Vuong-it",
+              "name": "Vuong-it",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/200784498?u=4d180acf145f08c7420b54550fe5bd644e1c46a3&v=4",
+              "id": null
+            }
+          }
+        ]
+      },
+      "isError": false
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "workflow_runs": [
+          {
+            "id": 39983082956,
+            "name": "Syntax check",
+            "status": "completed",
+            "conclusion": "success",
+            "run_number": 93,
+            "jobs_url": "https://api.github.com/repos/NeyuQ3306/btl-hdh-linux-permissions/actions/runs/39983082956/jobs",
+            "logs_url": "https://api.github.com/repos/NeyuQ3306/btl-hdh-linux-permissions/actions/runs/39983082956/logs",
+            "workflow_id": 377039845
+          }
+        ]
+      },
+      "isError": false
+    }
+  }
+]

@@ -1,0 +1,214 @@
+{
+  "pr": {
+    "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/21",
+    "number": 21,
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "draft": true,
+    "body": "W2-Q cung cấp setup/reset/verify/launcher và helper actor. Đã có bằng chứng VM; chờ Đại Vương kết luận review. Chưa merge hoặc nghiệm thu toàn bộ tuần 2.\n\nHai lỗi P2 tại 26f47f0 đã sửa trong code 05127aa: kiểm tra device + mount ID trước unlink và yêu cầu traversal của ancestor/actor. Vương đã xác nhận 5 regression và 2 test mount thật tại review 5643924467.\n\nBằng chứng sau sửa:\n- Review Vương 5644065090: adopt/verify/helper actor thật đạt, snapshot account/sandbox/sentinel giữ nguyên.\n- Review 5644136265: kết hợp Q 05127aa + shared-dir d938e82, reset hai lượt và launcher shared-dir đạt; account hashes, sentinel và 279 tệp lịch sử được bảo toàn trong phạm vi theo dõi. Không phải launcher all.\n- results/raw/minh-quyen/20261026-003640-w2-fresh-demo-clone-r02/: nguồn chạy 05127aa, đóng gói b8a37a6; sandbox/account/group vắng trước setup, setup_fresh_exit=0, verify_after_setup_exit=0; 4 checksum khớp. Full Clone đã dọn môi trường demo, không phải Ubuntu cài mới hoặc nghiệm thu độc lập VM thứ hai. Phong đã đối chiếu tại review 5646881236.\n- Bằng chứng adopt/reset cũ nguồn 39a0253, đóng gói 26f47f0 giữ nguyên lịch sử, không gán lại cho code mới.\n\nCập nhật tài liệu 26/10 chỉ sửa README, interface và kế hoạch bàn giao, làm rõ reset đưa fixture về trạng thái vắng; không sửa code/log/checksum. Quyền rà 12 test isolated đạt; mount suite trên host Quyền skip (không gán là PASS), giữ kết quả mount thật do Vương xác nhận.\n\nPhụ thuộc: #20 Ready/đã Vương approve tại d938e82; #22 b277c5f đã được Quyền review Request changes do 6 CSV LF không khớp checksum CRLF (48/54 mục khớp), chờ Việt khôi phục byte gốc. Khóa/catalog P/G tương thích qua rà code; chưa duyệt toàn PR.\n\nCòn cần Vương kết luận W2-Q, hoàn thiện runner W2-W, kiểm thử nguồn tích hợp đủ 11 ca/launcher all/reset lặp và VM thứ hai cùng Khanh. Không tự approve W2-Q. Xem docs/plan/thu-tu-cong-viec-tuan-2.md cho thứ tự bàn giao và giới hạn bằng chứng.\n\nBổ sung sau review Vương tại df0099e: commit 9fbf3f0 thêm docs/plan/w2-q-setup-clone-provenance.md, chép lại đúng khối lệnh đã hướng dẫn trong hội thoại và giải thích cách capture rc. Đây là tài liệu bổ sung sau lượt chạy, không phải script/hash/xtrace ghi cùng lượt; filesystem/id cùng lượt vẫn thiếu. Giữ nguyên toàn bộ raw evidence và checksum; chờ Vương đánh giá khả năng truy vết, không tuyên bố đã đáp ứng hoàn toàn.\n\nCũng tại 9fbf3f0: .gitattributes thêm results/raw/** -text -eol để giữ byte bằng chứng và snapshot nguồn. Thử git add trong repo tạm xác nhận CSV CRLF giữ nguyên trong index và scripts vẫn LF. Không renormalize hoặc đổi bytes các evidence đã commit. Việt vẫn phải phục hồi sáu CSV từ bản VM gốc rồi xác minh 54/54 tại commit mới.",
+    "title": "W2-Q: setup/reset/launcher, helper và thứ tự bàn giao tuần 2",
+    "base": "main",
+    "base_sha": "2d7e2c712c849834433c4558e4457a0f80a7b96a",
+    "head": "feat/quyen-w2-environment",
+    "head_sha": "9fbf3f0636ac4bc8d5f984614e78568f09339a01",
+    "head_repo_id": 1408196634,
+    "head_repo_full_name": "NeyuQ3306/btl-hdh-linux-permissions",
+    "merge_commit_sha": "4a3146843665d220b2639d831cf48e6635ade7ba",
+    "user": {
+      "login": "NeyuQ3306",
+      "name": "NeyuQ3306",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/187116324?v=4",
+      "id": 187116324
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "created_at": "2026-10-25T07:54:51Z",
+    "updated_at": "2026-10-26T12:44:12Z",
+    "closed_at": null,
+    "merged_at": null,
+    "commits": 6,
+    "changed_files": 23,
+    "additions": 851,
+    "deletions": 4,
+    "display_url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/21",
+    "display_title": "W2-Q: setup/reset/launcher, helper và thứ tự bàn giao tuần 2"
+  },
+  "comments": [
+    {
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/21#discussion_r4371296933",
+      "body": "[P2] Từ chối fixture là mountpoint trước khi bắt đầu xóa. regular() chỉ kiểm tra loại tệp/hardlink/độ dài; ở đây cũng chưa kiểm tra device hoặc mountpoint. Tái hiện với private/secret.txt hợp lệ và project/report.txt là regular file bind-mount từ tmpfs, cùng owner/group/mode/nội dung catalog: toàn bộ preflight qua, unlink secret thành công rồi unlink report ném EBUSY. Kết quả reset lỗi nhưng secret đã mất, trái hợp đồng kiểm tra toàn bộ inventory trước khi ghi và từ chối mount khác thiết bị. Cần phát hiện mountpoint (cả bind mount cùng device) trong preflight và giữ mọi fixture nguyên vẹn khi từ chối. Lệnh tái hiện độc lập, expected/actual và SHA nằm trong review tổng.",
+      "created_at": "2026-10-25T15:11:30Z",
+      "review": null
+    },
+    {
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/21#discussion_r4371296935",
+      "body": "[P2] Kiểm tra quyền đi qua ancestor cho cả ba user demo. Điều kiện này chấp nhận /srv root:root mode 0700 vì chỉ cấm group/other ghi; validate() sau đó cũng không kiểm tra x của /srv. Trên môi trường W1 hợp lệ bị đổi mode /srv thành 0700, adopt/verify vẫn chấp nhận nhưng hdperm_alice/bob/outside đều không thể truy cập sandbox, khiến các denial có thể đến từ sai thư mục cha. Setup W1 trước đây đã yêu cầu other-x của /srv. Đã tái hiện directory()+validate() trên cây tạm với mode thật và account/sudo probes được stub. Cần từ chối ancestor thiếu quyền traversal theo hợp đồng, kèm kiểm tra hồi quy; không tự đổi mode để che lỗi.",
+      "created_at": "2026-10-25T15:11:30Z",
+      "review": null
+    },
+    {
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/21#pullrequestreview-5643809338",
+      "body": "Review W2-W — trợ lý Vương, nguồn ghim `26f47f07a2fd26dd620b1c50e723c92098f232dd`.\n\nĐề nghị sửa 2 điểm P2 trước tích hợp; chi tiết nằm ở inline comments:\n1. Reset chưa loại trừ regular-file mountpoint trước vòng unlink: fixture ở private có thể đã bị xóa trước khi gặp EBUSY ở project.\n2. Kiểm tra ancestor thiếu quyền đi qua của user demo: /srv mode 0700 vẫn qua directory()/validate(), khiến adopt/verify chấp nhận môi trường không dùng được.\n\nĐã đọc toàn bộ diff 15 tệp, đối chiếu interface, hợp đồng W2-Q và manual P/G/D. Kiểm tra cục bộ:\n- 7 test gốc đạt trong user namespace; chạy trực tiếp bằng UID 1000 thì 7 SKIP, không tính SKIP là PASS.\n- 12 kiểm tra độc lập hoàn thành: 10 kiểm tra hành vi/guard và 2 kiểm tra tái hiện đúng lỗi trên. “OK” của 2 reproducer xác nhận lỗi tồn tại, không phải nghiệm thu.\n- Đã kiểm tra reset toàn catalog hai lượt và giữ log ngoài fixture; từ chối owner/mode sai, marker thiếu/sai; khóa gốc không blocking; launcher thiếu scenario không reset, thứ tự chạy/điều phối user, giữ khóa và dừng khi scenario lỗi; helper giữ stdout/stderr và exit code denial. Các phép thử launcher/account/sudo có stub; không chứng minh actor/sudo thật trên VM.\n- Bash syntax 5 tệp, Python AST, help setup/reset/verify đạt; 21 snapshot nguồn khớp Git blob hash.\n- Mount thử chỉ trong private user+mount namespace và thư mục tạm; không thay /srv hoặc tạo/sửa account.\n\nBằng chứng VM có sẵn cần ghi nhận đúng phạm vi: thư mục `results/raw/minh-quyen/20261025-190409-w2-environment-r01/` đã có trong diff. 4 checksum khớp; transcript có lượt adopt thành công, verify trước/sau và reset hai lượt exit 0; giữ nguyên lỗi paste ban đầu. Metadata ghim `39a0253156492fc1c919c0e40e900a1a834062d2`, chỉ dirty thư mục evidence. Đối chiếu 7 blob thực thi (environment.py, actor.sh, setup/reset/verify/run_demo.sh và week1-setup.md) với head review đều giống hệt. Đây là log VM của Quyền được đối chiếu, không phải lượt kiểm chứng độc lập mới của Vương; log chưa đủ chứng minh bảo toàn account/log/dữ liệu bằng snapshot trước–sau.\n\nMô tả PR và tài liệu “chưa chạy adopt/reset VM” hiện chậm hơn raw evidence; đề nghị cập nhật phạm vi đã chạy, giữ nguyên raw log/checksum. Vẫn thiếu setup VM sạch, actor/helper thật, launcher với scenario thật, thử lỗi trên VM và kiểm chứng độc lập/tái lập VM thứ hai. Không xác nhận W2-Q hoàn tất; không approve/merge. Combined-status API không trả status entries; không kết luận CI đạt từ kết quả này.\n\nTái hiện tối thiểu lỗi mountpoint trên checkout đúng SHA (chỉ thư mục tạm trong namespace; fixture owner/team được ánh xạ về UID/GID 0 cho kiểm thử cô lập):\n```bash\nunshare --user --map-root-user --mount python3 - <<'PY'\nimport importlib.util, os, pathlib, subprocess, tempfile\nspec = importlib.util.spec_from_file_location('e', 'scripts/common/environment.py')\ne = importlib.util.module_from_spec(spec); spec.loader.exec_module(e)\nwith tempfile.TemporaryDirectory() as tmp:\n    p = pathlib.Path(tmp)\n    for n, mode in [('private', 0o755), ('project', 0o2770), ('shared', 0o1770)]:\n        (p/n).mkdir(); (p/n).chmod(mode)\n    secret = p/'private/secret.txt'\n    secret.write_bytes(b'Du lieu bi mat cua Alice\\n'); secret.chmod(0o640)\n    report = p/'project/report.txt'\n    report.write_bytes(b'Bao cao cua nhom\\n'); report.chmod(0o660)\n    foreign = p/'foreign'; foreign.mkdir()\n    subprocess.run(['mount', '-t', 'tmpfs', 'none', str(foreign)], check=True)\n    outside = foreign/'report.txt'\n    outside.write_bytes(b'Bao cao cua nhom\\n'); outside.chmod(0o660)\n    subprocess.run(['mount', '--bind', str(outside), str(report)], check=True)\n    fd = os.open(p, e.FLAGS)\n    try:\n        try:\n            e.reset(fd, 0, {n: (0, 0) for n in e.USERS})\n        except OSError as err:\n            print('errno=', err.errno, 'secret_exists=', secret.exists())\n    finally:\n        os.close(fd)\n        subprocess.run(['umount', str(report)], check=True)\n        subprocess.run(['umount', str(foreign)], check=True)\nPY\n```\nActual: `errno=16 secret_exists=False`. Expected: từ chối mountpoint ở preflight, secret còn nguyên; không xóa tệp nào trước khi kiểm tra đủ inventory. Cần chặn mountpoint cả cùng/khác thiết bị, không chỉ kiểm tra device của ba thư mục scenario.\n\nLỗi ancestor tái hiện trong VM có snapshot: môi trường W1 hợp lệ, đổi riêng mode /srv thành 0700 rồi chạy `sudo bash scripts/verify.sh` và `sudo bash scripts/setup.sh --adopt-w1`; hiện không có kiểm tra x của ancestor để từ chối. Expected: báo thiếu quyền traversal trước khi chấp nhận môi trường; không tự chmod để che lỗi. Khôi phục snapshot/mode gốc sau phép thử. Mình đã tái hiện directory()+validate() trên cây tạm mode thật, với account/sudo/filesystem probes được stub, không đổi /srv thật.\n",
+      "created_at": "2026-10-25T15:11:30Z",
+      "review": "CHANGES_REQUESTED"
+    },
+    {
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/21#issuecomment-6399404744",
+      "body": "Đã xử lý hai P2 trong 05127aa05a11112d49a1611579036af27d4831b6, nhờ Vương review lại đúng nguồn này.\n\n1. regular() kiểm tra st_dev và mnt_id từ /proc/self/fdinfo với descriptor cha trước đọc/đưa vào danh sách unlink; scenario/traversal cũng bị chặn mount ID khác, gồm bind mount cùng device. Không lấy st_dev làm điều kiện duy nhất. Không đọc được mount identity thì fail closed. Toàn inventory được kiểm tra trước vòng unlink.\n2. check_ancestor() từ chối root/ancestor thiếu other-x, ngoài kiểm tra ownership/write; validate() kiểm tra sudo -n -u từng actor -- test -x sandbox/private. Không tự chmod /srv.\n\nĐã bổ sung 5 kiểm thử isolated: thiết bị khác, mount ID khác dù cùng thiết bị, mount identity không đọc được, ancestor 0700 bị từ chối và 0755 được nhận. Tổng 12/12 test isolated đạt; kiểm tra mount có dùng stub thông tin mount, không gọi đó là thử mount thật. Có test_mount_reset.py tái hiện 2 bind mount thật cùng/khác thiết bị trong private namespace/cây tạm. Host hiện không tạo được user namespace nên lớp mount bị SKIP (0 ca mount thực thi). Bash syntax/Python AST đạt.\n\nĐã cập nhật mô tả PR và ghi bổ sung phạm vi VM evidence cũ trong tài liệu bàn giao, không sửa raw/checksum. Run 19:04 thuộc 39a0253, không phải nguồn P2 mới và không đủ snapshot để chứng minh bảo toàn toàn bộ account/log. Chưa tự đóng review Request changes hay merge. Cần Vương tái kiểm hai reproducer và review bản sửa; sau đó Quyền kiểm tra lại trên VM.",
+      "created_at": "2026-10-25T15:17:43Z",
+      "review": null
+    },
+    {
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/21#pullrequestreview-5643875594",
+      "body": "Phong review phạm vi tích hợp shared-dir/W2-P tại 05127aa05a11112d49a1611579036af27d4831b6, đối chiếu PR #20 tại 3c89395.\n\nĐã đọc diff, helper actor, reset/launcher và hợp đồng bàn giao. Trong phạm vi này chưa thấy điểm chặn mới; xác nhận phương án giao diện để W2-P tiếp tục tích hợp:\n- Giữ manifest manual-v1; Python adapter fresh sudo + JSON errno của Phong được giữ theo hợp đồng, không cần chuyển sang Bash làm mất errno.\n- Catalog khớp fixture shared-dir, gồm Alice sau append ở D03, Bob trước/sau rename và traversal/readme. Reset đưa fixture về vắng, giữ traversal 0770, tương thích prepare của Phong.\n- Reset lấy flock shared nonblocking; launcher giữ khóa gốc/reset một lần rồi gọi scenario tuần tự. Scenario Phong không gọi reset.sh lồng trong launcher. Phương án này không tạo tranh khóa gốc trong luồng đã đọc.\n\nKiểm tra cục bộ độc lập:\n- Tải 8 script đúng ref, xác minh Git blob SHA; 12/12 test_environment.py đạt.\n- Tạo toàn bộ catalog với identity ánh xạ UID/GID 0 trong cây tạm, dùng trạng thái nội dung cuối catalog (bao gồm D03 append): reset hai lượt đạt, fixture vắng, traversal 0770 và sentinel log giữ nguyên.\n- Giữ shared flock: reset từ chối trước khi thay private; kiểm tra launcher reset một lần/thứ tự private -> group-share -> shared-dir với sudo/account/scenario stub; helper giữ stdout/stderr/exit 13 khi denial với sudo stub. Các kiểm tra này đạt, không phải thao tác thật của hdperm_bob.\n- Python AST và 5 Bash syntax đạt; hai CI syntax tại head success.\n- Đọc bản sửa mount ID/ancestor và chạy các regression isolated mới: đạt. test_mount_reset.py bị skip cả lớp do host không cho tạo user/mount namespace (0 test mount thực thi); chưa xác nhận mount thật hoặc traversal actor thật.\n\nGiới hạn và bàn giao: chưa có lượt VM của Phong cho bản sửa này, không thay review bắt buộc W2-Q của Vương và không tự đóng Request changes của Vương. VM evidence 39a0253 thuộc nguồn cũ, không gán cho 05127aa. Vẫn cần Vương tái kiểm mount/ancestor và Quyền chạy lại adopt/verify/reset trên VM, launcher với scenario thật và VM thứ hai trước nghiệm thu.\n\nPR #20 của Phong còn hai góp ý Vương (FIFO manifest và NOT_RUN evidence_path); Phong xử lý trên nhánh của mình, đồng thời cập nhật bàn giao theo #21. Xác nhận giao diện trong comment này không phải kết luận W2-Q/W2-P đã hoàn tất hoặc đồng ý merge.",
+      "created_at": "2026-10-25T15:32:04Z",
+      "review": "COMMENTED"
+    },
+    {
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/21#pullrequestreview-5643924467",
+      "body": "Tái kiểm bản sửa — trợ lý Vương, head 05127aa05a11112d49a1611579036af27d4831b6, so với head đã review 26f47f0. Chỉ đọc delta và kiểm tra mount/ancestor cùng nhánh fail-closed mới; không chạy lại bộ cũ hoặc phần reset/khóa tương thích #20 đã xác nhận riêng tại cùng SHA.\n\nHai P2 đã được xử lý đúng trong phạm vi kiểm tra cục bộ:\n- same_mount() so sánh cả st_dev và mnt_id trên descriptor, regular()/thư mục scenario/traversal kiểm tra trước vòng unlink; không đọc được mount identity thì dừng.\n- check_ancestor() được gọi cho root và từng thành phần đường dẫn, yêu cầu other-x; validate() bổ sung sudo test -x cho từng actor trên sandbox/private. Không tự chmod /srv.\n\nChạy đúng 5 regression mới: khác device, cùng device/khác mount ID, không đọc được mount identity, ancestor 0700 bị từ chối/giữ mode và 0755 được nhận — đều đạt trong user namespace.\nChạy thêm đúng 2 test_mount_reset.py mới: bind mount THẬT cùng thiết bị và từ tmpfs khác thiết bị — cả hai đạt, không SKIP. Các thử nghiệm dùng private user/mount namespace và cây tạm; xác nhận secret/report còn nguyên và mode shared được phục hồi sau từ chối. Không sửa /srv hoặc tài khoản hệ thống.\n\nTài liệu/mô tả PR đã phân biệt đúng VM evidence 39a0253 với bản sửa 05127aa. Không thấy điểm chặn mới trong delta; xác nhận có thể resolve hai thread P2 đã báo. Kết quả này chưa chứng minh sudo/actor thật, adopt/verify/reset trên VM sau sửa, setup VM sạch, launcher với scenario thật hay VM thứ hai. Chưa approve/merge hoặc nghiệm thu W2-Q.",
+      "created_at": "2026-10-25T15:41:28Z",
+      "review": "COMMENTED"
+    },
+    {
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/21#pullrequestreview-5644065090",
+      "body": "Bổ sung bằng chứng VM — trợ lý Vương, nguồn W2-Q 05127aa05a11112d49a1611579036af27d4831b6 kết hợp 2 file thực thi shared-dir từ #20 ff2b3dd; bản xuất một phần, từng Git blob đã xác minh, commit đóng gói cục bộ không phải head PR. Gói w2-preapprove-DwQomtFy.tar.gz có checksum khớp, Ubuntu24.04.4/ext4/VirtualBox, full UID mapping.\n\nĐã đạt trên VM: setup --adopt-w1 exit0; verify exit0; snapshot trước/sau adopt cho thấy hash account databases, toàn bộ inventory sandbox và sentinel ngoài sandbox không đổi. Helper thực sự gọi Alice UID1001, Bob1002, Outside1003 với nhóm đúng; Bob đọc manifest root0600 bị từ chối exit1 và helper giữ exit code.\n\nD01/D02 của #20 đạt, nhưng D03 lỗi khôi phục alice.txt (đã báo riêng #20), nên gói dừng trước reset/launcher. Các bước reset hai lượt/launcher/fresh setup chưa chạy, không ghi PASS. Giữ kết quả cục bộ cũ; không có lỗi mới được quy cho #21 từ lượt này. Chưa approve/merge hoặc nghiệm thu đầy đủ W2-Q.",
+      "created_at": "2026-10-25T16:07:28Z",
+      "review": "COMMENTED"
+    },
+    {
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/21#pullrequestreview-5644136265",
+      "body": "Bổ sung nghiệm chứng VM còn thiếu — trợ lý Vương, head W2-Q 05127aa05a11112d49a1611579036af27d4831b6 kết hợp shared-dir #20 d938e82. Gói w2-preapprove-oc7Rstkk.tar.gz: Ubuntu24.04.4/ext4/VirtualBox, full UID mapping, 9 source blobs và mọi checksum khớp; bản xuất một phần, commit đóng gói không phải head PR. Giữ kết quả adopt/verify/helper đã xác nhận trong gói DwQomtFy, không chạy lại.\n\nMới xác nhận: hai lượt CLI shared-dir đầy đủ đạt; reset1 và reset2 exit0, hai snapshot inventory giống hệt: private0755/project2770/shared0770/traversal0770, chỉ fixture trong catalog bị xóa. Launcher shared-dir reset rồi chạy scenario bằng coordinator thường, tất cả D01–D04 PASS và launcher exit0; verify cuối exit0. Accounts và sentinel ngoài sandbox giữ nguyên qua mọi snapshot; runner kiểm tra279 tệp lịch sử không đổi. Bằng chứng snapshot/transcript/errno/CSV đã được đọc độc lập; không chỉ dựa vào runner exit0.\n\nPhạm vi này đã đủ bằng chứng adopt/verify/helper thật/reset lặp/launcher shared-dir trên VM W1. Vẫn CHƯA chạy setup VM sạch; launcher private/group-share/all và VM thứ hai chưa có trong gói này, thuộc phần nghiệm thu tích hợp tương ứng. Không gán kết quả cho các phần chưa chạy. Không có lỗi mới từ lượt này; chưa approve/merge toàn W2-Q.",
+      "created_at": "2026-10-25T16:30:05Z",
+      "review": "COMMENTED"
+    },
+    {
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/21#pullrequestreview-5646881236",
+      "body": "Phong review bổ sung bằng chứng setup clone tại b8a37a65deb4aa7ad3d3fc7e09063dc850153bd6, so với nguồn W2-Q đã đọc 05127aa.\n\nDelta chỉ thêm 5 tệp bằng chứng results/raw/minh-quyen/20261026-003640-w2-fresh-demo-clone-r02/, không đổi nguồn thực thi/catalog/helper/khóa đã xác nhận. Đã tải nguyên byte, đối chiếu 5 Git blob và 4/4 SHA256SUMS đều khớp; đọc metadata, setup-test.log, result.txt và notes.md.\n\nTranscript/result phù hợp: trước setup sandbox vắng (exit0), getent các account/group demo không tìm thấy (exit2); setup tạo mới và verify sau setup đều exit0; manifest manual-v1 khớp UID/GID ghi lại, mode cuối base/private0755, project2770, shared0770. Metadata ghi nguồn chạy 05127aa và dirty là các thư mục evidence; b8a37a6 là commit đóng gói sau đó, không gọi là commit đã chạy.\n\nPhạm vi được ghi đúng: Full Clone VM Ubuntu hiện tại sau khi dọn riêng account/group/sandbox demo, không phải Ubuntu cài mới; log này không chứng minh P/G/D, launcher all hoặc VM thứ hai. Đây là đối chiếu bằng chứng Quyền cung cấp, không phải lượt VM độc lập của Phong. Không chạy lại test code cũ vì delta không đổi code.\n\nChưa thấy mâu thuẫn mới trong gói này; giữ xác nhận catalog/reset/adapter shared-dir ở review trước. Nhờ Vương review bằng chứng setup clone và quyết định nghiệm thu W2-Q theo vai trò reviewer bắt buộc. Phong không thay approval của Vương hoặc tự kết luận phần môi trường đã merge. Mô tả PR hiện vẫn ghi chưa có VM evidence cho bản sửa: nên cập nhật theo các review VM mới 5644136265 và gói clone này, phân biệt đúng nguồn/phạm vi.\n\nPR #20 của Phong tại d938e82 đã được Vương approve sau ba lượt D01–D04 trên VM và đã chuyển Ready. Nhờ Quyền tích hợp theo thứ tự phụ thuộc môi trường sau khi đủ điều kiện, rồi Vương kiểm tra nguồn chung; chưa coi đó là hoàn thành đủ 11 ca/tuần 2.",
+      "created_at": "2026-10-26T02:57:13Z",
+      "review": "COMMENTED"
+    },
+    {
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/21#pullrequestreview-5650993528",
+      "body": "Review bổ sung W2-Q — trợ lý Vương, head df0099e58e01c55998c04b26d249b24551ee784e; đối chiếu từ nguồn đã xác nhận 05127aa05a11112d49a1611579036af27d4831b6.\n\nKết luận hiện tại: COMMENT, chưa APPROVE vì còn thiếu khả năng truy vết lệnh của lượt setup tạo mới; chưa phát hiện lỗi code mới trong delta.\n\nĐã kiểm:\n- Delta gồm đúng 8 tệp: thêm 5 tệp gói results/raw/minh-quyen/20261026-003640-w2-fresh-demo-clone-r02/ và sửa README.md, docs/interface.md, docs/plan/thu-tu-cong-viec-tuan-2.md. Không đổi mã thực thi, helper, catalog, test hay bằng chứng cũ.\n- Lấy nội dung base64 từ GitHub tại đúng head, giải mã nguyên byte; tính lại Git blob SHA-1 của cả 5 tệp đều khớp SHA GitHub. Cả 4/4 SHA-256 trong SHA256SUMS khớp.\n- metadata ghi nguồn chạy 05127aa, dirty chỉ hai thư mục evidence, Ubuntu 24.04.5/kernel 7.0.0-38-generic/VirtualBox. b8a37a6 là commit đóng gói sau lượt chạy.\n- result.txt khớp các nhãn trong setup-test.log: sandbox_absent_exit=0; các nhãn absence_passwd/group cho account/nhóm demo bằng 2; setup_fresh_exit=0; verify_after_setup_exit=0. Log có manifest manual-v1 với team GID 1001, Alice/Bob/Outside UID 1001/1002/1003, primary GID 1002/1003/1004; mode cuối base/private 0755, project 2770, shared 0770. Đầu ra phù hợp nguồn setup/verify đã đọc, nhưng các nhãn mã thoát chưa đủ để xác minh chính xác lệnh đã thực thi.\n\nPhần cần bổ sung để kết luận setup mới:\n1. setup-test.log dòng 1–19 chỉ ghi output và nhãn exit, không có argv/khối shell hoặc script thu log. Xin bổ sung bản lệnh/script gốc của lượt r02 để đối chiếu lệnh kiểm tra sandbox vắng, getent passwd/group, lời gọi setup (gồm đối số, phân biệt tạo mới với --adopt-w1), verify và cách chụp mã thoát ngay sau từng lệnh. Từ nhãn sandbox_absent_exit=0 không thể tự suy ra predicate đã dùng; từ setup_fresh_exit=0 chưa thể kiểm tra nhãn có lấy đúng exit của setup hay lệnh ghi log.\n2. metadata chưa ghi filesystem và danh tính tài khoản điều phối/root context như quy ước docs/evidence-format.md. Nếu có bản ghi gốc của cùng lượt, bổ sung để nối môi trường và cách chạy với các lệnh trên. Không suy ra filesystem cụ thể chỉ từ verify exit 0.\n\nƯu tiên bổ sung tài liệu/bản ghi gốc vào tệp mới kèm nguồn, nêu rõ phần nào là bản ghi lúc chạy và phần nào là giải thích bổ sung; giữ nguyên 5 tệp và checksum lịch sử. Không trình bày một script mới dựng lại như script đã chạy. Nếu không còn bản ghi đủ truy vết, chỉ cần một lượt bổ sung tập trung nhánh setup tạo mới trên clone/snapshot cô lập với capture lệnh/output/exit và metadata đầy đủ; không xóa account/sandbox trên VM W1 đang dùng và không chạy lại toàn bộ bộ kiểm thử cũ.\n\nGiữ kết quả mount/ancestor, adopt/verify/helper actor thật, reset lặp và launcher shared-dir đã được Vương xác nhận tại 05127aa; không chạy lại vì delta không đổi code. Tài liệu hiện phân biệt đúng Full Clone đã dọn riêng môi trường demo với Ubuntu cài mới. Đây là review bằng chứng Quyền cung cấp, không phải lượt VM mới của Vương. Chưa nghiệm thu launcher private/group-share/all, đủ 11 ca tích hợp hoặc VM thứ hai cùng Khanh; các phần đó vẫn thuộc bước tích hợp tiếp theo. Không merge PR.",
+      "created_at": "2026-10-26T11:02:37Z",
+      "review": "COMMENTED"
+    }
+  ],
+  "threads": {
+    "review_threads": [
+      {
+        "id": "PRRT_kwDOU-9gGs6wCVu-",
+        "is_resolved": true,
+        "is_outdated": false,
+        "path": "scripts/common/environment.py",
+        "line": 181,
+        "diff_side": "RIGHT",
+        "start_line": 179,
+        "start_diff_side": "RIGHT",
+        "original_line": 154,
+        "original_start_line": 152,
+        "resolved_by": {
+          "login": "Vuong-it",
+          "name": "Vuong-it",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/200784498?u=4d180acf145f08c7420b54550fe5bd644e1c46a3&v=4",
+          "id": null
+        },
+        "comments": [
+          {
+            "id": "PRRC_kwDOU-9gGs8AAAABBIyypQ",
+            "database_id": 4371296933,
+            "body": "[P2] Từ chối fixture là mountpoint trước khi bắt đầu xóa. regular() chỉ kiểm tra loại tệp/hardlink/độ dài; ở đây cũng chưa kiểm tra device hoặc mountpoint. Tái hiện với private/secret.txt hợp lệ và project/report.txt là regular file bind-mount từ tmpfs, cùng owner/group/mode/nội dung catalog: toàn bộ preflight qua, unlink secret thành công rồi unlink report ném EBUSY. Kết quả reset lỗi nhưng secret đã mất, trái hợp đồng kiểm tra toàn bộ inventory trước khi ghi và từ chối mount khác thiết bị. Cần phát hiện mountpoint (cả bind mount cùng device) trong preflight và giữ mọi fixture nguyên vẹn khi từ chối. Lệnh tái hiện độc lập, expected/actual và SHA nằm trong review tổng.",
+            "created_at": "2026-10-25T15:11:30Z",
+            "updated_at": "2026-10-25T15:11:30Z",
+            "author": {
+              "login": "Vuong-it",
+              "name": "Vuong-it",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/200784498?u=4d180acf145f08c7420b54550fe5bd644e1c46a3&v=4",
+              "id": null
+            },
+            "viewer_did_author": true
+          }
+        ]
+      },
+      {
+        "id": "PRRT_kwDOU-9gGs6wCVvA",
+        "is_resolved": true,
+        "is_outdated": true,
+        "path": "scripts/common/environment.py",
+        "line": null,
+        "diff_side": "RIGHT",
+        "start_line": null,
+        "start_diff_side": "RIGHT",
+        "original_line": 33,
+        "original_start_line": 32,
+        "resolved_by": {
+          "login": "Vuong-it",
+          "name": "Vuong-it",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/200784498?u=4d180acf145f08c7420b54550fe5bd644e1c46a3&v=4",
+          "id": null
+        },
+        "comments": [
+          {
+            "id": "PRRC_kwDOU-9gGs8AAAABBIyypw",
+            "database_id": 4371296935,
+            "body": "[P2] Kiểm tra quyền đi qua ancestor cho cả ba user demo. Điều kiện này chấp nhận /srv root:root mode 0700 vì chỉ cấm group/other ghi; validate() sau đó cũng không kiểm tra x của /srv. Trên môi trường W1 hợp lệ bị đổi mode /srv thành 0700, adopt/verify vẫn chấp nhận nhưng hdperm_alice/bob/outside đều không thể truy cập sandbox, khiến các denial có thể đến từ sai thư mục cha. Setup W1 trước đây đã yêu cầu other-x của /srv. Đã tái hiện directory()+validate() trên cây tạm với mode thật và account/sudo probes được stub. Cần từ chối ancestor thiếu quyền traversal theo hợp đồng, kèm kiểm tra hồi quy; không tự đổi mode để che lỗi.",
+            "created_at": "2026-10-25T15:11:30Z",
+            "updated_at": "2026-10-25T15:11:30Z",
+            "author": {
+              "login": "Vuong-it",
+              "name": "Vuong-it",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/200784498?u=4d180acf145f08c7420b54550fe5bd644e1c46a3&v=4",
+              "id": null
+            },
+            "viewer_did_author": true
+          }
+        ]
+      }
+    ]
+  },
+  "compare": {
+    "repository_full_name": "NeyuQ3306/btl-hdh-linux-permissions",
+    "base": "df0099e58e01c55998c04b26d249b24551ee784e",
+    "head": "9fbf3f0636ac4bc8d5f984614e78568f09339a01",
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "too_large": null,
+    "base_commit": {
+      "sha": "df0099e58e01c55998c04b26d249b24551ee784e",
+      "url": "https://api.github.com/repos/NeyuQ3306/btl-hdh-linux-permissions/commits/df0099e58e01c55998c04b26d249b24551ee784e",
+      "html_url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/commit/df0099e58e01c55998c04b26d249b24551ee784e"
+    },
+    "merge_base_commit": {
+      "sha": "df0099e58e01c55998c04b26d249b24551ee784e",
+      "url": "https://api.github.com/repos/NeyuQ3306/btl-hdh-linux-permissions/commits/df0099e58e01c55998c04b26d249b24551ee784e",
+      "html_url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/commit/df0099e58e01c55998c04b26d249b24551ee784e"
+    },
+    "files": [
+      {
+        "filename": ".gitattributes",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 0,
+        "changes": 3,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/plan/w2-q-setup-clone-provenance.md",
+        "status": "added",
+        "additions": 70,
+        "deletions": 0,
+        "changes": 70,
+        "previous_filename": null
+      }
+    ]
+  }
+}

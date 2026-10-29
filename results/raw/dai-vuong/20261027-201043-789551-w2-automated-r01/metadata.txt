@@ -1,0 +1,198 @@
+{
+  "kind": "w2-explicit-execution",
+  "argv": [
+    "/home/vuong/btl-hdh-cgroups-v2/tests/automated/run_all.py",
+    "--execute",
+    "pg",
+    "--source-root",
+    "/home/vuong/btl-hdh-cgroups-v2/results/raw/dai-vuong/20261027-pg-review-r01/vm-source",
+    "--evidence",
+    "/home/vuong/w2-preapprove-oc7Rstkk.tar.gz"
+  ],
+  "time": "2026-10-27T20:10:43.790301+07:00",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "88d378f24c4ae7f331e9d8c852bfc4520c69a553\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "exit_code": 0,
+      "stdout": " M results/summary/week-1.md\n M tests/automated/README.md\n M tests/manual/HANDOFF.md\n?? AGENTS.md\n?? results/raw/dai-vuong/20261025-234218-074555-w2-automated-r01/\n?? results/raw/dai-vuong/20261025-234500-609732-w2-automated-r01/\n?? results/raw/dai-vuong/20261025-234500-844124-w2-automated-r01/\n?? results/raw/dai-vuong/20261025-234500-990270-w2-automated-r01/\n?? results/raw/dai-vuong/20261025-main-integration-audit-r01/\n?? results/raw/dai-vuong/20261025-pr20-d03-fix-recheck-r01/\n?? results/raw/dai-vuong/20261025-pr20-pr21-fix-recheck-r01/\n?? results/raw/dai-vuong/20261025-pr20-review-r01/\n?? results/raw/dai-vuong/20261025-pr21-review-r01/\n?? results/raw/dai-vuong/20261025-vm-preapprove-attempt-r01/\n?? results/raw/dai-vuong/20261025-vm-preapprove-attempt-r02/\n?? results/raw/dai-vuong/20261025-vm-preapprove-attempt-r03/\n?? results/raw/dai-vuong/20261027-200936-966502-w2-automated-r01/\n?? results/raw/dai-vuong/20261027-pg-review-r01/\n?? tests/automated/MATRIX.md\n?? tests/automated/VALIDATION.md\n?? tests/automated/evidence.py\n?? tests/automated/matrix.json\n?? tests/automated/pg_capture.py\n?? tests/automated/pg_evidence.py\n?? tests/automated/pg_execution.py\n?? tests/automated/run_all.py\n?? tests/automated/run_all.sh\n?? tests/automated/test_evidence.py\n?? tests/automated/test_pg_evidence.py\n?? tests/manual/w2-preapprove-vm/\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "uname",
+        "-sr"
+      ],
+      "exit_code": 0,
+      "stdout": "Linux 7.0.0-38-generic\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "id"
+      ],
+      "exit_code": 0,
+      "stdout": "uid=1000(vuong) gid=1000(vuong) groups=1000(vuong),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),114(lpadmin)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemd-detect-virt"
+      ],
+      "exit_code": 0,
+      "stdout": "oracle\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "findmnt",
+        "-T",
+        "/srv"
+      ],
+      "exit_code": 0,
+      "stdout": "TARGET SOURCE    FSTYPE OPTIONS\n/      /dev/sda2 ext4   rw,relatime\n",
+      "stderr": ""
+    }
+  ],
+  "helper_hashes": {
+    "test_evidence.py": "06555336b2da8e3392500efe9093cb468d82227382e920d26a3bc5108d206b17",
+    "pg_execution.py": "a9bcadb71b44aa315cf262619e8063dbbebcc8fa79791a49f1b802b30593ad4d",
+    "run_all.py": "0dae211a1d1b2621fdaab96c93691906528ff0894ccd3ece94e249222f5326d1",
+    "matrix.json": "fcab93e2150a58169a646ca6e20466226edab6789470fa6216ea224a59bc7256",
+    "VALIDATION.md": "534c569d574fb0bafce6e35bf614a08108ab0a93b9793f87f0ed3eafbec229ec",
+    "MATRIX.md": "faf32adb7552e92b2ea978e7adff9585a57f348471a60c6ff9abebd474f646ba",
+    "evidence.py": "74417b9c74c183a7d127243b372a0907c532df0238d806efef8eebae349b4378",
+    "run_all.sh": "f2cc70604ead5352cb72eadebd923f8abd04a4da0067b1903510ab12493c4732",
+    "README.md": "3ceb1b645ae25cec5bba6c22b47b43e9c1c970fe24a06d93a7ceb14cedf59465",
+    "test_pg_evidence.py": "f7be15401c188ff7597475d679ba3c1bf9aa2db76dc711a2eaa55a05ef6cff7e",
+    "pg_evidence.py": "533e1efc5601c6f866280fcff12167a1a107c5e1b74ee6a56a1a979ed06fc94f",
+    "pg_capture.py": "a76dd1af23ff983cf894edb75ff6276fe6091e7fa73aecb6cc7637d2ebdbcf88"
+  },
+  "missing_inputs": [],
+  "validated_inputs": [
+    {
+      "archive": "input-evidence.tar.gz",
+      "sha256": "64b7d4c58b3d66892c9401977e2826ee384931d393fc11c6656488c398d37747",
+      "provenance": [
+        {
+          "path": "scripts/setup.sh",
+          "commit": "05127aa05a11112d49a1611579036af27d4831b6",
+          "git_blob": "3250b4cc7127e1648deb8493f97075459b0badb5",
+          "sha256": "9084f3fa28fcfd4dc782348b369f8eb388f05f6c14a5d0cf8de28f977be5be8a"
+        },
+        {
+          "path": "scripts/verify.sh",
+          "commit": "05127aa05a11112d49a1611579036af27d4831b6",
+          "git_blob": "ddc42a42393cd198192152c62fce9034129806bd",
+          "sha256": "5d00a26fee4c67b18eb0befc55d00e02a81b1d86dc949421b8f7c9b492708b84"
+        },
+        {
+          "path": "scripts/reset.sh",
+          "commit": "05127aa05a11112d49a1611579036af27d4831b6",
+          "git_blob": "3b2ed3914e3ca3f085dafd8af2ab9d67452175e0",
+          "sha256": "1a0bc2ae8407354b5b02a2933933e18ab371aa1efcf97ac18a591d5516e1e687"
+        },
+        {
+          "path": "scripts/run_demo.sh",
+          "commit": "05127aa05a11112d49a1611579036af27d4831b6",
+          "git_blob": "296b4a681e1b9b6cdb2605d972b7b5c4eb8c1c95",
+          "sha256": "079d4a3985bd0a2e421b422b9b8777ae5c5f0772640a473a169ab92c65e9c82d"
+        },
+        {
+          "path": "scripts/common/actor.sh",
+          "commit": "05127aa05a11112d49a1611579036af27d4831b6",
+          "git_blob": "697676a2a7653e2ce080a9bf389966d6d645c6a9",
+          "sha256": "7904f57eba44e48e6f046eb45c4393c6a85a1e66171a8cf7ef991d7c762f9998"
+        },
+        {
+          "path": "scripts/common/environment.py",
+          "commit": "05127aa05a11112d49a1611579036af27d4831b6",
+          "git_blob": "da916a1ec723c257e7e1ddac39969174e18518c8",
+          "sha256": "8dda666e83f5e7cc9a5fb4ad7f75d0265f71539007280b0c1ddf69e5c7ac7839"
+        },
+        {
+          "path": "scripts/common/week1-setup.md",
+          "commit": "05127aa05a11112d49a1611579036af27d4831b6",
+          "git_blob": "86f4a85d374dff6f8c1d62cb2fd715dc230e5564",
+          "sha256": "515ff4aa32e39505e2b149c1ddf08c82ccf1cfdc36c0e4deba2154d1f5abea16"
+        },
+        {
+          "path": "demos/shared-dir/run.sh",
+          "commit": "d938e82b15cfe7d5c1f9540bf88786efb649fe69",
+          "git_blob": "152920390a794b85f521cc1048897ebd54057a82",
+          "sha256": "173e4bf7597c9c2956c9045d52f25f4abc44076ccbc576aff51f79ce855a83be"
+        },
+        {
+          "path": "demos/shared-dir/scenario.py",
+          "commit": "d938e82b15cfe7d5c1f9540bf88786efb649fe69",
+          "git_blob": "6020b91807bf0d329fc6dc05900c45ed764d5070",
+          "sha256": "2aa73233935e5fd1a2ec278255428b4af5a9b516235bd99229902de0ef5af6a3"
+        }
+      ],
+      "runs": [
+        "source/results/raw/the-phong/20261025-232747-914678-shared-dir-auto-r01",
+        "source/results/raw/the-phong/20261025-232748-630373-shared-dir-auto-r01",
+        "source/results/raw/the-phong/20261025-232753-321599-shared-dir-auto-r01"
+      ],
+      "fresh": false,
+      "identity_anchor": "pinned production preflight plus syscall/state records"
+    },
+    {
+      "archive": "input-pg-1.tar.gz",
+      "sha256": "28f10371528f60b7af2344e88ef0b1da40957a173da154956c4e69bc894a2533",
+      "provenance": [
+        {
+          "path": "demos/group-share/run.sh",
+          "commit": "93c086542e4dbf161b3ce0374dabd395a41d7482",
+          "git_blob": "b45ea66adfdd4cd6640573f538a8c2c0ca85d81d",
+          "sha256": "fc39f6611e82696a085f24567d1947526ec75c0df909fca7884a4ff07f7b33c8"
+        },
+        {
+          "path": "demos/private/run.sh",
+          "commit": "93c086542e4dbf161b3ce0374dabd395a41d7482",
+          "git_blob": "e02659c3c4b586181531d818dccab251892ee218",
+          "sha256": "c75725e65e41b829fc4139694546803b9dbfeedb912fcaea2dfd207b5a82c6a1"
+        },
+        {
+          "path": "demos/private/scenario.py",
+          "commit": "93c086542e4dbf161b3ce0374dabd395a41d7482",
+          "git_blob": "24738b14e05d0f15955d30ef3312f79e6608b079",
+          "sha256": "0700e2deb29ab03575b5cd1eda1dca18f8bdadc8b317664fc0cbd49e3183091a"
+        },
+        {
+          "path": "scripts/common/environment.py",
+          "commit": "05127aa05a11112d49a1611579036af27d4831b6",
+          "git_blob": "da916a1ec723c257e7e1ddac39969174e18518c8",
+          "sha256": "8dda666e83f5e7cc9a5fb4ad7f75d0265f71539007280b0c1ddf69e5c7ac7839"
+        }
+      ],
+      "runs": [
+        "source/results/raw/van-viet/20261027-201045-904172-private-auto-r01",
+        "source/results/raw/van-viet/20261027-201046-709214-group-share-auto-r01"
+      ],
+      "fresh": true,
+      "identity_anchor": "independent named account/directory capture"
+    }
+  ],
+  "diagnostics": [
+    {
+      "kind": "missing-input",
+      "cases": [],
+      "message": "NOT_RUN has blank actual/exit_code/evidence_path; no accepted evidence for these cases"
+    }
+  ],
+  "complete": true
+}

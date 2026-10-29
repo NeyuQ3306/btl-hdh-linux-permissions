@@ -1,0 +1,271 @@
+{
+  "bash_blocks": [
+    [
+      "results/raw/dai-vuong/20261024-review-pr15/source/main/demos/shared-dir/manual.md",
+      0
+    ],
+    [
+      "results/raw/dai-vuong/20261024-review-pr15/source/main/demos/shared-dir/manual.md",
+      0
+    ],
+    [
+      "results/raw/dai-vuong/20261024-review-pr15/source/main/demos/shared-dir/manual.md",
+      0
+    ],
+    [
+      "results/raw/dai-vuong/20261024-review-pr15/source/main/demos/shared-dir/manual.md",
+      0
+    ],
+    [
+      "results/raw/dai-vuong/20261024-review-pr15/source/main/demos/shared-dir/manual.md",
+      0
+    ],
+    [
+      "results/raw/dai-vuong/20261024-review-pr15/source/main/demos/shared-dir/manual.md",
+      0
+    ],
+    [
+      "results/raw/dai-vuong/20261024-review-pr15/source/main/demos/shared-dir/manual.md",
+      0
+    ],
+    [
+      "results/raw/dai-vuong/20261024-review-pr15/source/main/demos/shared-dir/manual.md",
+      0
+    ],
+    [
+      "results/raw/dai-vuong/20261024-review-pr15/source/main/demos/shared-dir/manual.md",
+      0
+    ],
+    [
+      "results/raw/dai-vuong/20261024-review-pr15/source/main/demos/shared-dir/manual.md",
+      0
+    ],
+    [
+      "results/raw/dai-vuong/20261024-review-pr15/source/main/demos/shared-dir/manual.md",
+      0
+    ],
+    [
+      "results/raw/dai-vuong/20261024-review-pr15/source/main/demos/shared-dir/manual.md",
+      0
+    ],
+    [
+      "results/raw/dai-vuong/20261024-review-pr15/source/main/demos/shared-dir/manual.md",
+      0
+    ],
+    [
+      "results/raw/dai-vuong/20261024-review-pr15/source/main/demos/shared-dir/manual.md",
+      0
+    ],
+    [
+      "results/raw/dai-vuong/20261024-review-pr15/source/main/demos/shared-dir/manual.md",
+      0
+    ],
+    [
+      "results/raw/dai-vuong/20261024-review-pr15/source/main/demos/shared-dir/manual.md",
+      0
+    ],
+    [
+      "results/raw/dai-vuong/20261024-review-pr15/source/main/demos/group-share/manual.md",
+      0
+    ],
+    [
+      "results/raw/dai-vuong/20261024-review-pr15/source/main/demos/group-share/manual.md",
+      0
+    ],
+    [
+      "results/raw/dai-vuong/20261024-review-pr15/source/main/demos/group-share/manual.md",
+      0
+    ],
+    [
+      "results/raw/dai-vuong/20261024-review-pr15/source/main/demos/group-share/manual.md",
+      0
+    ],
+    [
+      "results/raw/dai-vuong/20261024-review-pr15/source/main/demos/group-share/manual.md",
+      0
+    ],
+    [
+      "results/raw/dai-vuong/20261024-review-pr15/source/main/demos/private/manual.md",
+      0
+    ],
+    [
+      "results/raw/dai-vuong/20261024-review-pr15/source/main/demos/private/manual.md",
+      0
+    ],
+    [
+      "results/raw/dai-vuong/20261024-review-pr15/source/main/demos/private/manual.md",
+      0
+    ],
+    [
+      "results/raw/dai-vuong/20261024-review-pr15/source/main/demos/private/manual.md",
+      0
+    ],
+    [
+      "results/raw/dai-vuong/20261024-review-pr15/source/main/demos/private/manual.md",
+      0
+    ]
+  ],
+  "relative_links": [
+    {
+      "file": "README.md",
+      "link": "docs/plan/cong-viec-con-lai-tuan-1.md",
+      "target": "docs/plan/cong-viec-con-lai-tuan-1.md",
+      "local_exists": false,
+      "snapshot_exists": true,
+      "resolved_in_available_sources": true
+    },
+    {
+      "file": "README.md",
+      "link": "docs/plan/tien-do.md",
+      "target": "docs/plan/tien-do.md",
+      "local_exists": true,
+      "snapshot_exists": true,
+      "resolved_in_available_sources": true
+    },
+    {
+      "file": "README.md",
+      "link": "results/raw/minh-quyen/20261019-194935-environment-r01/",
+      "target": "results/raw/minh-quyen/20261019-194935-environment-r01",
+      "local_exists": true,
+      "snapshot_exists": false,
+      "resolved_in_available_sources": true
+    },
+    {
+      "file": "README.md",
+      "link": "docs/plan/w1-quyen.md",
+      "target": "docs/plan/w1-quyen.md",
+      "local_exists": true,
+      "snapshot_exists": true,
+      "resolved_in_available_sources": true
+    },
+    {
+      "file": "README.md",
+      "link": "CONTRIBUTING.md",
+      "target": "CONTRIBUTING.md",
+      "local_exists": true,
+      "snapshot_exists": false,
+      "resolved_in_available_sources": true
+    },
+    {
+      "file": "README.md",
+      "link": "docs/plan/phan-cong-3-tuan.md",
+      "target": "docs/plan/phan-cong-3-tuan.md",
+      "local_exists": true,
+      "snapshot_exists": false,
+      "resolved_in_available_sources": true
+    },
+    {
+      "file": "README.md",
+      "link": "docs/interface.md",
+      "target": "docs/interface.md",
+      "local_exists": true,
+      "snapshot_exists": true,
+      "resolved_in_available_sources": true
+    },
+    {
+      "file": "README.md",
+      "link": "tests/manual/acceptance.md",
+      "target": "tests/manual/acceptance.md",
+      "local_exists": true,
+      "snapshot_exists": false,
+      "resolved_in_available_sources": true
+    },
+    {
+      "file": "README.md",
+      "link": "scripts/common/week1-setup.md",
+      "target": "scripts/common/week1-setup.md",
+      "local_exists": true,
+      "snapshot_exists": false,
+      "resolved_in_available_sources": true
+    },
+    {
+      "file": "README.md",
+      "link": "demos/private/manual.md",
+      "target": "demos/private/manual.md",
+      "local_exists": false,
+      "snapshot_exists": true,
+      "resolved_in_available_sources": true
+    },
+    {
+      "file": "README.md",
+      "link": "demos/group-share/manual.md",
+      "target": "demos/group-share/manual.md",
+      "local_exists": false,
+      "snapshot_exists": true,
+      "resolved_in_available_sources": true
+    },
+    {
+      "file": "README.md",
+      "link": "demos/shared-dir/manual.md",
+      "target": "demos/shared-dir/manual.md",
+      "local_exists": false,
+      "snapshot_exists": true,
+      "resolved_in_available_sources": true
+    },
+    {
+      "file": "README.md",
+      "link": "docs/plan/repo-submission.md",
+      "target": "docs/plan/repo-submission.md",
+      "local_exists": true,
+      "snapshot_exists": false,
+      "resolved_in_available_sources": true
+    },
+    {
+      "file": "README.md",
+      "link": "docs/transition.md",
+      "target": "docs/transition.md",
+      "local_exists": true,
+      "snapshot_exists": false,
+      "resolved_in_available_sources": true
+    },
+    {
+      "file": "docs/plan/bien-ban-tuan-1-20261023.md",
+      "link": "cong-viec-con-lai-tuan-1.md",
+      "target": "docs/plan/cong-viec-con-lai-tuan-1.md",
+      "local_exists": false,
+      "snapshot_exists": true,
+      "resolved_in_available_sources": true
+    },
+    {
+      "file": "docs/plan/tien-do.md",
+      "link": "cong-viec-con-lai-tuan-1.md",
+      "target": "docs/plan/cong-viec-con-lai-tuan-1.md",
+      "local_exists": false,
+      "snapshot_exists": true,
+      "resolved_in_available_sources": true
+    },
+    {
+      "file": "docs/plan/tien-do.md",
+      "link": "phan-cong-3-tuan.md",
+      "target": "docs/plan/phan-cong-3-tuan.md",
+      "local_exists": true,
+      "snapshot_exists": false,
+      "resolved_in_available_sources": true
+    },
+    {
+      "file": "docs/plan/tien-do.md",
+      "link": "../../results/raw/minh-quyen/20261019-194935-environment-r01/",
+      "target": "results/raw/minh-quyen/20261019-194935-environment-r01",
+      "local_exists": true,
+      "snapshot_exists": false,
+      "resolved_in_available_sources": true
+    },
+    {
+      "file": "docs/plan/w1-quyen.md",
+      "link": "../../results/raw/minh-quyen/20261019-194935-environment-r01/",
+      "target": "results/raw/minh-quyen/20261019-194935-environment-r01",
+      "local_exists": true,
+      "snapshot_exists": false,
+      "resolved_in_available_sources": true
+    },
+    {
+      "file": "docs/plan/w1-quyen.md",
+      "link": "cong-viec-con-lai-tuan-1.md",
+      "target": "docs/plan/cong-viec-con-lai-tuan-1.md",
+      "local_exists": false,
+      "snapshot_exists": true,
+      "resolved_in_available_sources": true
+    }
+  ],
+  "runner_ast": "PASS"
+}

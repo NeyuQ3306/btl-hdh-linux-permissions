@@ -1,0 +1,24 @@
+Manual capture; no P/G/D case has run at initialization.
+{"command": "date -Is", "exit_code": 0, "stdout": "2026-10-21T23:11:33+07:00\n", "stderr": ""}
+{"command": "git -C /home/vuong/btl-hdh-cgroups-v2 rev-parse HEAD", "exit_code": 0, "stdout": "4d916432bc58f948e1053be40fbcf0246cee3ebd\n", "stderr": ""}
+{"command": "git -C /home/vuong/btl-hdh-cgroups-v2 status --short", "exit_code": 0, "stdout": " M docs/evidence-format.md\n M tests/manual/acceptance.md\n?? results/raw/dai-vuong/\n?? results/summary/week-1.md\n?? tests/manual/HANDOFF-REVIEW-20261021.md\n?? tests/manual/W1-PREPARATION.md\n?? tests/manual/evidence.py\n?? tests/manual/fixtures.py\n?? tests/manual/handoffs/\n?? tests/manual/peer_state.py\n?? tests/manual/replay_handoffs.py\n?? tests/manual/templates/\n?? tests/manual/test_helpers.py\n?? tests/manual/test_peer_replay.py\n", "stderr": ""}
+{"command": "uname -sr", "exit_code": 0, "stdout": "Linux 7.0.0-38-generic\n", "stderr": ""}
+{"command": "cat /etc/os-release", "exit_code": 0, "stdout": "PRETTY_NAME=\"Ubuntu 24.04.4 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.4 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n", "stderr": ""}
+{"command": "findmnt -T /srv", "exit_code": 0, "stdout": "TARGET SOURCE    FSTYPE OPTIONS\n/      /dev/sda2 ext4   rw,relatime\n", "stderr": ""}
+{"command": "id", "exit_code": 0, "stdout": "uid=1000(vuong) gid=1000(vuong) groups=1000(vuong),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),114(lpadmin)\n", "stderr": ""}
+{"command": "systemd-detect-virt", "exit_code": 0, "stdout": "oracle\n", "stderr": ""}
+{"command": "id hdperm_alice", "exit_code": 1, "stdout": "", "stderr": "id: ‘hdperm_alice’: no such user\n"}
+{"command": "id hdperm_bob", "exit_code": 1, "stdout": "", "stderr": "id: ‘hdperm_bob’: no such user\n"}
+{"command": "id hdperm_outside", "exit_code": 1, "stdout": "", "stderr": "id: ‘hdperm_outside’: no such user\n"}
+{"command": "getent group hdperm_team", "exit_code": 2, "stdout": "", "stderr": ""}
+sha256 18b6399a21f7bebe85f1deb8a2549fa2526c8e31161e6e4c59f08a8c17b4a182 tests/manual/evidence.py
+sha256 847927406b605f219a50749c59cb0f2251dd4e7d08405906bc313c1766315cd4 tests/manual/fixtures.py
+sha256 51b38a6592f6b145d6efc53a1b83a33845ccec2db8bfa8542051059b5151c6a6 tests/manual/acceptance.md
+sha256 f5d568a53554ab5be29c74909f989a95d6ae7874e0beeb6b80e4ba4de43d6641 tests/manual/templates/week1-result.csv
+replay_kind=peer_manual_blocks
+source_main=2d91c396c0ab66223d7beb37845cacc458e89130
+source_PR11=79c33095b4e608f51cbd40ff6cab3d97b1606d2d
+source_PR12=4a56506272227d3475416d0d8248981f411f9657
+sha256 35e2fdb68e3032a17ef45335cfc5d3d1d29f91b2675937b78e76ecd12bb04419 /home/vuong/btl-hdh-cgroups-v2/tests/manual/replay_handoffs.py
+sha256 4f1f7bb4747b153a347bd8f316f208dcfc7804e54cc8db2ebe3970b17387aaec /home/vuong/btl-hdh-cgroups-v2/tests/manual/peer_state.py
+sha256 6ec2baf5e735e88f1fd6d4113f7d39734a8404b9beaedcd70a4f909314d7feab /home/vuong/btl-hdh-cgroups-v2/results/raw/dai-vuong/20261021-231133-manual-r01/replay.sh

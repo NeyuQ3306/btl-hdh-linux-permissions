@@ -1,0 +1,32 @@
+test_path_traversal_is_rejected_without_extraction (test_evidence.ArchiveSafetyTests.test_path_traversal_is_rejected_without_extraction) ... ok
+test_symlink_is_rejected_without_extraction (test_evidence.ArchiveSafetyTests.test_symlink_is_rejected_without_extraction) ... ok
+test_incomplete_restoration_is_rejected (test_evidence.SavedEvidenceTests.test_incomplete_restoration_is_rejected) ... ok
+test_modified_bytes_are_rejected_by_manifest (test_evidence.SavedEvidenceTests.test_modified_bytes_are_rejected_by_manifest) ... ok
+test_original_evidence_independently_passes (test_evidence.SavedEvidenceTests.test_original_evidence_independently_passes) ... ok
+test_wrong_errno_is_rejected_despite_pass_label (test_evidence.SavedEvidenceTests.test_wrong_errno_is_rejected_despite_pass_label) ... ok
+test_wrong_owner_before_delete_is_rejected (test_evidence.SavedEvidenceTests.test_wrong_owner_before_delete_is_rejected) ... ok
+test_all_six_original_runs_pass_independent_checks (test_pg_evidence.PGEvidenceTests.test_all_six_original_runs_pass_independent_checks) ... ok
+test_changed_groups_rejected (test_pg_evidence.PGEvidenceTests.test_changed_groups_rejected) ... ok
+test_csv_lf_normalization_rejected_by_original_checksum (test_pg_evidence.PGEvidenceTests.test_csv_lf_normalization_rejected_by_original_checksum) ... ok
+test_csv_pass_label_cannot_override_wrong_syscall (test_pg_evidence.PGEvidenceTests.test_csv_pass_label_cannot_override_wrong_syscall) ... ok
+test_denial_cannot_change_content_even_with_recomputed_hash (test_pg_evidence.PGEvidenceTests.test_denial_cannot_change_content_even_with_recomputed_hash) ... ok
+test_enoent_does_not_count_as_permission_denial (test_pg_evidence.PGEvidenceTests.test_enoent_does_not_count_as_permission_denial) ... ok
+test_missing_intermediate_snapshot_rejected (test_pg_evidence.PGEvidenceTests.test_missing_intermediate_snapshot_rejected) ... ok
+test_missing_vm_metadata_rejected (test_pg_evidence.PGEvidenceTests.test_missing_vm_metadata_rejected) ... ok
+test_named_identity_anchor_rejects_consistent_wrong_uid (test_pg_evidence.PGEvidenceTests.test_named_identity_anchor_rejects_consistent_wrong_uid) ... ok
+test_outside_team_membership_rejected_even_when_consistent (test_pg_evidence.PGEvidenceTests.test_outside_team_membership_rejected_even_when_consistent) ... ok
+test_p01_short_write_rejected (test_pg_evidence.PGEvidenceTests.test_p01_short_write_rejected) ... ok
+test_root_actor_rejected (test_pg_evidence.PGEvidenceTests.test_root_actor_rejected) ... ok
+test_sudo_error_does_not_count_as_permission_denial (test_pg_evidence.PGEvidenceTests.test_sudo_error_does_not_count_as_permission_denial) ... ok
+test_valid_synthetic_named_anchors_accept_both_schemas (test_pg_evidence.PGEvidenceTests.test_valid_synthetic_named_anchors_accept_both_schemas) ... ok
+test_wrong_actor_command_rejected (test_pg_evidence.PGEvidenceTests.test_wrong_actor_command_rejected) ... ok
+test_wrong_directory_mode_rejected (test_pg_evidence.PGEvidenceTests.test_wrong_directory_mode_rejected) ... ok
+test_wrong_execution_source_rejected (test_pg_evidence.PGEvidenceTests.test_wrong_execution_source_rejected) ... ok
+test_wrong_metadata_source_hash_rejected (test_pg_evidence.PGEvidenceTests.test_wrong_metadata_source_hash_rejected) ... ok
+test_wrong_setgid_group_rejected (test_pg_evidence.PGEvidenceTests.test_wrong_setgid_group_rejected) ... ok
+test_wrong_umask_rejected (test_pg_evidence.PGEvidenceTests.test_wrong_umask_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 1.851s
+
+OK

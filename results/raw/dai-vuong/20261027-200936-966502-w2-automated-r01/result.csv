@@ -1,0 +1,12 @@
+case_id,actor,action,expected,actual,exit_code,status,evidence_path
+P01,hdperm_alice,read and write secret.txt 0600,allowed,,,NOT_RUN,
+P02,hdperm_bob,read and write secret.txt 0600,denied and content unchanged,,,NOT_RUN,
+P03,hdperm_bob,read secret.txt 0640 group hdperm_team,allowed,,,NOT_RUN,
+P04,hdperm_bob,write secret.txt 0640,denied,,,NOT_RUN,
+G01,hdperm_bob,read and edit report.txt 0660 in project 2770,allowed,,,NOT_RUN,
+G02,hdperm_outside,access project,denied,,,NOT_RUN,
+G03,hdperm_bob,create regular file in project with umask 0002,group hdperm_team and mode 0664,,,NOT_RUN,
+D01,hdperm_bob,read known file without directory x then restore x,denied then allowed when file mode permits,reused VM evidence: independent actor/errno/state checks; source=source/results/raw/the-phong/20261025-232753-321599-shared-dir-auto-r01,read=1/errno:13;read=0/errno:0,PASS,input-evidence.tar.gz#source/results/raw/the-phong/20261025-232753-321599-shared-dir-auto-r01/terminal.log
+D02,hdperm_bob,delete Alice file 0644 in shared 0770,allowed and file absent,reused VM evidence: independent actor/errno/state checks; source=source/results/raw/the-phong/20261025-232753-321599-shared-dir-auto-r01,unlink=0/errno:0,PASS,input-evidence.tar.gz#source/results/raw/the-phong/20261025-232753-321599-shared-dir-auto-r01/terminal.log
+D03,hdperm_bob,delete and rename Alice file in shared 1770,both denied and original name retained,reused VM evidence: independent actor/errno/state checks; source=source/results/raw/the-phong/20261025-232753-321599-shared-dir-auto-r01,unlink=1/errno:1;rename=1/errno:1;write=1/errno:13;write=0/errno:0;unlink-again=1/errno:1,PASS,input-evidence.tar.gz#source/results/raw/the-phong/20261025-232753-321599-shared-dir-auto-r01/terminal.log
+D04,hdperm_bob,create then delete own file in shared 1770,allowed,reused VM evidence: independent actor/errno/state checks; source=source/results/raw/the-phong/20261025-232753-321599-shared-dir-auto-r01,create-own=0/errno:0;rename-own=0/errno:0;delete-own=0/errno:0,PASS,input-evidence.tar.gz#source/results/raw/the-phong/20261025-232753-321599-shared-dir-auto-r01/terminal.log
