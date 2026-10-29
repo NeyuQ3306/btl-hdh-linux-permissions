@@ -26,7 +26,7 @@ nguyên nguồn/ngày thực hiện, không phải PASS mới trên main `3f7b87
 hồ sơ chuẩn bị giữ trạng thái lịch sử lúc soạn. Các phần dưới mô tả giai đoạn
 export D/P/G trước tích hợp, giữ nguyên nguồn và phạm vi kết quả theo thời điểm đó.
 Chưa xác nhận đã gửi bàn giao cho Khanh hoặc chốt tuần 2; xem bảng tuần 2 về
-giới hạn một VM và phạm vi VM thứ hai cần thống nhất với kế hoạch chung.
+giới hạn một VM; #27 đã merge tại 0137ae2 theo quyết định Quyền ngày 29/10/2026 bỏ tiêu chí VM thứ hai. Không coi tiêu chí đã bỏ là kết quả kiểm chứng hai máy.
 
 Ma trận 11 ca: [MATRIX.md](MATRIX.md), bản máy đọc [matrix.json](matrix.json).
 D dùng JSON/state/syscall tại PR20 `d938e82`; P/G dùng hợp đồng đã review tại

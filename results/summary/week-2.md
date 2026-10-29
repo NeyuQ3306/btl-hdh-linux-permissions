@@ -73,7 +73,7 @@ Verifier không bị nới lỏng. PASS được xuất thành bảng mới sau 
 
 ## Giới hạn và trạng thái bàn giao
 
-- Chỉ có nghiệm thu một VM đã nêu, **chưa có bằng chứng hoàn tất VM thứ hai**. Phạm vi W2-W lúc chuẩn bị PR bỏ VM thứ hai, nhưng kế hoạch chung trên main vẫn yêu cầu; cần thống nhất với Quyền/Khanh trước chốt tuần 2. Đối chiếu sau merge này không đổi kế hoạch hoặc thực hiện thêm VM.
+- Chỉ nghiệm thu một VM đã nêu. Quyền đã thống nhất bỏ tiêu chí VM thứ hai ngày 29/10/2026, ghi vào kế hoạch qua #27 tại 0137ae2. Không có kết quả chạy VM thứ hai; việc bỏ tiêu chí không thay giới hạn bằng chứng hoặc tạo thêm lượt kiểm thử.
 - Snapshot-confirmed là xác nhận đầu vào của người chạy, không phải bằng chứng tự tạo/restore snapshot. Không có fresh setup/adopt hoặc mount/ancestor mới trên SHA tích hợp; các kết quả cũ giữ nguyên nguồn riêng.
 - Chưa thực thi `run_all.sh --execute shared-dir` riêng; D trên SHA tích hợp được kiểm qua launcher và adapter tích hợp. Runner cũ chỉ hỗ trợ `--execute shared-dir|pg`; launcher dùng collector riêng, không có lệnh `--execute all`.
 - Giới hạn fixture cục bộ đã xử lý trong checkout chuẩn bị PR: integration/test_integration.py dùng archive D/P-G và manifest trong repo, kiểm SHA256 trước đọc; cho phép biến môi trường đổi vị trí nhưng không đổi pin. Đã chạy **32 helper/guard + 19 test tích hợp, 0 SKIP**, tích hợp không dùng biến override hoặc archive ở home Vương. Xem [hồ sơ nhánh](../raw/dai-vuong/20261028-w2-branch-preparation-r01/assessment.md). Đây là kiểm tra cô lập mới tại checkout chuẩn bị PR, không phải lượt VM mới hoặc bằng chứng thực thi trên máy thứ hai.
