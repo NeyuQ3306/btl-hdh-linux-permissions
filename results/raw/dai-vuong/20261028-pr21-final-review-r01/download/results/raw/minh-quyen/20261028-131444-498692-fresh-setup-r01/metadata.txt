@@ -1,0 +1,61 @@
+{
+  "kind": "focused-new-setup-on-isolated-VM",
+  "environment_label": "Ubuntu-W2-setup-test; clone tu Ubuntu-cgroups; da don demo; backup=/root/hdperm-before-collector-nZ9lbu; khong phai OS moi cai",
+  "time": "2026-10-28T13:14:44.500026+07:00",
+  "coordinator_uid": 1000,
+  "uid_map": "         0          0 4294967295\n",
+  "source_provenance": [
+    {
+      "path": "scripts/setup.sh",
+      "commit": "9fbf3f0636ac4bc8d5f984614e78568f09339a01",
+      "git_blob": "3250b4cc7127e1648deb8493f97075459b0badb5",
+      "sha256": "9084f3fa28fcfd4dc782348b369f8eb388f05f6c14a5d0cf8de28f977be5be8a",
+      "unchanged_since": "05127aa05a11112d49a1611579036af27d4831b6"
+    },
+    {
+      "path": "scripts/verify.sh",
+      "commit": "9fbf3f0636ac4bc8d5f984614e78568f09339a01",
+      "git_blob": "ddc42a42393cd198192152c62fce9034129806bd",
+      "sha256": "5d00a26fee4c67b18eb0befc55d00e02a81b1d86dc949421b8f7c9b492708b84",
+      "unchanged_since": "05127aa05a11112d49a1611579036af27d4831b6"
+    },
+    {
+      "path": "scripts/reset.sh",
+      "commit": "9fbf3f0636ac4bc8d5f984614e78568f09339a01",
+      "git_blob": "3b2ed3914e3ca3f085dafd8af2ab9d67452175e0",
+      "sha256": "1a0bc2ae8407354b5b02a2933933e18ab371aa1efcf97ac18a591d5516e1e687",
+      "unchanged_since": "05127aa05a11112d49a1611579036af27d4831b6"
+    },
+    {
+      "path": "scripts/run_demo.sh",
+      "commit": "9fbf3f0636ac4bc8d5f984614e78568f09339a01",
+      "git_blob": "296b4a681e1b9b6cdb2605d972b7b5c4eb8c1c95",
+      "sha256": "079d4a3985bd0a2e421b422b9b8777ae5c5f0772640a473a169ab92c65e9c82d",
+      "unchanged_since": "05127aa05a11112d49a1611579036af27d4831b6"
+    },
+    {
+      "path": "scripts/common/actor.sh",
+      "commit": "9fbf3f0636ac4bc8d5f984614e78568f09339a01",
+      "git_blob": "697676a2a7653e2ce080a9bf389966d6d645c6a9",
+      "sha256": "7904f57eba44e48e6f046eb45c4393c6a85a1e66171a8cf7ef991d7c762f9998",
+      "unchanged_since": "05127aa05a11112d49a1611579036af27d4831b6"
+    },
+    {
+      "path": "scripts/common/environment.py",
+      "commit": "9fbf3f0636ac4bc8d5f984614e78568f09339a01",
+      "git_blob": "da916a1ec723c257e7e1ddac39969174e18518c8",
+      "sha256": "8dda666e83f5e7cc9a5fb4ad7f75d0265f71539007280b0c1ddf69e5c7ac7839",
+      "unchanged_since": "05127aa05a11112d49a1611579036af27d4831b6"
+    },
+    {
+      "path": "scripts/common/week1-setup.md",
+      "commit": "9fbf3f0636ac4bc8d5f984614e78568f09339a01",
+      "git_blob": "86f4a85d374dff6f8c1d62cb2fd715dc230e5564",
+      "sha256": "515ff4aa32e39505e2b149c1ddf08c82ccf1cfdc36c0e4deba2154d1f5abea16",
+      "unchanged_since": "05127aa05a11112d49a1611579036af27d4831b6"
+    }
+  ],
+  "collector_sha256": "7a60024d6c5ec36d89a4f78742fb2a066549a1efaf8932407c3eeef0795825fa",
+  "note": "New capture; not a reconstruction of historical clone r02. Export provenance identifies source; checkout git SHA/status are context only.",
+  "status": "PASS"
+}

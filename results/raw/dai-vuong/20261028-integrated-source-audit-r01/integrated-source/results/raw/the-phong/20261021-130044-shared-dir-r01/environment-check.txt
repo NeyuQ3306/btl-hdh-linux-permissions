@@ -1,0 +1,53 @@
+OK filesystem=ext4
+OK sandbox root:root 755
+OK manifest version
+OK manifest complete
+OK manifest line count
+OK team exists
+OK manifest team
+uid=1001(hdperm_alice) gid=1002(hdperm_alice) groups=1002(hdperm_alice),1001(hdperm_team)
+OK hdperm_alice non-root
+OK hdperm_alice manifest
+OK hdperm_alice nologin
+OK hdperm_alice password locked
+OK hdperm_alice in team
+OK hdperm_alice outside root
+OK hdperm_alice outside sudo
+OK hdperm_alice outside admin
+OK hdperm_alice outside wheel
+uid=1001(hdperm_alice) gid=1002(hdperm_alice) groups=1002(hdperm_alice),1001(hdperm_team)
+OK hdperm_alice fresh identity
+OK hdperm_alice traverses sandbox
+OK hdperm_alice traverses private
+uid=1002(hdperm_bob) gid=1003(hdperm_bob) groups=1003(hdperm_bob),1001(hdperm_team)
+OK hdperm_bob non-root
+OK hdperm_bob manifest
+OK hdperm_bob nologin
+OK hdperm_bob password locked
+OK hdperm_bob in team
+OK hdperm_bob outside root
+OK hdperm_bob outside sudo
+OK hdperm_bob outside admin
+OK hdperm_bob outside wheel
+uid=1002(hdperm_bob) gid=1003(hdperm_bob) groups=1003(hdperm_bob),1001(hdperm_team)
+OK hdperm_bob fresh identity
+OK hdperm_bob traverses sandbox
+OK hdperm_bob traverses private
+uid=1003(hdperm_outside) gid=1004(hdperm_outside) groups=1004(hdperm_outside)
+OK hdperm_outside non-root
+OK hdperm_outside manifest
+OK hdperm_outside nologin
+OK hdperm_outside password locked
+OK hdperm_outside outside team
+OK hdperm_outside outside root
+OK hdperm_outside outside sudo
+OK hdperm_outside outside admin
+OK hdperm_outside outside wheel
+uid=1003(hdperm_outside) gid=1004(hdperm_outside) groups=1004(hdperm_outside)
+OK hdperm_outside fresh identity
+OK hdperm_outside traverses sandbox
+OK hdperm_outside traverses private
+OK private owner/group/mode
+OK project owner/group/mode
+OK shared owner/group/mode
+Baseline only. Review sudo -l -U for each account separately; P/G/D not tested.
