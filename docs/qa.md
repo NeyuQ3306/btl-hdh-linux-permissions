@@ -101,7 +101,8 @@
 ### Q11: Tại sao các lệnh kiểm chứng yêu cầu mô phỏng quyền User thường, nhưng quá trình tự động lại cần chuyển ngữ cảnh linh hoạt?
 - **Trả lời:**
   - Kịch bản tự động được chia làm nhiều tầng để đảm bảo tính chính xác và an toàn phân quyền:
-    1. **Coordinator thường (Launcher):** Đóng vai trò khởi tạo luồng, điều phối các scenario dưới quyền người dùng thông thường.
-    2. **Worker root (`sudo`):** Có nhiệm vụ xác minh, chuẩn bị fixture, thay đổi owner/mode, thực hiện reset và thu thập trạng thái (snapshot).
-    3. **Tiến trình actor riêng (`sudo -u USER`):** Các phép thử quyền đọc/ghi thực sự (như P/G/D) chỉ được chạy dưới actor không-root. Lệnh gọi qua sudo mượn quyền giới hạn để tạo system call chuẩn xác, ghi nhận cụ thể UID/GID và các groups bổ sung.
-  - Mô hình này giúp kiểm soát an toàn thao tác trong phạm vi sandbox dựa trên giả định môi trường đã được kiểm tra hợp lệ.
+    1. **Coordinator thường (Launcher):** Chạy bằng user thường, đóng vai trò khởi tạo luồng và điều phối các scenario.
+    2. **Worker root (`sudo`):** Sudo cấp quyền cho worker để xác minh, chuẩn bị fixture (đổi owner/mode), khôi phục, reset và thu thập trạng thái (snapshot). Tuyệt đối không đồng nhất root worker với actor.
+    3. **Tiến trình actor riêng (`sudo -u USER`):** Các syscall kiểm thử quyền (như P/G/D) chạy dưới actor riêng không-root qua `sudo -u` với UID/GID/groups được ghi lại.
+    4. **Runner:** Đọc lại bằng chứng không mặc định cần root; chế độ thực thi mới gọi công cụ theo giao diện đã ghim.
+  - Mô hình này giúp kiểm soát an toàn thao tác trong phạm vi sandbox dựa trên giả định môi trường đã được kiểm tra hợp lệ, **không tuyên bố sandbox là cô lập tuyệt đối**.

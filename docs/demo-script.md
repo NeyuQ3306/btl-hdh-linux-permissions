@@ -2,7 +2,7 @@
 
 **Ghi chú chung:**
 - Mục tiêu thời lượng dự kiến: 9 phút (chưa đo thực tế). Thời lượng giới hạn nghiêm ngặt: ≤ 10 phút. Tuần 3 cả nhóm phải tổ chức tổng duyệt ít nhất 3 lượt và ghi chép thời lượng thực tế vào biên bản.
-- **Ghi chú CLI thực tế:** VM demo đã có sandbox sử dụng lệnh `sudo bash scripts/setup.sh --adopt-w1` (không gọi setup tạo mới mặc định mỗi lần). Các scenario và script `bash scripts/run_demo.sh shared-dir|all` được thực thi bằng user coordinator thường (không prefix `sudo`). Chạy `sudo bash scripts/reset.sh` để dọn dẹp.
+- **Ghi chú CLI thực tế:** VM demo đã có sandbox sử dụng lệnh `sudo bash scripts/setup.sh --adopt-w1` (không gọi setup tạo mới mặc định mỗi lần). Các scenario và script được thực thi tuần tự bằng user coordinator thường thông qua các lệnh riêng biệt (ví dụ: `bash scripts/run_demo.sh shared-dir` và `bash scripts/run_demo.sh all`). Chạy `sudo bash scripts/reset.sh` để dọn dẹp.
 
 ---
 
