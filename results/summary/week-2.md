@@ -1,6 +1,6 @@
 # Tuần 2 — Kiểm thử và bàn giao W2-W của Đại Vương
 
-Cập nhật 28/10/2026; hạn bàn giao 30/10/2026. **Đã nghiệm thu kỹ thuật 11/11 ca trên nguồn tích hợp, launcher và reset lặp.** Phần W2-W chưa mở PR, chưa có peer review và chưa được Quyền tích hợp; không coi đây là đã chốt toàn bộ tuần 2 của nhóm.
+Cập nhật 29/10/2026; hạn bàn giao 30/10/2026. **Đã nghiệm thu kỹ thuật 11/11 ca trên nguồn thực thi `9bf3724`, launcher và reset lặp ngày 28/10.** [PR #24](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/24) đã được Việt/Phong approve và merge lúc 07:38:59 ngày 29/10 (UTC+7), main tại `3f7b877f2111ff1996b447b30c31ee6f05c67f4a`. [Đối chiếu sau merge](w2-postmerge-audit-20261029.md) xác nhận mã thực thi và bằng chứng giữ nguyên trong phạm vi kiểm; không phải lượt chạy VM trên SHA mới và chưa chốt toàn bộ tuần 2 của nhóm.
 
 ## Nguồn thực thi và môi trường
 
@@ -73,11 +73,11 @@ Verifier không bị nới lỏng. PASS được xuất thành bảng mới sau 
 
 ## Giới hạn và trạng thái bàn giao
 
-- Nghiệm thu một VM đã nêu; VM thứ hai đã được bỏ khỏi kế hoạch hiện tại, **không phải đã hoàn thành**.
+- Chỉ nghiệm thu một VM đã nêu. Quyền đã thống nhất bỏ tiêu chí VM thứ hai ngày 29/10/2026, ghi vào kế hoạch qua #27 tại 0137ae2. Không có kết quả chạy VM thứ hai; việc bỏ tiêu chí không thay giới hạn bằng chứng hoặc tạo thêm lượt kiểm thử.
 - Snapshot-confirmed là xác nhận đầu vào của người chạy, không phải bằng chứng tự tạo/restore snapshot. Không có fresh setup/adopt hoặc mount/ancestor mới trên SHA tích hợp; các kết quả cũ giữ nguyên nguồn riêng.
 - Chưa thực thi `run_all.sh --execute shared-dir` riêng; D trên SHA tích hợp được kiểm qua launcher và adapter tích hợp. Runner cũ chỉ hỗ trợ `--execute shared-dir|pg`; launcher dùng collector riêng, không có lệnh `--execute all`.
 - Giới hạn fixture cục bộ đã xử lý trong checkout chuẩn bị PR: integration/test_integration.py dùng archive D/P-G và manifest trong repo, kiểm SHA256 trước đọc; cho phép biến môi trường đổi vị trí nhưng không đổi pin. Đã chạy **32 helper/guard + 19 test tích hợp, 0 SKIP**, tích hợp không dùng biến override hoặc archive ở home Vương. Xem [hồ sơ nhánh](../raw/dai-vuong/20261028-w2-branch-preparation-r01/assessment.md). Đây là kiểm tra cô lập mới tại checkout chuẩn bị PR, không phải lượt VM mới hoặc bằng chứng thực thi trên máy thứ hai.
-- Không có lỗi hành vi còn mở trong phạm vi bằng chứng tích hợp đã kiểm. Bảng này chưa xác nhận PR W2-W được review/merge, bàn giao cho Khanh hoặc main sau tích hợp phần kiểm thử.
+- Không có lỗi hành vi còn mở trong phạm vi bằng chứng tích hợp đã kiểm. PR W2-W đã được review/merge; đối chiếu main `3f7b877` không có delta trong 31 blob/mode thuộc scripts/demos so với nguồn VM `9bf3724`. Kết quả VM và 51 test cô lập giữ nguyên ngày/nguồn cũ, không được gán thành lượt chạy trên main mới. Chưa xác nhận việc gửi bàn giao cho Khanh.
 - Tổng duyệt, video dự phòng và nghiệm thu bản nộp cuối thuộc tuần 3; chưa có kết quả ở đây.
 
-Đã chuẩn bị [danh sách tệp và checklist PR](../../tests/automated/handoff/W2-W-FILES.md), [mô tả PR dự thảo](../../tests/automated/handoff/W2-W-PR.md). Nhánh `test/vuong-w2-automated-checks` ở checkout riêng, base main vẫn là SHA nghiệm thu; Việt/Phong review, Quyền tích hợp. Chưa push hoặc mở PR.
+[Danh sách tệp và checklist PR](../../tests/automated/handoff/W2-W-FILES.md), [mô tả PR dự thảo](../../tests/automated/handoff/W2-W-PR.md) và hồ sơ chuẩn bị nhánh giữ trạng thái lịch sử lúc soạn. Trạng thái công bố: PR #24 có head cuối `59202f5ab7a5e14e5117ab5716f9601e0c2c0e2f`, đã merge tại `3f7b877`; xem hồ sơ đối chiếu sau merge để truy vết review/CI và kiểm toàn vẹn. Bước tiếp theo là chuẩn bị bàn giao số liệu đã xác nhận cho Khanh để cập nhật PR #23; chưa coi đã gửi hoặc đã duyệt tài liệu/slide của Khanh.
