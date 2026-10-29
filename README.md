@@ -1,5 +1,13 @@
 # Quản lý quyền truy cập và chia sẻ dữ liệu trên Linux
 
+## Quyết định phạm vi tuần 2 — 29/10/2026
+
+Trưởng nhóm Minh Quyền thống nhất bỏ tiêu chí VM thứ hai để tập trung hoàn thiện và chốt bài. Vương/Khanh không còn nhiệm vụ chạy VM thứ hai như điều kiện nghiệm thu tuần 2.
+Giữ kết luận kiểm thử trên một VM Vương và bằng chứng fresh setup trên clone Quyền theo nguồn/phạm vi riêng; chưa xác nhận tái lập trên môi trường độc lập thứ hai. Bỏ tiêu chí không tạo thêm kết quả PASS hoặc biến lượt chưa chạy thành đã đạt.
+Vẫn yêu cầu đủ 11 ca, launcher/reset lặp, review kỹ thuật, đối chiếu nguồn cuối và tài liệu khớp bằng chứng. #24/#25 đã merge; còn review/tích hợp #26 (đối chiếu sau merge) và #23 (tài liệu Khanh) trước quyết định chốt.
+Các mốc cũ nhắc VM thứ hai bên dưới là lịch sử kế hoạch đã được thay thế bởi quyết định này.
+
+
 ## Tiến độ tuần 2 — 28/10/2026
 
 Môi trường và cả ba scenario tự động đã tích hợp trên main `9bf372426aa0d9455bad01308d2e48f2c3cdbca6`:
@@ -11,7 +19,7 @@ private 4 PASS, group-share 3 PASS, hai lượt all mỗi lượt 11/11 PASS; re
 Kết quả VM này do Vương bàn giao, không phải lượt chạy mới của người cập nhật README.
 
 [PR #23 — W2-K](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/23) tại `8ea2f63` bổ sung tài liệu và slide, chờ Việt/Phong review lại.
-Chưa chốt tuần 2: còn review/tích hợp #24 và #23, đối chiếu nguồn cuối và kiểm chứng VM thứ hai.
+#24 đã merge tại `3f7b877`; còn review/tích hợp #26 và #23, xác nhận nguồn cuối và cập nhật biên bản chốt tuần 2.
 Xem [thứ tự công việc và bàn giao](docs/plan/thu-tu-cong-viec-tuan-2.md).
 
 ## Chốt tuần 1 — 25/10/2026
@@ -133,7 +141,7 @@ không được tạo khi git pull.
 
 ## Mốc hoàn thiện
 - 23/10: ba tình huống thủ công có log và giải thích đúng.
-- 30/10: đóng gói setup/reset/launcher; kiểm thử tự động và chạy trên VM thứ hai.
+- 30/10: đóng gói setup/reset/launcher; kiểm thử tự động và hoàn thiện tài liệu trên phạm vi một VM đã nghiệm thu.
 - 06/11: báo cáo, slide, gói nộp; ba lần tổng duyệt không quá 10 phút.
 
 Không mở rộng ACL, SELinux/AppArmor, setuid hoặc web trong phạm vi chính.
