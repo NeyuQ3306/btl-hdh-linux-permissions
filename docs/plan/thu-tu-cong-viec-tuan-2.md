@@ -1,5 +1,13 @@
 # W2-Q — Giao diện đóng gói và thứ tự bàn giao tuần 2
 
+## Quyết định phạm vi tuần 2 — 29/10/2026
+
+Trưởng nhóm Minh Quyền thống nhất bỏ tiêu chí VM thứ hai để tập trung hoàn thiện và chốt bài. Vương/Khanh không còn nhiệm vụ chạy VM thứ hai như điều kiện nghiệm thu tuần 2.
+Giữ kết luận kiểm thử trên một VM Vương và bằng chứng fresh setup trên clone Quyền theo nguồn/phạm vi riêng; chưa xác nhận tái lập trên môi trường độc lập thứ hai. Bỏ tiêu chí không tạo thêm kết quả PASS hoặc biến lượt chưa chạy thành đã đạt.
+Vẫn yêu cầu đủ 11 ca, launcher/reset lặp, review kỹ thuật, đối chiếu nguồn cuối và tài liệu khớp bằng chứng. #24/#25 đã merge; còn review/tích hợp #26 (đối chiếu sau merge) và #23 (tài liệu Khanh) trước quyết định chốt.
+Các mốc cũ nhắc VM thứ hai bên dưới là lịch sử kế hoạch đã được thay thế bởi quyết định này.
+
+
 Ngày 25/10/2026; hạn helper Quyền 26/10, scenario Việt/Phong 27/10, kiểm thử 29/10, chốt 30/10.
 Trạng thái hiện tại xem cập nhật 28/10 dưới đây. Các trạng thái chờ ngày 25–26/10 được giữ để truy vết và đã được thay thế.
 
@@ -13,7 +21,7 @@ Nguồn main tích hợp: `9bf372426aa0d9455bad01308d2e48f2c3cdbca6`. Chưa ch�
 | Việt | #22 approve 93c0865; sáu CSV phục hồi đúng checksum; merge 9bf3724 | Review helper chung/P-G của #24 và tài liệu P/G #23 |
 | Phong | #20 Vương approve d938e82, merge 7a668f3; approve #24 phạm vi D/collector tại c99c800 | Review lại delta D và slide #23 tại 8ea2f63 |
 | Vương | #24 tại c99c800: runner, ma trận, bảng tuần 2 và bằng chứng VM tích hợp; Phong đã approve | Xử lý review Việt, bàn giao; đối chiếu main sau merge, chỉ tái kiểm phần bị ảnh hưởng |
-| Khanh | #23 tại 8ea2f63: sửa báo cáo, Q&A, demo-script và cập nhật slide | Cập nhật theo kết quả #24, sửa mô tả adopt, xin Việt/Phong review lại; phối hợp VM thứ hai |
+| Khanh | #23 tại 8ea2f63: sửa báo cáo, Q&A, demo-script và cập nhật slide | Cập nhật theo kết quả #24, sửa mô tả adopt, xin Việt/Phong review lại; hoàn thiện tài liệu theo phạm vi một VM |
 
 Bằng chứng fresh setup Quyền mới:
 `results/raw/minh-quyen/20261028-131444-498692-fresh-setup-r01/`.
@@ -31,7 +39,7 @@ Thứ tự hiện tại:
 1. Việt hoàn tất review #24; Vương xử lý lỗi nếu có.
 2. Quyền đồng bộ main, kiểm tra delta/CI và tích hợp #24 khi đủ review; Vương đối chiếu nguồn cuối.
 3. Khanh cập nhật báo cáo/slide theo kết quả đã xác nhận; Việt/Phong review #23 cả Markdown và slide.
-4. Vương cùng Khanh chạy trên VM thứ hai theo README, lưu SHA/môi trường/identity/lệnh/trạng thái/CSV/checksum; ghi rõ máy và snapshot thực tế.
+4. Vương/Khanh hoàn thiện bàn giao số liệu và tài liệu trên phạm vi một VM; bỏ bước nghiệm thu VM thứ hai theo quyết định 29/10.
 5. Quyền cập nhật biên bản chốt khi đủ bằng chứng và xác nhận; hạn tuần 2 là 30/10.
 Tuần 3 tổng duyệt ít nhất ba lượt, giới hạn mỗi lượt 10 phút; 9 phút là mục tiêu chưa đo.
 

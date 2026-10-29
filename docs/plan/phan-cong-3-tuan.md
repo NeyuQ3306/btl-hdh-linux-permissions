@@ -1,4 +1,12 @@
 # Phân công 3 tuần – Quản lý quyền truy cập và chia sẻ dữ liệu trên Linux
+
+## Quyết định phạm vi tuần 2 — 29/10/2026
+
+Trưởng nhóm Minh Quyền thống nhất bỏ tiêu chí VM thứ hai để tập trung hoàn thiện và chốt bài. Vương/Khanh không còn nhiệm vụ chạy VM thứ hai như điều kiện nghiệm thu tuần 2.
+Giữ kết luận kiểm thử trên một VM Vương và bằng chứng fresh setup trên clone Quyền theo nguồn/phạm vi riêng; chưa xác nhận tái lập trên môi trường độc lập thứ hai. Bỏ tiêu chí không tạo thêm kết quả PASS hoặc biến lượt chưa chạy thành đã đạt.
+Vẫn yêu cầu đủ 11 ca, launcher/reset lặp, review kỹ thuật, đối chiếu nguồn cuối và tài liệu khớp bằng chứng. #24/#25 đã merge; còn review/tích hợp #26 (đối chiếu sau merge) và #23 (tài liệu Khanh) trước quyết định chốt.
+Các mốc cũ nhắc VM thứ hai bên dưới là lịch sử kế hoạch đã được thay thế bởi quyết định này.
+
 Nhóm: Minh Quyền, Văn Việt, Thế Phong, Đại Vương, Thế Khanh.
 Bắt đầu 17/10/2026; chốt tuần vào 23/10, 30/10 và 06/11/2026. Hạn nội bộ, điều chỉnh nếu lịch nộp môn học khác.
 Mục tiêu: demo tối đa 10 phút, ưu tiên dễ hiểu, chạy lại được và cả nhóm giải thích được.
@@ -17,14 +25,14 @@ Chốt 23/10: ba tình huống chạy thủ công, có log và giải thích đ�
 | W1-K • Thế Khanh | 17–20/10 dựng đề cương và lý thuyết tối thiểu; 22–23/10 thêm môi trường, 3 tình huống và ảnh/log đã xác nhận. | Khung làm ngay; phần kết quả cần Vương, giải thích cần Việt/Phong, môi trường cần Quyền. | docs/report/outline.md, docs/demo-script.md, docs/qa.md; Việt/Phong duyệt nội dung. |
 
 ## TUẦN 2 | 24–30/10/2026
-Chốt 30/10: demo có setup/reset, kiểm thử tự động và người khác chạy lại được.
+Chốt 30/10: demo có setup/reset, kiểm thử tự động và hướng dẫn chạy; nghiệm thu trong phạm vi một VM, không yêu cầu VM thứ hai.
 
 | Mã / người | Việc phải làm | Cần ai / bàn giao ai | Đầu ra / kiểm tra |
 |---|---|---|---|
 | W2-Q • Minh Quyền | 24–26/10: đóng gói setup.sh, reset.sh, run_demo.sh và helper chuyển user. Kiểm tra marker, symlink, tài khoản trùng; reset không xóa log. 29–30/10 tích hợp sửa lỗi. | Dựa W1 đã đạt; chốt helper với Việt/Phong/Vương trước khi họ tự động hóa. | scripts/ và README chạy đầy đủ; Vương review, setup/reset hai lượt không gây lỗi. |
 | W2-V • Văn Việt | 25–27/10: chuyển hai manual thành run.sh, dùng helper chung; kiểm tra trạng thái đầu/cuối, cập nhật phần kỹ thuật. | Cần giao diện W2-Q; phối hợp W2-W về expected/exit code; gửi ảnh và lời giải thích cho Khanh. | demos/private/run.sh, demos/group-share/run.sh; Quyền review; các ca P/G đạt. |
 | W2-P • Thế Phong | 25–27/10: tự động hóa shared-dir; tạo lại fixture giữa hai trạng thái, phân biệt sticky với quyền ghi nội dung. | Cần W2-Q; thống nhất reset và ca D với Vương; gửi tình huống hoàn chỉnh cho Khanh. | demos/shared-dir/run.sh; Vương review; các ca D đạt, không chạm dữ liệu ngoài demo. |
-| W2-W • Đại Vương | 24–28/10: viết run_all.sh, thu log; kiểm tra denial đúng nguyên nhân. 28–29/10 chạy README trên VM thứ hai cùng Khanh; kiểm tra reset lặp và các điều kiện lỗi. | Nhận W2-Q/V/P. Gửi bug có lệnh tái hiện; chỉ đóng bug sau chạy lại. | tests/automated/run_all.sh, results/summary/week-2.md; Việt/Phong review; log theo SHA. |
+| W2-W • Đại Vương | 24–28/10: viết run_all.sh, thu log; kiểm tra denial đúng nguyên nhân. 28–29/10 đối chiếu nguồn sau tích hợp, bàn giao số liệu cho Khanh; kiểm tra reset lặp và các điều kiện lỗi. | Nhận W2-Q/V/P. Gửi bug có lệnh tái hiện; chỉ đóng bug sau chạy lại. | tests/automated/run_all.sh, results/summary/week-2.md; Việt/Phong review; log theo SHA. |
 | W2-K • Thế Khanh | 24–27/10: báo cáo và 6–7 slide nháp; 28–30/10 thử làm theo README, cập nhật kịch bản 9 phút và câu hỏi. | Nhận số liệu W2-W, kỹ thuật W2-V/P và luồng chạy W2-Q. | docs/report/, docs/slides/, docs/demo-script.md, docs/qa.md; Việt/Phong kiểm tra. |
 
 ## TUẦN 3 | 31/10–06/11/2026
@@ -52,7 +60,7 @@ Một PR có thể đóng nhiều mã việc nếu cùng phạm vi, nhưng khôn
 
 ## Điều kiện nghiệm thu cuối
 - Các ca P01–P04, G01–G03, D01–D04 đạt, người thực hiện là user thường.
-- Có setup/reset an toàn và chạy lặp, log gắn commit, VM thứ hai chạy được theo README.
+- Có setup/reset an toàn và chạy lặp, log gắn commit, README khớp nguồn đã nghiệm thu trên một VM.
 - 3 lần tổng duyệt ≤10 phút, mục tiêu 9 phút; có video và VM dự phòng.
 - Báo cáo/slide khớp code và bằng chứng, cả nhóm trả lời được câu hỏi nền tảng.
 
