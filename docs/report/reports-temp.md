@@ -58,16 +58,13 @@
 ---
 
 ## 5. Kết quả thực nghiệm
-- **Môi trường chạy thực tế:** Máy ảo Ubuntu 24.04.4 LTS (kernel 7.0.0-38-generic), chạy trên nền VirtualBox với hệ thống tệp ext4 (thuộc tính `protected_regular=2`).
+- **Môi trường chạy thực tế:** Máy ảo Ubuntu 24.04.4 LTS (kernel `7.0.0-38-generic`), chạy trên nền VirtualBox với hệ thống tệp ext4 (thuộc tính `protected_regular=2`).
 - **Kết quả Tuần 1 (Kiểm thử thủ công ngày 21/10):** Hoàn tất 11/11 ca kiểm thử, kết quả đạt **11 PASS, 0 FAIL, 0 NOT_RUN** (người chạy: Đại Vương; ghim bằng chứng tại commit `2eceba3`).
 - **Kết quả Tuần 2 (Tự động hóa ngày 28/10):** Vương đã kiểm chứng thành công kịch bản tổng trên VM của mình:
   - **Nguồn đối chiếu:** Chạy scenario trên nguồn tích hợp `9bf3724`; nhánh main `3f7b877` đã được đối chiếu (không phải chạy lại VM).
   - **Số liệu:** Đạt **11/11 PASS**, ghi nhận **29 kết quả qua bốn lượt launcher: 4 private + 3 group-share + 11 all-r01 + 11 all-r02; trong đó có hai lượt all**.
   - **Trạng thái & Giới hạn:** Reset 2 lần thành công, baseline sau reset giống nhau; verify đầu/cuối đạt. Chỉ kiểm chứng trên 1 VM (VM thứ hai không còn là điều kiện chốt).
   - **Bằng chứng truy vết:** Lưu tại `results/summary/week-2.md`, `results/raw/dai-vuong/20261028-integrated-launcher-verification-r01/assessment.md`, `verified-results.json` và `result.csv`.
-  - - **Số liệu:** Đạt **11/11 PASS**. Ghi nhận **29 kết quả qua bốn lượt launcher: 4 private + 3 group-share + 11 all-r01 + 11 all-r02; trong đó có hai lượt all**.
-  - **Trạng thái:** Reset 2 lần thành công, baseline sau reset giống nhau; verify đầu/cuối đạt.
-  - **Giới hạn:** Chỉ mới kiểm chứng trên 1 VM (nhóm đã thống nhất loại bỏ yêu cầu chạy VM thứ hai).
 
 ---
 
