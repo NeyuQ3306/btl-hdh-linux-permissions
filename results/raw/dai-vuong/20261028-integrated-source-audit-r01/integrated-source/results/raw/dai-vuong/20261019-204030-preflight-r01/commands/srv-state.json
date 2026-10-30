@@ -1,0 +1,14 @@
+{
+  "label": "srv-state",
+  "time": "2026-10-19T13:40:30.330747+00:00",
+  "argv": [
+    "stat",
+    "-c",
+    "%u:%g:%a %n",
+    "/srv"
+  ],
+  "cwd": "/home/vuong/btl-hdh-cgroups-v2",
+  "exit_code": 0,
+  "stdout": "0:0:755 /srv\n",
+  "stderr": ""
+}

@@ -1,0 +1,5 @@
+PR20=d938e82b15cfe7d5c1f9540bf88786efb649fe69
+PR21=05127aa05a11112d49a1611579036af27d4831b6
+mode=resume
+virt=oracle
+source_kind=verified partial export; local packaging commit is not a PR head

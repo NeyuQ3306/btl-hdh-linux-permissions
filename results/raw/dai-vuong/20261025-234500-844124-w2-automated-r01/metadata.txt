@@ -1,0 +1,156 @@
+{
+  "kind": "w2-independent-evidence-aggregation",
+  "argv": [
+    "/home/vuong/btl-hdh-cgroups-v2/tests/automated/run_all.py",
+    "--evidence",
+    "/home/vuong/w2-preapprove-oc7Rstkk.tar.gz"
+  ],
+  "time": "2026-10-25T23:45:00.844749+07:00",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "88d378f24c4ae7f331e9d8c852bfc4520c69a553\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "exit_code": 0,
+      "stdout": " M results/summary/week-1.md\n M tests/automated/README.md\n M tests/manual/HANDOFF.md\n?? AGENTS.md\n?? results/raw/dai-vuong/20261025-234218-074555-w2-automated-r01/\n?? results/raw/dai-vuong/20261025-234500-609732-w2-automated-r01/\n?? results/raw/dai-vuong/20261025-main-integration-audit-r01/\n?? results/raw/dai-vuong/20261025-pr20-d03-fix-recheck-r01/\n?? results/raw/dai-vuong/20261025-pr20-pr21-fix-recheck-r01/\n?? results/raw/dai-vuong/20261025-pr20-review-r01/\n?? results/raw/dai-vuong/20261025-pr21-review-r01/\n?? results/raw/dai-vuong/20261025-vm-preapprove-attempt-r01/\n?? results/raw/dai-vuong/20261025-vm-preapprove-attempt-r02/\n?? results/raw/dai-vuong/20261025-vm-preapprove-attempt-r03/\n?? tests/automated/MATRIX.md\n?? tests/automated/evidence.py\n?? tests/automated/matrix.json\n?? tests/automated/run_all.py\n?? tests/automated/run_all.sh\n?? tests/automated/test_evidence.py\n?? tests/manual/w2-preapprove-vm/\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "uname",
+        "-sr"
+      ],
+      "exit_code": 0,
+      "stdout": "Linux 7.0.0-38-generic\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "id"
+      ],
+      "exit_code": 0,
+      "stdout": "uid=1000(vuong) gid=1000(vuong) groups=1000(vuong),65534(nogroup)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemd-detect-virt"
+      ],
+      "exit_code": 0,
+      "stdout": "oracle\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "findmnt",
+        "-T",
+        "/srv"
+      ],
+      "exit_code": 0,
+      "stdout": "TARGET SOURCE    FSTYPE OPTIONS\n/      /dev/sda2 ext4   ro,nosuid,nodev,relatime\n",
+      "stderr": ""
+    }
+  ],
+  "helper_hashes": {
+    "test_evidence.py": "06555336b2da8e3392500efe9093cb468d82227382e920d26a3bc5108d206b17",
+    "run_all.py": "fc4ad351af3d1ba40d42e2f23717f5232a32c498b55200a7efd4b7353200cbcf",
+    "matrix.json": "4cd431d1cbd7a4f79908b80431a036a3e360424af2becb1b874580d29d540777",
+    "MATRIX.md": "4f8cb8084f4881efc5bfa6071532487c6e9f84d2bc5dad1bd1aea4e6f5c10079",
+    "evidence.py": "74417b9c74c183a7d127243b372a0907c532df0238d806efef8eebae349b4378",
+    "run_all.sh": "f2cc70604ead5352cb72eadebd923f8abd04a4da0067b1903510ab12493c4732",
+    "README.md": "3ceb1b645ae25cec5bba6c22b47b43e9c1c970fe24a06d93a7ceb14cedf59465"
+  },
+  "missing_inputs": [
+    "P/G CLI and per-case state/errno adapter not yet handed off in this checkout"
+  ],
+  "input_archive_sha256": "64b7d4c58b3d66892c9401977e2826ee384931d393fc11c6656488c398d37747",
+  "original_source_provenance": [
+    {
+      "path": "scripts/setup.sh",
+      "commit": "05127aa05a11112d49a1611579036af27d4831b6",
+      "git_blob": "3250b4cc7127e1648deb8493f97075459b0badb5",
+      "sha256": "9084f3fa28fcfd4dc782348b369f8eb388f05f6c14a5d0cf8de28f977be5be8a"
+    },
+    {
+      "path": "scripts/verify.sh",
+      "commit": "05127aa05a11112d49a1611579036af27d4831b6",
+      "git_blob": "ddc42a42393cd198192152c62fce9034129806bd",
+      "sha256": "5d00a26fee4c67b18eb0befc55d00e02a81b1d86dc949421b8f7c9b492708b84"
+    },
+    {
+      "path": "scripts/reset.sh",
+      "commit": "05127aa05a11112d49a1611579036af27d4831b6",
+      "git_blob": "3b2ed3914e3ca3f085dafd8af2ab9d67452175e0",
+      "sha256": "1a0bc2ae8407354b5b02a2933933e18ab371aa1efcf97ac18a591d5516e1e687"
+    },
+    {
+      "path": "scripts/run_demo.sh",
+      "commit": "05127aa05a11112d49a1611579036af27d4831b6",
+      "git_blob": "296b4a681e1b9b6cdb2605d972b7b5c4eb8c1c95",
+      "sha256": "079d4a3985bd0a2e421b422b9b8777ae5c5f0772640a473a169ab92c65e9c82d"
+    },
+    {
+      "path": "scripts/common/actor.sh",
+      "commit": "05127aa05a11112d49a1611579036af27d4831b6",
+      "git_blob": "697676a2a7653e2ce080a9bf389966d6d645c6a9",
+      "sha256": "7904f57eba44e48e6f046eb45c4393c6a85a1e66171a8cf7ef991d7c762f9998"
+    },
+    {
+      "path": "scripts/common/environment.py",
+      "commit": "05127aa05a11112d49a1611579036af27d4831b6",
+      "git_blob": "da916a1ec723c257e7e1ddac39969174e18518c8",
+      "sha256": "8dda666e83f5e7cc9a5fb4ad7f75d0265f71539007280b0c1ddf69e5c7ac7839"
+    },
+    {
+      "path": "scripts/common/week1-setup.md",
+      "commit": "05127aa05a11112d49a1611579036af27d4831b6",
+      "git_blob": "86f4a85d374dff6f8c1d62cb2fd715dc230e5564",
+      "sha256": "515ff4aa32e39505e2b149c1ddf08c82ccf1cfdc36c0e4deba2154d1f5abea16"
+    },
+    {
+      "path": "demos/shared-dir/run.sh",
+      "commit": "d938e82b15cfe7d5c1f9540bf88786efb649fe69",
+      "git_blob": "152920390a794b85f521cc1048897ebd54057a82",
+      "sha256": "173e4bf7597c9c2956c9045d52f25f4abc44076ccbc576aff51f79ce855a83be"
+    },
+    {
+      "path": "demos/shared-dir/scenario.py",
+      "commit": "d938e82b15cfe7d5c1f9540bf88786efb649fe69",
+      "git_blob": "6020b91807bf0d329fc6dc05900c45ed764d5070",
+      "sha256": "2aa73233935e5fd1a2ec278255428b4af5a9b516235bd99229902de0ef5af6a3"
+    }
+  ],
+  "validated_runs": [
+    "source/results/raw/the-phong/20261025-232747-914678-shared-dir-auto-r01",
+    "source/results/raw/the-phong/20261025-232748-630373-shared-dir-auto-r01",
+    "source/results/raw/the-phong/20261025-232753-321599-shared-dir-auto-r01"
+  ],
+  "diagnostics": [
+    {
+      "kind": "missing-input",
+      "cases": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "G01",
+        "G02",
+        "G03"
+      ],
+      "message": "NOT_RUN has blank actual/exit_code/evidence_path; see metadata for dependencies"
+    }
+  ],
+  "complete": false
+}

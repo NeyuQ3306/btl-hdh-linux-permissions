@@ -1,0 +1,47 @@
+{
+  "recorded_at": "2026-10-27T20:10:45.904474+07:00",
+  "scenario": "private",
+  "kind": "W2-V automated VM execution",
+  "coordinator_uid": 1000,
+  "source_sha256": {
+    "demos/private/scenario.py": "0700e2deb29ab03575b5cd1eda1dca18f8bdadc8b317664fc0cbd49e3183091a",
+    "demos/private/run.sh": "c75725e65e41b829fc4139694546803b9dbfeedb912fcaea2dfd207b5a82c6a1",
+    "demos/group-share/run.sh": "fc39f6611e82696a085f24567d1947526ec75c0df909fca7884a4ff07f7b33c8",
+    "scripts/common/environment.py": "8dda666e83f5e7cc9a5fb4ad7f75d0265f71539007280b0c1ddf69e5c7ac7839"
+  },
+  "git_sha": {
+    "exit_code": 0,
+    "stdout": "88d378f24c4ae7f331e9d8c852bfc4520c69a553\n",
+    "stderr": ""
+  },
+  "git_status": {
+    "exit_code": 0,
+    "stdout": " M ../../../../summary/week-1.md\n M ../../../../../tests/automated/README.md\n M ../../../../../tests/manual/HANDOFF.md\n?? ../../../../../AGENTS.md\n?? ../../20261025-234218-074555-w2-automated-r01/\n?? ../../20261025-234500-609732-w2-automated-r01/\n?? ../../20261025-234500-844124-w2-automated-r01/\n?? ../../20261025-234500-990270-w2-automated-r01/\n?? ../../20261025-main-integration-audit-r01/\n?? ../../20261025-pr20-d03-fix-recheck-r01/\n?? ../../20261025-pr20-pr21-fix-recheck-r01/\n?? ../../20261025-pr20-review-r01/\n?? ../../20261025-pr21-review-r01/\n?? ../../20261025-vm-preapprove-attempt-r01/\n?? ../../20261025-vm-preapprove-attempt-r02/\n?? ../../20261025-vm-preapprove-attempt-r03/\n?? ../../20261027-200936-966502-w2-automated-r01/\n?? ../../20261027-201043-789551-w2-automated-r01/\n?? ../\n?? ../../../../../tests/automated/MATRIX.md\n?? ../../../../../tests/automated/VALIDATION.md\n?? ../../../../../tests/automated/evidence.py\n?? ../../../../../tests/automated/matrix.json\n?? ../../../../../tests/automated/pg_capture.py\n?? ../../../../../tests/automated/pg_evidence.py\n?? ../../../../../tests/automated/pg_execution.py\n?? ../../../../../tests/automated/run_all.py\n?? ../../../../../tests/automated/run_all.sh\n?? ../../../../../tests/automated/test_evidence.py\n?? ../../../../../tests/automated/test_pg_evidence.py\n?? ../../../../../tests/manual/w2-preapprove-vm/\n",
+    "stderr": ""
+  },
+  "kernel": {
+    "exit_code": 0,
+    "stdout": "Linux ubuntu-cgroups 7.0.0-38-generic #38~24.04.4-Ubuntu SMP PREEMPT_DYNAMIC Mon Sep 14 16:37:11 UTC 2 x86_64 x86_64 x86_64 GNU/Linux\n",
+    "stderr": ""
+  },
+  "os": {
+    "exit_code": 0,
+    "stdout": "PRETTY_NAME=\"Ubuntu 24.04.4 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.4 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+    "stderr": ""
+  },
+  "virtualization": {
+    "exit_code": 0,
+    "stdout": "oracle\n",
+    "stderr": ""
+  },
+  "filesystem": {
+    "exit_code": 0,
+    "stdout": "TARGET SOURCE    FSTYPE OPTIONS\n/      /dev/sda2 ext4   rw,relatime\n",
+    "stderr": ""
+  },
+  "coordinator": {
+    "exit_code": 0,
+    "stdout": "uid=1000(vuong) gid=1000(vuong) groups=1000(vuong),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),114(lpadmin)\n",
+    "stderr": ""
+  }
+}

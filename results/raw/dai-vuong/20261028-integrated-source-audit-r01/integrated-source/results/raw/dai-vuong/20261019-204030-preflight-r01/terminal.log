@@ -1,0 +1,170 @@
+
+[time]
+$ date -Is
+stdout:
+2026-10-19T20:40:30+07:00
+
+stderr:
+
+exit_code=0
+
+[head]
+$ git rev-parse HEAD
+stdout:
+4d916432bc58f948e1053be40fbcf0246cee3ebd
+
+stderr:
+
+exit_code=0
+
+[branch]
+$ git branch --show-current
+stdout:
+test/vuong-w1-cases
+
+stderr:
+
+exit_code=0
+
+[dirty]
+$ git status --short
+stdout:
+ M docs/evidence-format.md
+ M tests/manual/acceptance.md
+?? results/raw/dai-vuong/
+?? results/summary/week-1.md
+?? tests/manual/W1-PREPARATION.md
+?? tests/manual/evidence.py
+?? tests/manual/fixtures.py
+?? tests/manual/templates/
+?? tests/manual/test_helpers.py
+
+stderr:
+
+exit_code=0
+
+[os]
+$ cat /etc/os-release
+stdout:
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.4 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+
+stderr:
+
+exit_code=0
+
+[kernel]
+$ uname -sr
+stdout:
+Linux 7.0.0-38-generic
+
+stderr:
+
+exit_code=0
+
+[filesystem]
+$ findmnt -T /srv -o TARGET,SOURCE,FSTYPE,OPTIONS
+stdout:
+TARGET SOURCE    FSTYPE OPTIONS
+/      /dev/sda2 ext4   rw,relatime
+
+stderr:
+
+exit_code=0
+
+[vm]
+$ systemd-detect-virt
+stdout:
+oracle
+
+stderr:
+
+exit_code=0
+
+[operator]
+$ id
+stdout:
+uid=1000(vuong) gid=1000(vuong) groups=1000(vuong),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),114(lpadmin)
+
+stderr:
+
+exit_code=0
+
+[sudo-policy]
+$ sudo -n -l
+stdout:
+
+stderr:
+sudo: a password is required
+
+exit_code=1
+
+[sudo-access]
+$ sudo -n true
+stdout:
+
+stderr:
+sudo: a password is required
+
+exit_code=1
+
+[srv-state]
+$ stat -c '%u:%g:%a %n' /srv
+stdout:
+0:0:755 /srv
+
+stderr:
+
+exit_code=0
+
+[sandbox-state]
+$ stat -c '%u:%g:%a %n' /srv/hdh-permissions-demo
+stdout:
+
+stderr:
+stat: cannot statx '/srv/hdh-permissions-demo': No such file or directory
+
+exit_code=1
+
+[team]
+$ getent group hdperm_team
+stdout:
+
+stderr:
+
+exit_code=2
+
+[alice]
+$ getent passwd hdperm_alice
+stdout:
+
+stderr:
+
+exit_code=2
+
+[bob]
+$ getent passwd hdperm_bob
+stdout:
+
+stderr:
+
+exit_code=2
+
+[outside]
+$ getent passwd hdperm_outside
+stdout:
+
+stderr:
+
+exit_code=2

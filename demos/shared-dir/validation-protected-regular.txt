@@ -1,0 +1,8 @@
+2026-10-25T23:14:28+07:00
+Validation scope: protected_regular fix only; not a new VM execution.
+Host fs.protected_regular=0
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.006s
+
+OK

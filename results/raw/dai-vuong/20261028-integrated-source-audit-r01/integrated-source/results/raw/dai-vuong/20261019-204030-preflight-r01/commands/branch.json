@@ -1,0 +1,13 @@
+{
+  "label": "branch",
+  "time": "2026-10-19T13:40:30.247794+00:00",
+  "argv": [
+    "git",
+    "branch",
+    "--show-current"
+  ],
+  "cwd": "/home/vuong/btl-hdh-cgroups-v2",
+  "exit_code": 0,
+  "stdout": "test/vuong-w1-cases\n",
+  "stderr": ""
+}

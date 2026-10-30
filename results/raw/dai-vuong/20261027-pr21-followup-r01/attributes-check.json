@@ -1,0 +1,5 @@
+{
+  "kind": "isolated packaging check, no VM execution",
+  "csv_crlf_preserved_in_index": true,
+  "attributes": "results/raw/check/result.csv: text: unset\nresults/raw/check/result.csv: eol: unset\nscripts/check.sh: text: set\nscripts/check.sh: eol: lf\n"
+}

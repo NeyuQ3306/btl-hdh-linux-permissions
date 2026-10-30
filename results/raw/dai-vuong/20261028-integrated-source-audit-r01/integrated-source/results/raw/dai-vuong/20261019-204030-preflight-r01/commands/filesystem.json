@@ -1,0 +1,15 @@
+{
+  "label": "filesystem",
+  "time": "2026-10-19T13:40:30.273723+00:00",
+  "argv": [
+    "findmnt",
+    "-T",
+    "/srv",
+    "-o",
+    "TARGET,SOURCE,FSTYPE,OPTIONS"
+  ],
+  "cwd": "/home/vuong/btl-hdh-cgroups-v2",
+  "exit_code": 0,
+  "stdout": "TARGET SOURCE    FSTYPE OPTIONS\n/      /dev/sda2 ext4   rw,relatime\n",
+  "stderr": ""
+}

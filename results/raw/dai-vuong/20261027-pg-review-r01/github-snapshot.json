@@ -1,0 +1,445 @@
+{
+  "pr": {
+    "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/22",
+    "number": 22,
+    "state": "open",
+    "merged": false,
+    "head_sha": "93c086542e4dbf161b3ce0374dabd395a41d7482",
+    "base_sha": "2d7e2c712c849834433c4558e4457a0f80a7b96a",
+    "title": "feat: Viet W2 - automate private and group-share demos",
+    "body": "Hoàn thiện phần tuần 2 của Văn Việt:\n- Tự động chạy private P01–P04 và group-share G01–G03.\n- Bổ sung kiểm thử, tài liệu bàn giao và 6 lượt bằng chứng VM.\n\nKiểm chứng:\n- 19 kiểm thử trên VM: OK.\n- Chạy độc lập, chạy lại và qua launcher: tổng 21 kết quả PASS.\n- Đã đối chiếu CSV với log, trạng thái và 54 checksum.\n\nPhụ thuộc PR #21. Thử nghiệm trên HEAD b8a37a6 cộng mã W2-V; metadata và snapshot nguồn được lưu trong bằng chứng.\nChưa xác nhận launcher all và bộ nghiệm thu 11 ca toàn nhóm.\n\nNhờ Minh Quyền review khóa, catalog và tích hợp trước khi merge.\n",
+    "updated_at": "2026-10-27T09:03:54Z"
+  },
+  "comments": [
+    {
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/22#pullrequestreview-5648906664",
+      "body": "Review Quyền tại b277c5f: có một lỗi P2 về tính toàn vẹn bằng chứng cần sửa trước merge.\n\nCả 6 result.csv trong 6 thư mục results/raw/van-viet/20261026-*-auto-r01 không khớp SHA256SUMS trên GitHub. Đã lấy bytes qua Contents API base64 và đối chiếu Git blob: private df132f40a18764b7a74ca5e195e03127a909015b; group 311b937d0031d511881927bc18d730d8c4037640. Các blob có LF, không có CRLF. Private hash thực 039f23fc1ec54eb6fd711ecf53f8fd6bf61eedbcf703584b96acde3794ba3c8e, kê 973b9e3ab7e0c5fad5b4f152cf78baba8da3ae2ebfe92ffa1da8be585f781c58. Group thực 78ee53940809a2ba6c2dd84ce8281a962efaa4d02cab839f00719cdc7333dbe1, kê 62b5cfeb6ac57a5dbe9c72becffca56ecf12850b9c6ce4f9a584e2bc3d01c227. Đổi LF thành CRLF trên bản kiểm tra cho đúng hash đã kê: nguyên nhân phù hợp với newline normalization khi commit. 48/54 mục khớp; 6 mục CSV không khớp.\n\nĐề nghị khôi phục CSV từ gói VM gốc đúng CRLF, giữ SHA256SUMS lịch sử; bảo vệ raw evidence khỏi chuẩn hóa newline theo .gitattributes (phối hợp Quyền nếu sửa file chung). Xác minh lại trên bytes trong Git/checkout mới đủ 54/54, không chỉ working tree. Không cần chạy lại VM chỉ để sửa đóng gói.\n\nPhần đã kiểm: đọc engine/wrappers/tests và bàn giao; khóa shared EX nonblocking tương thích reset/launcher Q, không reset lồng; fixture cuối nằm trong catalog Q; identity trong cùng tiến trình syscall, kiểm tra errno EACCES và trạng thái. 21 dòng CSV khớp result events; snapshot nguồn và source hashes khớp code bàn giao/Q. 8 test capture/file guard chạy đạt ở host review, 11 test UID/GID SKIP vì namespace không map đủ; không gọi 19 test PASS trên host. Chưa chạy VM mới hoặc nghiệm thu launcher all/11 ca tích hợp. Nhận định 19 tests trên VM và launcher cấp ngoài trong bàn giao dựa ảnh không có log riêng trong PR, giữ rõ giới hạn này.\n\nChưa phát hiện điểm chặn code mới trong phạm vi đã đọc; REQUEST_CHANGES dành cho bytes bằng chứng, không thay kết quả lịch sử thành FAIL của scenario.",
+      "created_at": "2026-10-26T07:56:44Z",
+      "review": "CHANGES_REQUESTED"
+    },
+    {
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/22#pullrequestreview-5652122090",
+      "body": "Quyền đã xử lý phần cấu hình chung trên nhánh W2-Q tại 9fbf3f0636ac4bc8d5f984614e78568f09339a01: .gitattributes thêm results/raw/** -text -eol sau các quy tắc chung. Đã thử git add trong repo tạm: CSV CRLF giữ nguyên byte trong index, scripts vẫn text/eol=lf. Quy tắc này ngăn chuẩn hóa cho bằng chứng mới, KHÔNG tự phục hồi 6 CSV đã lưu LF trên PR này. Việt cần lấy bản VM gốc khớp checksum, áp dụng cấu hình từ nhánh Q rồi stage lại đúng 6 CSV và kiểm tra bytes trong Git; không renormalize toàn repo hoặc sửa SHA256SUMS lịch sử. Review Request changes vẫn giữ cho đến khi 54/54 checksum trên commit mới khớp.",
+      "created_at": "2026-10-26T12:43:44Z",
+      "review": "COMMENTED"
+    },
+    {
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/22#pullrequestreview-5664545301",
+      "body": "Review lại Quyền tại 93c086542e4dbf161b3ce0374dabd395a41d7482: lỗi P2 về bytes bằng chứng đã được xử lý.\n\nĐối chiếu b277c5f..93c0865: chỉ thay 6 result.csv và thêm results/raw/van-viet/.gitattributes; mã demo, tests, snapshot nguồn, log và SHA256SUMS không đổi. Đã lấy trực tiếp cả 6 CSV và manifest tại SHA mới qua Contents API base64, giải mã và tính SHA256: 6/6 khớp checksum lịch sử. Private có 5 CRLF/hash 973b9e3ab7e0c5fad5b4f152cf78baba8da3ae2ebfe92ffa1da8be585f781c58; group có 4 CRLF/hash 62b5cfeb6ac57a5dbe9c72becffca56ecf12850b9c6ce4f9a584e2bc3d01c227. Quy tắc 20261026-*-auto-r01/result.csv -text -eol bảo vệ đúng sáu CSV. Kết hợp 48 mục đã xác minh ở review trước và không thay đổi, toàn bộ 54 mục đã khớp; lượt này tính lại 6 mục thay đổi, không tuyên bố chạy lại 54 mục.\n\nAPPROVE phần W2-V và bản sửa đóng gói, thay cho Request changes trước. Giữ kết luận review code/khóa/catalog và giới hạn kiểm thử trước vì mã không đổi; không chạy lại VM trong lượt này. Chưa merge: PR vẫn phụ thuộc #21, cần kiểm thử bản tích hợp, launcher all và nghiệm thu 11 ca theo bàn giao; approval này không phải nghiệm thu toàn bộ tuần 2.",
+      "created_at": "2026-10-27T09:03:54Z",
+      "review": "APPROVED"
+    }
+  ],
+  "compare": {
+    "repository_full_name": "NeyuQ3306/btl-hdh-linux-permissions",
+    "base": "b277c5f4c01ded25890c28719698daacbeb21a4a",
+    "head": "93c086542e4dbf161b3ce0374dabd395a41d7482",
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "too_large": null,
+    "base_commit": {
+      "sha": "b277c5f4c01ded25890c28719698daacbeb21a4a",
+      "url": "https://api.github.com/repos/NeyuQ3306/btl-hdh-linux-permissions/commits/b277c5f4c01ded25890c28719698daacbeb21a4a",
+      "html_url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/commit/b277c5f4c01ded25890c28719698daacbeb21a4a"
+    },
+    "merge_base_commit": {
+      "sha": "b277c5f4c01ded25890c28719698daacbeb21a4a",
+      "url": "https://api.github.com/repos/NeyuQ3306/btl-hdh-linux-permissions/commits/b277c5f4c01ded25890c28719698daacbeb21a4a",
+      "html_url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/commit/b277c5f4c01ded25890c28719698daacbeb21a4a"
+    },
+    "files": [
+      {
+        "filename": "results/raw/van-viet/.gitattributes",
+        "status": "added",
+        "additions": 2,
+        "deletions": 0,
+        "changes": 2,
+        "previous_filename": null
+      },
+      {
+        "filename": "results/raw/van-viet/20261026-101444-056714-private-auto-r01/result.csv",
+        "status": "modified",
+        "additions": 5,
+        "deletions": 5,
+        "changes": 10,
+        "previous_filename": null
+      },
+      {
+        "filename": "results/raw/van-viet/20261026-101649-209921-private-auto-r01/result.csv",
+        "status": "modified",
+        "additions": 5,
+        "deletions": 5,
+        "changes": 10,
+        "previous_filename": null
+      },
+      {
+        "filename": "results/raw/van-viet/20261026-101717-822826-group-share-auto-r01/result.csv",
+        "status": "modified",
+        "additions": 4,
+        "deletions": 4,
+        "changes": 8,
+        "previous_filename": null
+      },
+      {
+        "filename": "results/raw/van-viet/20261026-101937-358993-group-share-auto-r01/result.csv",
+        "status": "modified",
+        "additions": 4,
+        "deletions": 4,
+        "changes": 8,
+        "previous_filename": null
+      },
+      {
+        "filename": "results/raw/van-viet/20261026-102125-596043-private-auto-r01/result.csv",
+        "status": "modified",
+        "additions": 5,
+        "deletions": 5,
+        "changes": 10,
+        "previous_filename": null
+      },
+      {
+        "filename": "results/raw/van-viet/20261026-102305-424668-group-share-auto-r01/result.csv",
+        "status": "modified",
+        "additions": 4,
+        "deletions": 4,
+        "changes": 8,
+        "previous_filename": null
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "demos/private/scenario.py",
+      "git_blob": "24738b14e05d0f15955d30ef3312f79e6608b079",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/demos/private/scenario.py"
+    },
+    {
+      "path": "demos/private/run.sh",
+      "git_blob": "e02659c3c4b586181531d818dccab251892ee218",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/demos/private/run.sh"
+    },
+    {
+      "path": "demos/group-share/run.sh",
+      "git_blob": "b45ea66adfdd4cd6640573f538a8c2c0ca85d81d",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/demos/group-share/run.sh"
+    },
+    {
+      "path": "demos/private/test_scenario.py",
+      "git_blob": "3df9b54f67decb5f5197cc74a55f5aef8fcd3666",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/demos/private/test_scenario.py"
+    },
+    {
+      "path": "demos/private/W2-HANDOFF.md",
+      "git_blob": "ccbc732ca22849efa755b3ca287f4dc4b2eacefd",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/demos/private/W2-HANDOFF.md"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101444-056714-private-auto-r01/SHA256SUMS",
+      "git_blob": "d96a9d8c2cc7e6f4b6405edc16da16935dfa7871",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101444-056714-private-auto-r01/SHA256SUMS"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101649-209921-private-auto-r01/SHA256SUMS",
+      "git_blob": "8463deb5765c01f9b1a55241c75cf83359f28549",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101649-209921-private-auto-r01/SHA256SUMS"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101717-822826-group-share-auto-r01/SHA256SUMS",
+      "git_blob": "0124599a813469120ecca7c15e6776e703d3d8de",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101717-822826-group-share-auto-r01/SHA256SUMS"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101937-358993-group-share-auto-r01/SHA256SUMS",
+      "git_blob": "9bcc62d2ebab26b28b3ab33e8754fcbff7655f58",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101937-358993-group-share-auto-r01/SHA256SUMS"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-102125-596043-private-auto-r01/SHA256SUMS",
+      "git_blob": "ef9691d847cd6f9fb7cbf5c97773a58cf18c7441",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-102125-596043-private-auto-r01/SHA256SUMS"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-102305-424668-group-share-auto-r01/SHA256SUMS",
+      "git_blob": "024902d3c5d39f160f499df4b6a4aeaf1dd88b1a",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-102305-424668-group-share-auto-r01/SHA256SUMS"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101444-056714-private-auto-r01/metadata.txt",
+      "git_blob": "7a53e421ed731548568d0877cc8d2d0446f805d7",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101444-056714-private-auto-r01/metadata.txt"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101444-056714-private-auto-r01/notes.md",
+      "git_blob": "883ac42c59a563cce60f7d4c4ca4452a7d7735f5",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101444-056714-private-auto-r01/notes.md"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101444-056714-private-auto-r01/result.csv",
+      "git_blob": "038528027e52b2a96492a3043fac2789b1af17a6",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101444-056714-private-auto-r01/result.csv"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101444-056714-private-auto-r01/states.txt",
+      "git_blob": "abb309833c2dec6c5159109bfaf7a7a0eef9a740",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101444-056714-private-auto-r01/states.txt"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101444-056714-private-auto-r01/terminal.log",
+      "git_blob": "1a2309d82a29c74274f373b42c624ae9c4a11583",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101444-056714-private-auto-r01/terminal.log"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101444-056714-private-auto-r01/execution-source/demos/group-share/run.sh",
+      "git_blob": "b45ea66adfdd4cd6640573f538a8c2c0ca85d81d",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101444-056714-private-auto-r01/execution-source/demos/group-share/run.sh"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101444-056714-private-auto-r01/execution-source/demos/private/run.sh",
+      "git_blob": "e02659c3c4b586181531d818dccab251892ee218",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101444-056714-private-auto-r01/execution-source/demos/private/run.sh"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101444-056714-private-auto-r01/execution-source/demos/private/scenario.py",
+      "git_blob": "24738b14e05d0f15955d30ef3312f79e6608b079",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101444-056714-private-auto-r01/execution-source/demos/private/scenario.py"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101444-056714-private-auto-r01/execution-source/scripts/common/environment.py",
+      "git_blob": "da916a1ec723c257e7e1ddac39969174e18518c8",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101444-056714-private-auto-r01/execution-source/scripts/common/environment.py"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101649-209921-private-auto-r01/metadata.txt",
+      "git_blob": "dc3d160621ec8efe415e063108bb8074ae337e88",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101649-209921-private-auto-r01/metadata.txt"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101649-209921-private-auto-r01/notes.md",
+      "git_blob": "883ac42c59a563cce60f7d4c4ca4452a7d7735f5",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101649-209921-private-auto-r01/notes.md"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101649-209921-private-auto-r01/result.csv",
+      "git_blob": "038528027e52b2a96492a3043fac2789b1af17a6",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101649-209921-private-auto-r01/result.csv"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101649-209921-private-auto-r01/states.txt",
+      "git_blob": "abb309833c2dec6c5159109bfaf7a7a0eef9a740",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101649-209921-private-auto-r01/states.txt"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101649-209921-private-auto-r01/terminal.log",
+      "git_blob": "1a2309d82a29c74274f373b42c624ae9c4a11583",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101649-209921-private-auto-r01/terminal.log"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101649-209921-private-auto-r01/execution-source/demos/group-share/run.sh",
+      "git_blob": "b45ea66adfdd4cd6640573f538a8c2c0ca85d81d",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101649-209921-private-auto-r01/execution-source/demos/group-share/run.sh"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101649-209921-private-auto-r01/execution-source/demos/private/run.sh",
+      "git_blob": "e02659c3c4b586181531d818dccab251892ee218",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101649-209921-private-auto-r01/execution-source/demos/private/run.sh"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101649-209921-private-auto-r01/execution-source/demos/private/scenario.py",
+      "git_blob": "24738b14e05d0f15955d30ef3312f79e6608b079",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101649-209921-private-auto-r01/execution-source/demos/private/scenario.py"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101649-209921-private-auto-r01/execution-source/scripts/common/environment.py",
+      "git_blob": "da916a1ec723c257e7e1ddac39969174e18518c8",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101649-209921-private-auto-r01/execution-source/scripts/common/environment.py"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101717-822826-group-share-auto-r01/metadata.txt",
+      "git_blob": "4d9b91e8c088cc3cc6667eebf098d402a03a972e",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101717-822826-group-share-auto-r01/metadata.txt"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101717-822826-group-share-auto-r01/notes.md",
+      "git_blob": "883ac42c59a563cce60f7d4c4ca4452a7d7735f5",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101717-822826-group-share-auto-r01/notes.md"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101717-822826-group-share-auto-r01/result.csv",
+      "git_blob": "3fade5cf7362b36e4f7e2a7be7c8080116abec19",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101717-822826-group-share-auto-r01/result.csv"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101717-822826-group-share-auto-r01/states.txt",
+      "git_blob": "a74cb124806da37c8508839f1180b3efaeaed54c",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101717-822826-group-share-auto-r01/states.txt"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101717-822826-group-share-auto-r01/terminal.log",
+      "git_blob": "924e6896eafb68c3d2b2d57b1b8871632d4b58fc",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101717-822826-group-share-auto-r01/terminal.log"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101717-822826-group-share-auto-r01/execution-source/demos/group-share/run.sh",
+      "git_blob": "b45ea66adfdd4cd6640573f538a8c2c0ca85d81d",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101717-822826-group-share-auto-r01/execution-source/demos/group-share/run.sh"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101717-822826-group-share-auto-r01/execution-source/demos/private/run.sh",
+      "git_blob": "e02659c3c4b586181531d818dccab251892ee218",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101717-822826-group-share-auto-r01/execution-source/demos/private/run.sh"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101717-822826-group-share-auto-r01/execution-source/demos/private/scenario.py",
+      "git_blob": "24738b14e05d0f15955d30ef3312f79e6608b079",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101717-822826-group-share-auto-r01/execution-source/demos/private/scenario.py"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101717-822826-group-share-auto-r01/execution-source/scripts/common/environment.py",
+      "git_blob": "da916a1ec723c257e7e1ddac39969174e18518c8",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101717-822826-group-share-auto-r01/execution-source/scripts/common/environment.py"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101937-358993-group-share-auto-r01/metadata.txt",
+      "git_blob": "37a1888ed2c813de32d22940f952128c47de6f24",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101937-358993-group-share-auto-r01/metadata.txt"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101937-358993-group-share-auto-r01/notes.md",
+      "git_blob": "883ac42c59a563cce60f7d4c4ca4452a7d7735f5",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101937-358993-group-share-auto-r01/notes.md"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101937-358993-group-share-auto-r01/result.csv",
+      "git_blob": "3fade5cf7362b36e4f7e2a7be7c8080116abec19",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101937-358993-group-share-auto-r01/result.csv"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101937-358993-group-share-auto-r01/states.txt",
+      "git_blob": "a74cb124806da37c8508839f1180b3efaeaed54c",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101937-358993-group-share-auto-r01/states.txt"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101937-358993-group-share-auto-r01/terminal.log",
+      "git_blob": "924e6896eafb68c3d2b2d57b1b8871632d4b58fc",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101937-358993-group-share-auto-r01/terminal.log"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101937-358993-group-share-auto-r01/execution-source/demos/group-share/run.sh",
+      "git_blob": "b45ea66adfdd4cd6640573f538a8c2c0ca85d81d",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101937-358993-group-share-auto-r01/execution-source/demos/group-share/run.sh"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101937-358993-group-share-auto-r01/execution-source/demos/private/run.sh",
+      "git_blob": "e02659c3c4b586181531d818dccab251892ee218",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101937-358993-group-share-auto-r01/execution-source/demos/private/run.sh"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101937-358993-group-share-auto-r01/execution-source/demos/private/scenario.py",
+      "git_blob": "24738b14e05d0f15955d30ef3312f79e6608b079",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101937-358993-group-share-auto-r01/execution-source/demos/private/scenario.py"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-101937-358993-group-share-auto-r01/execution-source/scripts/common/environment.py",
+      "git_blob": "da916a1ec723c257e7e1ddac39969174e18518c8",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-101937-358993-group-share-auto-r01/execution-source/scripts/common/environment.py"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-102125-596043-private-auto-r01/metadata.txt",
+      "git_blob": "e6d7c6b40d38ec5536ac6b88b708790030c6f853",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-102125-596043-private-auto-r01/metadata.txt"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-102125-596043-private-auto-r01/notes.md",
+      "git_blob": "883ac42c59a563cce60f7d4c4ca4452a7d7735f5",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-102125-596043-private-auto-r01/notes.md"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-102125-596043-private-auto-r01/result.csv",
+      "git_blob": "038528027e52b2a96492a3043fac2789b1af17a6",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-102125-596043-private-auto-r01/result.csv"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-102125-596043-private-auto-r01/states.txt",
+      "git_blob": "abb309833c2dec6c5159109bfaf7a7a0eef9a740",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-102125-596043-private-auto-r01/states.txt"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-102125-596043-private-auto-r01/terminal.log",
+      "git_blob": "1a2309d82a29c74274f373b42c624ae9c4a11583",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-102125-596043-private-auto-r01/terminal.log"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-102125-596043-private-auto-r01/execution-source/demos/group-share/run.sh",
+      "git_blob": "b45ea66adfdd4cd6640573f538a8c2c0ca85d81d",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-102125-596043-private-auto-r01/execution-source/demos/group-share/run.sh"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-102125-596043-private-auto-r01/execution-source/demos/private/run.sh",
+      "git_blob": "e02659c3c4b586181531d818dccab251892ee218",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-102125-596043-private-auto-r01/execution-source/demos/private/run.sh"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-102125-596043-private-auto-r01/execution-source/demos/private/scenario.py",
+      "git_blob": "24738b14e05d0f15955d30ef3312f79e6608b079",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-102125-596043-private-auto-r01/execution-source/demos/private/scenario.py"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-102125-596043-private-auto-r01/execution-source/scripts/common/environment.py",
+      "git_blob": "da916a1ec723c257e7e1ddac39969174e18518c8",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-102125-596043-private-auto-r01/execution-source/scripts/common/environment.py"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-102305-424668-group-share-auto-r01/metadata.txt",
+      "git_blob": "6fa1384693bc681dadbc1205ad64c9b0c489d17d",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-102305-424668-group-share-auto-r01/metadata.txt"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-102305-424668-group-share-auto-r01/notes.md",
+      "git_blob": "883ac42c59a563cce60f7d4c4ca4452a7d7735f5",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-102305-424668-group-share-auto-r01/notes.md"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-102305-424668-group-share-auto-r01/result.csv",
+      "git_blob": "3fade5cf7362b36e4f7e2a7be7c8080116abec19",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-102305-424668-group-share-auto-r01/result.csv"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-102305-424668-group-share-auto-r01/states.txt",
+      "git_blob": "bb52d7c151fc183b82937afb1e034ff332c40d23",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-102305-424668-group-share-auto-r01/states.txt"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-102305-424668-group-share-auto-r01/terminal.log",
+      "git_blob": "5fb87d345b6c51a809b4c55ccec4dafe222ecf7c",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-102305-424668-group-share-auto-r01/terminal.log"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-102305-424668-group-share-auto-r01/execution-source/demos/group-share/run.sh",
+      "git_blob": "b45ea66adfdd4cd6640573f538a8c2c0ca85d81d",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-102305-424668-group-share-auto-r01/execution-source/demos/group-share/run.sh"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-102305-424668-group-share-auto-r01/execution-source/demos/private/run.sh",
+      "git_blob": "e02659c3c4b586181531d818dccab251892ee218",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-102305-424668-group-share-auto-r01/execution-source/demos/private/run.sh"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-102305-424668-group-share-auto-r01/execution-source/demos/private/scenario.py",
+      "git_blob": "24738b14e05d0f15955d30ef3312f79e6608b079",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-102305-424668-group-share-auto-r01/execution-source/demos/private/scenario.py"
+    },
+    {
+      "path": "results/raw/van-viet/20261026-102305-424668-group-share-auto-r01/execution-source/scripts/common/environment.py",
+      "git_blob": "da916a1ec723c257e7e1ddac39969174e18518c8",
+      "url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/20261026-102305-424668-group-share-auto-r01/execution-source/scripts/common/environment.py"
+    }
+  ],
+  "attributes": {
+    "content": "CjIwMjYxMDI2LSotYXV0by1yMDEvcmVzdWx0LmNzdiAtdGV4dCAtZW9sCg==\n",
+    "encoding": "base64",
+    "sha": "bf04613ee99ff59ec9d16bc41c253beea308ce01",
+    "display_url": "https://github.com/NeyuQ3306/btl-hdh-linux-permissions/blob/93c086542e4dbf161b3ce0374dabd395a41d7482/results/raw/van-viet/.gitattributes",
+    "display_title": ".gitattributes"
+  }
+}

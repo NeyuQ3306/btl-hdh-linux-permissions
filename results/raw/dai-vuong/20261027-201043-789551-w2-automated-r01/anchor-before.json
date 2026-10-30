@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "sudo",
+    "-n",
+    "--",
+    "python3",
+    "/home/vuong/btl-hdh-cgroups-v2/tests/automated/pg_capture.py"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"accounts\": {\"hdperm_alice\": {\"gid\": 1002, \"groups\": [1001, 1002], \"shell\": \"/usr/sbin/nologin\", \"uid\": 1001}, \"hdperm_bob\": {\"gid\": 1003, \"groups\": [1001, 1003], \"shell\": \"/usr/sbin/nologin\", \"uid\": 1002}, \"hdperm_outside\": {\"gid\": 1004, \"groups\": [1004], \"shell\": \"/usr/sbin/nologin\", \"uid\": 1003}}, \"directories\": {\"base\": {\"device\": 2050, \"gid\": 0, \"inode\": 811736, \"mode\": \"0o755\", \"uid\": 0}, \"private\": {\"device\": 2050, \"gid\": 0, \"inode\": 811738, \"mode\": \"0o755\", \"uid\": 0}, \"project\": {\"device\": 2050, \"gid\": 1001, \"inode\": 811739, \"mode\": \"0o2770\", \"uid\": 0}, \"shared\": {\"device\": 2050, \"gid\": 1001, \"inode\": 811740, \"mode\": \"0o1770\", \"uid\": 0}}, \"manifest\": \"hdh-permissions-demo:manual-v1\\ngroup hdperm_team 1001\\nuser hdperm_alice 1001 1002\\nuser hdperm_bob 1002 1003\\nuser hdperm_outside 1003 1004\\ncomplete\\n\", \"shared_files\": {\".hdperm-manifest\": {\"device\": 2050, \"gid\": 0, \"inode\": 811737, \"mode\": \"0o600\", \"sha256\": \"23a4f659bfdc85a098d68c38593e437585623afd1be1dd81a71b565726d9f6e0\", \"uid\": 0}, \"shared/alice-renamed.txt\": null, \"shared/alice.txt\": {\"device\": 2050, \"gid\": 1002, \"inode\": 811346, \"mode\": \"0o644\", \"sha256\": \"de5ae8dbfe63b43039acabebd4ebfb9d62e8694c495ddb11eea9d6b03f7adf06\", \"uid\": 1001}, \"shared/bob-renamed.txt\": null, \"shared/bob.txt\": null, \"shared/traversal/readme.txt\": {\"device\": 2050, \"gid\": 1002, \"inode\": 811345, \"mode\": \"0o644\", \"sha256\": \"c9fb9b83cd12c294a5dba959d84f71f867b1e15f1b74f42566fb72b822dbf8ed\", \"uid\": 1001}}, \"team\": 1001}\n",
+  "stderr": ""
+}

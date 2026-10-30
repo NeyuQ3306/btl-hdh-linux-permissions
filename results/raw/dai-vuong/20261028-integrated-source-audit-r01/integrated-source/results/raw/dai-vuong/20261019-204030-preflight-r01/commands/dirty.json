@@ -1,0 +1,13 @@
+{
+  "label": "dirty",
+  "time": "2026-10-19T13:40:30.254839+00:00",
+  "argv": [
+    "git",
+    "status",
+    "--short"
+  ],
+  "cwd": "/home/vuong/btl-hdh-cgroups-v2",
+  "exit_code": 0,
+  "stdout": " M docs/evidence-format.md\n M tests/manual/acceptance.md\n?? results/raw/dai-vuong/\n?? results/summary/week-1.md\n?? tests/manual/W1-PREPARATION.md\n?? tests/manual/evidence.py\n?? tests/manual/fixtures.py\n?? tests/manual/templates/\n?? tests/manual/test_helpers.py\n",
+  "stderr": ""
+}

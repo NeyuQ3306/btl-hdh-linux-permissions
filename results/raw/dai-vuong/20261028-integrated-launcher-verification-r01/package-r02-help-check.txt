@@ -1,0 +1,19 @@
+README.md: OK
+capture.py: OK
+evidence.py: OK
+integrated-main-9bf3724.tar.gz: OK
+pg_capture.py: OK
+pg_evidence.py: OK
+run.py: OK
+run.sh: OK
+source-manifest.json: OK
+verify.py: OK
+usage: run.py [-h] --snapshot-confirmed [--history-root HISTORY_ROOT]
+
+Normal-coordinator VM capture; source archive remains unmodified.
+
+options:
+  -h, --help            show this help message and exit
+  --snapshot-confirmed  Confirm a VM snapshot exists before reset/launcher
+                        mutations
+  --history-root HISTORY_ROOT

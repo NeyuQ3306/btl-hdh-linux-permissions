@@ -1,0 +1,13 @@
+{
+  "label": "sudo-policy",
+  "time": "2026-10-19T13:40:30.304886+00:00",
+  "argv": [
+    "sudo",
+    "-n",
+    "-l"
+  ],
+  "cwd": "/home/vuong/btl-hdh-cgroups-v2",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "sudo: a password is required\n"
+}

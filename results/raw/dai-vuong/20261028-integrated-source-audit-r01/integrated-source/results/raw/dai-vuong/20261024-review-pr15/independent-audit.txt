@@ -1,0 +1,7 @@
+PASS: pinned Git blob matches manual.md and extracted fixture-block.sh
+PASS: runner.py matches fixed helper executed in success run
+PASS: 4 result.csv statuses match worker-result.json and terminal.log exit codes
+PASS: snapshots prove existing/repeated/symlink state unchanged
+PASS: new bytes, uid/gid/mode, original fixture preservation
+PASS: SHA256SUMS of both VM runs verified
+PASS: all links in changed W1-W documents resolve
