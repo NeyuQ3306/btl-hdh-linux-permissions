@@ -27,7 +27,7 @@ Vương thực thi ngày 28/10 trên 9bf3724: private 4 PASS, group-share 3 PASS
 Nguồn: results/raw/dai-vuong/20261028-integrated-launcher-verification-r01/; xem assessment.md, verified-results.json và results/summary/week-2.md.
 Đối chiếu cuối phiên: đủ 31/31 scripts/demos blob/mode khớp nguồn VM; tree squash #23 khớp tree đã chuẩn bị. Không gọi đó là thực thi VM mới trên SHA sau merge.
 Fresh setup clone Quyền giữ nguồn và giới hạn riêng tại results/raw/minh-quyen/20261028-131444-498692-fresh-setup-r01/.
-Gói Test.zip Khanh được đối chiếu trong phiên: ba lượt scenario 4+3+4 PASS, checksum/source/state/CSV phù hợp main 3f7b877; chưa nhập gói này vào raw repo, không dùng làm thay thế nghiệm thu launcher/reset của Vương.
+Gói Test.zip Khanh: xem [archive gốc, SHA256 và cách đối chiếu](../../results/raw/minh-quyen/20261030-khanh-test-review-r01/README.md). Kiểm chỉ đọc ghi nhận 23/23 checksum khớp, 11 hàng PASS của ba scenario nhất quán với log/state tại nguồn 3f7b877; đây không phải lượt VM mới của người review và không thay nghiệm thu launcher/reset của Vương.
 
 ## Giới hạn và việc chuyển tuần 3
 - Nghiệm thu một VM Vương; bỏ tiêu chí máy thứ hai không tạo kết quả chạy trên hai máy.
