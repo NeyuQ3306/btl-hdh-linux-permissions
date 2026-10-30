@@ -1,0 +1,163 @@
+{
+  "kind": "W3-Q functional baseline",
+  "commit": "547879598149187f46c1a93efda366c059311418",
+  "recorded_date": "2026-10-30",
+  "note": "Git blob SHA-1 and Git mode, not SHA256; historical VM result source remains 9bf3724.",
+  "files": [
+    {
+      "path": "demos/group-share/README.md",
+      "git_blob": "540df6c4dea36d865b0c7fa4d7d14968e31566aa",
+      "mode": "100644"
+    },
+    {
+      "path": "demos/group-share/W2-HANDOFF.md",
+      "git_blob": "05493b120fa188bbc74ba106e2324e74099dc793",
+      "mode": "100644"
+    },
+    {
+      "path": "demos/group-share/manual.md",
+      "git_blob": "5c2c07d5497a44a200248e226e2beb10a7b38e45",
+      "mode": "100644"
+    },
+    {
+      "path": "demos/group-share/run.sh",
+      "git_blob": "b45ea66adfdd4cd6640573f538a8c2c0ca85d81d",
+      "mode": "100755"
+    },
+    {
+      "path": "demos/private/README.md",
+      "git_blob": "0971a3d019dc9f8e4db03699c62ccdcb98b7c9ec",
+      "mode": "100644"
+    },
+    {
+      "path": "demos/private/W2-HANDOFF.md",
+      "git_blob": "ccbc732ca22849efa755b3ca287f4dc4b2eacefd",
+      "mode": "100644"
+    },
+    {
+      "path": "demos/private/manual.md",
+      "git_blob": "ce47b013e3b68bf9ddb866b050790b85a2bce8bd",
+      "mode": "100644"
+    },
+    {
+      "path": "demos/private/run.sh",
+      "git_blob": "e02659c3c4b586181531d818dccab251892ee218",
+      "mode": "100755"
+    },
+    {
+      "path": "demos/private/scenario.py",
+      "git_blob": "24738b14e05d0f15955d30ef3312f79e6608b079",
+      "mode": "100644"
+    },
+    {
+      "path": "demos/private/test_scenario.py",
+      "git_blob": "3df9b54f67decb5f5197cc74a55f5aef8fcd3666",
+      "mode": "100644"
+    },
+    {
+      "path": "demos/shared-dir/README.md",
+      "git_blob": "6b212bf00e99a2447dee174ad4b5d030dbb0689a",
+      "mode": "100644"
+    },
+    {
+      "path": "demos/shared-dir/W2-HANDOFF.md",
+      "git_blob": "6ad9391d94d1506bb8f155d9d90c947b979e793e",
+      "mode": "100644"
+    },
+    {
+      "path": "demos/shared-dir/manual.md",
+      "git_blob": "78adf34b76e79b09c83eaf7d56cf53f5650ffe21",
+      "mode": "100644"
+    },
+    {
+      "path": "demos/shared-dir/run.sh",
+      "git_blob": "152920390a794b85f521cc1048897ebd54057a82",
+      "mode": "100755"
+    },
+    {
+      "path": "demos/shared-dir/scenario.py",
+      "git_blob": "6020b91807bf0d329fc6dc05900c45ed764d5070",
+      "mode": "100644"
+    },
+    {
+      "path": "demos/shared-dir/test_scenario.py",
+      "git_blob": "b907e70d84e7ffe6b6199e7886be698c09e73e7d",
+      "mode": "100644"
+    },
+    {
+      "path": "demos/shared-dir/validation-protected-regular.txt",
+      "git_blob": "f5866faa0df0104c8bf948a6c590f07ff8f9a70a",
+      "mode": "100644"
+    },
+    {
+      "path": "demos/shared-dir/validation-review-fixes.txt",
+      "git_blob": "7f5ab47ba0d33564cb4cef2a24f398b5a7da4b84",
+      "mode": "100644"
+    },
+    {
+      "path": "demos/shared-dir/validation.txt",
+      "git_blob": "b53c6df4caf77eb2b3fd1db003c7ae1533c9a6b6",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/check.sh",
+      "git_blob": "035146d8fd93047dbb17d315663f546cbc012d81",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/common/README.md",
+      "git_blob": "3152e7ed66accefef709061865de808ed45d837b",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/common/actor.sh",
+      "git_blob": "697676a2a7653e2ce080a9bf389966d6d645c6a9",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/common/environment.py",
+      "git_blob": "da916a1ec723c257e7e1ddac39969174e18518c8",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/common/test_environment.py",
+      "git_blob": "63786ac95fd7ff09aaed3bc7e34a3fc581f4d352",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/common/test_mount_reset.py",
+      "git_blob": "0ab8e876d9b854aebb2024984a5fa09ee11a7a9d",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/common/verify-week1-env.sh",
+      "git_blob": "bb06466891779fd015a9f652b854c83ab7c92c65",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/common/week1-setup.md",
+      "git_blob": "86f4a85d374dff6f8c1d62cb2fd715dc230e5564",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/reset.sh",
+      "git_blob": "3b2ed3914e3ca3f085dafd8af2ab9d67452175e0",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/run_demo.sh",
+      "git_blob": "296b4a681e1b9b6cdb2605d972b7b5c4eb8c1c95",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/setup.sh",
+      "git_blob": "3250b4cc7127e1648deb8493f97075459b0badb5",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/verify.sh",
+      "git_blob": "ddc42a42393cd198192152c62fce9034129806bd",
+      "mode": "100644"
+    }
+  ]
+}
