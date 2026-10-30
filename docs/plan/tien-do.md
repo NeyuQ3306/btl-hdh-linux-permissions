@@ -1,5 +1,17 @@
 # Tiến độ đề tài phân quyền Linux
 
+## Chốt tuần 2 — 30/10/2026
+
+**ĐÃ CHỐT tuần 2 theo yêu cầu trực tiếp của trưởng nhóm Minh Quyền**, sau khi #23 được tích hợp tại `6ee91cf1569e4c248f9b18e2e9d0982b02e6552b`.
+Môi trường, ba scenario, runner/bằng chứng và tài liệu W2 đã vào main qua #20/#21/#22/#23/#24/#25/#26/#27.
+Đối chiếu nguồn cuối giữ nguyên 31/31 blob/mode scripts/demos so với nguồn VM `9bf3724`; đây là đối chiếu nguồn, không phải lượt VM mới.
+Kết quả VM Vương ngày 28/10: 4 private + 3 group-share + 11 all-r01 + 11 all-r02 = 29 kết quả của 11 mã ca; reset hai lượt baseline giống nhau, verify đầu/cuối đạt.
+Phạm vi một VM; tiêu chí VM thứ hai đã bỏ theo quyết định #27, không ghi thành đã kiểm chứng hai máy.
+Tài liệu/slide: Việt approve P/G tại 1c7dd04, Phong approve D/chung tại 2d2089d. Review slide dựa trên PNG; chưa xác minh độc lập PDF/ZIP đồng nhất với ảnh. Hoàn thiện bản xuất, tổng duyệt và gói nộp thuộc tuần 3.
+Xem [biên bản chốt](bien-ban-chot-tuan-2-20261030.md).
+Các trạng thái “chưa chốt/chờ merge” dưới đây là lịch sử theo thời điểm, được thay thế bởi cập nhật này.
+
+
 ## Quyết định phạm vi tuần 2 — 29/10/2026
 
 Trưởng nhóm Minh Quyền thống nhất bỏ tiêu chí VM thứ hai để tập trung hoàn thiện và chốt bài. Vương/Khanh không còn nhiệm vụ chạy VM thứ hai như điều kiện nghiệm thu tuần 2.
