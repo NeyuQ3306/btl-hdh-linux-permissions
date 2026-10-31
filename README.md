@@ -1,5 +1,12 @@
 # Quản lý quyền truy cập và chia sẻ dữ liệu trên Linux
 
+## Bắt đầu tuần 3 — phiên bản nền đã ghim
+
+Nguồn nền chức năng: `547879598149187f46c1a93efda366c059311418`; chỉ sửa lỗi chặn demo qua PR/review.
+Xem [phần Quyền và kế hoạch chốt](docs/plan/w3-quyen-release.md), [hướng dẫn thao tác](docs/demo-operations.md) và [checklist gói nộp](docs/release.md).
+Đây là baseline, bản nộp cuối chờ tài liệu, kiểm bản xuất và ba lượt tổng duyệt; không yêu cầu VM thứ hai.
+
+
 ## Chốt tuần 2 — 30/10/2026
 
 **ĐÃ CHỐT tuần 2 theo yêu cầu trực tiếp của trưởng nhóm Minh Quyền**, sau khi #23 được tích hợp tại `6ee91cf1569e4c248f9b18e2e9d0982b02e6552b`.
