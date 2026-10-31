@@ -21,13 +21,14 @@ Các PR tài liệu có thể tiến hành song song; commit nộp cuối phải
 - #23 được review theo PNG. PDF/ZIP chưa được xác nhận đồng nhất với ảnh; Khanh kiểm bản xuất và Việt/Phong xác nhận nội dung trước phát hành.
 
 ## Việc Quyền còn phải thực hiện trên máy thật
-- [ ] Chuẩn bị checkout nền và chạy kiểm tra ban đầu theo runbook, giữ log.
+- [x] Chuẩn bị checkout nền và chạy readiness ngày 31/10: adopt/verify/all/reset hai lượt đạt theo hồ sơ; chờ Vương review bằng chứng.
+  Hồ sơ: [readiness r01](../../results/raw/minh-quyen/20261031-000743-w3-readiness-r01/README.md).
 - [ ] Tạo snapshot VM và ghi đúng tên/thời điểm/SHA; thử mở bộ lệnh dự phòng.
 - [ ] Chạy phần thao tác trong ba lượt tổng duyệt cùng nhóm; mỗi lượt <=10 phút, mục tiêu 9 phút.
 - [ ] Nhận xác nhận regression của Vương và tài liệu cuối của Khanh/Việt/Phong.
 - [ ] Điền SHA bản nộp cuối, kiểm quyền mở link/video/gói nộp; ghi biên bản cuối ngày 06/11.
 
-Các ô trên chưa được thực hiện bởi trợ lý; không tự đánh dấu đạt. Trợ lý chuẩn bị tài liệu và tích hợp sau review.
+Chỉ mục readiness có bằng chứng người dùng cung cấp; các ô còn trống chưa được xác nhận. Trợ lý không thực thi VM. Trợ lý chuẩn bị tài liệu và tích hợp sau review.
 Sau khi nội dung W3 hoàn thiện, tổng hợp một file ôn chung cho nhóm và ôn vấn đáp theo yêu cầu Quyền.
 
 ## Lịch bàn giao

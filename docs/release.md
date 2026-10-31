@@ -11,7 +11,7 @@ SHA bản nộp cuối: **chưa chốt**. Không dùng baseline làm bằng ch�
 ## Phải hoàn tất trước phát hành
 | Chủ việc | Điều kiện | Trạng thái/bằng chứng cần điền |
 |---|---|---|
-| Quyền | Checkout/SHA nền đúng; môi trường/launcher/reset theo runbook | Chưa chạy readiness W3 |
+| Quyền | Checkout/SHA nền đúng; môi trường/launcher/reset theo runbook | Readiness 31/10 đã có log adopt/verify/all/reset lặp; chờ Vương review |
 | Quyền | Snapshot VM dự phòng, ghi tên/ngày/SHA; log mới lưu ngoài trước restore | Chưa xác nhận |
 | Vương | Đối chiếu mã cuối; regression phần bị ảnh hưởng nếu đổi mã; final.md | Chưa bàn giao W3 |
 | Khanh + Việt/Phong | Báo cáo/slide đúng phiên bản, tài khoản, số liệu và kỹ thuật | Hoàn thiện bản cuối |
@@ -24,3 +24,5 @@ SHA bản nộp cuối: **chưa chốt**. Không dùng baseline làm bằng ch�
 Quyền ghi SHA cuối sau tích hợp tài liệu được review; nếu có thay đổi hành vi, Vương kiểm lại ca ảnh hưởng trước nghiệm thu. Không tự sửa raw hoặc gán PASS cũ cho SHA mới.
 Video/VM để ngoài repo; ghi đường dẫn/link đã kiểm và quyền mở thực tế trong biên bản cuối.
 Sau khi W3 hoàn thiện, tổng hợp file ôn chung và ôn vấn đáp; Q&A được gom dần, chưa đánh dấu cả nhóm đã ôn.
+
+Bằng chứng readiness Quyền: [hồ sơ r01](../results/raw/minh-quyen/20261031-000743-w3-readiness-r01/README.md). Readiness không thay ba lượt tổng duyệt hoặc xác nhận snapshot.
