@@ -128,14 +128,16 @@ Các manual W1 vẫn được giữ để học và truy vết; đọc guard fix
 ## Thành viên và bàn giao
 | Thành viên | Phần phụ trách | Reviewer |
 |---|---|---|
-| Minh Quyền | Môi trường, giao diện chung, tích hợp, kế hoạch | Đại Vương |
+| Minh Quyền | Môi trường, tích hợp, kế hoạch; phụ trách slide và trình bày demo 2–3 | Đại Vương; Việt/Phong rà kỹ thuật slide |
 | Văn Việt | Tệp riêng tư, chia sẻ nhóm, setgid/umask | Minh Quyền |
 | Thế Phong | Quyền thư mục, traversal, sticky bit | Đại Vương |
-| Đại Vương | Kiểm thử, đối chiếu kết quả và bằng chứng | Việt và Phong |
-| Thế Khanh | Báo cáo, slide, kịch bản, Q&A | Việt và Phong |
+| Đại Vương | Kiểm thử, đối chiếu bằng chứng; giới thiệu và trình bày demo 1 | Việt và Phong |
+| Thế Khanh | Chuẩn bị máy, thao tác toàn bộ demo, video và phối hợp kịch bản/Q&A | Việt và Phong |
+
+Cập nhật phân công 11/11/2026: bỏ hạng mục báo cáo DOCX. Quyền làm slide và thống nhất nội dung với Vương; hai người đại diện báo cáo trong 6 phút. Khanh chạy lệnh và giữ output để người trình bày giải thích. [Phân công hiện hành](docs/plan/phan-cong-3-tuan.md).
 
 Quyền bàn giao user/group/path → Việt và Phong làm scenario → Vương kiểm tra →
-Khanh dùng bằng chứng đã xác nhận. Account chỉ tồn tại trên VM đã setup,
+Quyền tổng hợp slide, Khanh chuẩn bị demo/video theo bằng chứng và SHA đã xác nhận. Account chỉ tồn tại trên VM đã setup,
 không được tạo khi git pull.
 
 ## Cấu trúc đang sử dụng
