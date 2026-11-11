@@ -11,14 +11,14 @@
 ## 2. Phạm vi và review
 | Người | Tệp chính | Reviewer |
 |---|---|---|
-| Quyền | README, cấu hình gốc, .github/, scripts/, docs/interface.md, docs/plan/, docs/transition.md | Vương |
+| Quyền | README, cấu hình gốc, .github/, scripts/, docs/interface.md, docs/plan/, docs/transition.md; slide tại docs/slides/ và docs/Slide.md | Vương; Việt/Phong rà kỹ thuật slide theo phần |
 | Việt | demos/private/, demos/group-share/, docs/technical/file-and-group.md | Quyền |
 | Phong | demos/shared-dir/, docs/technical/directory-and-sticky.md | Vương |
 | Vương | tests/, results/summary/, docs/evidence-format.md | Việt và Phong |
-| Khanh | docs/report/, docs/slides/, docs/demo-script.md, docs/qa.md, docs/release.md | Việt và Phong |
+| Khanh | Chuẩn bị máy và thao tác demo, video; phối hợp docs/demo-script.md, docs/qa.md, docs/release.md | Việt và Phong |
 - Mỗi người chỉ thêm log trong results/raw/<ten>/<run-id>/, không sửa log người khác.
 - Sửa tệp người khác phải thống nhất chủ tệp trước; tệp dùng chung do chủ phần thực hiện.
-- Khanh là người tổng hợp bản báo cáo/slide cuối. Tài liệu phân công do Quyền quản lý.
+- Cập nhật 11/11/2026: bỏ hạng mục báo cáo DOCX. Quyền tổng hợp và xuất slide, thống nhất nội dung với Vương. Vương giới thiệu và trình bày demo 1; Quyền trình bày demo 2–3 và kết luận; Khanh thao tác toàn bộ lệnh demo. Tài liệu phân công do Quyền quản lý.
 
 ## 3. Bàn giao và phụ thuộc
 - Mẫu: mã việc → commit/PR → tệp/log → kết quả thực tế → người nhận → điểm còn lỗi.
