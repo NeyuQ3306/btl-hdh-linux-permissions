@@ -1,5 +1,21 @@
 # Phân công 3 tuần – Quản lý quyền truy cập và chia sẻ dữ liệu trên Linux
 
+## Phân công báo cáo hiện hành — 11/11/2026
+
+Theo quyết định của Minh Quyền, bỏ hạng mục báo cáo DOCX. Quyền phụ trách biên soạn, chỉnh sửa và xuất slide để thống nhất nội dung với Vương, hai người đại diện trình bày.
+
+| Thành viên | Nhiệm vụ hiện hành |
+|---|---|
+| Minh Quyền | Review và chốt tích hợp, README/lệnh chạy và SHA cuối; phụ trách slide; trình bày demo 2 và demo 3, kết luận. |
+| Đại Vương | Kiểm thử, bàn giao ma trận và bằng chứng, đối chiếu bản tích hợp cuối; trình bày giới thiệu, lệnh dùng chung và demo 1. |
+| Thế Khanh | Chuẩn bị máy demo, chạy lệnh và dừng ở output để người báo cáo giải thích; chuẩn bị video theo SHA cuối và kiểm tra quyền truy cập link. |
+| Văn Việt | Rà kỹ thuật tệp riêng tư, chia sẻ nhóm, umask và setgid trên slide/kịch bản; ôn vấn đáp demo 2 và demo 3. |
+| Thế Phong | Rà kỹ thuật quyền thư mục, sticky bit, xóa/đổi tên trên slide/kịch bản; ôn vấn đáp demo 1. |
+
+Phần trình bày tối đa 6 phút, gồm thời gian chạy lệnh. Vương và Quyền thống nhất lời nói với slide do Quyền tổng hợp. Việt/Phong gửi xác nhận kỹ thuật hoặc điểm cần sửa theo phần phụ trách. Khanh dùng slide và SHA cuối đã bàn giao để chuẩn bị demo/video. Xem [kịch bản](../demo-script.md).
+
+Các mục giao Khanh làm slide hoặc yêu cầu DOCX trong kế hoạch cũ được thay thế bởi phân công này. Tài liệu và bằng chứng các tuần trước giữ vai trò lịch sử.
+
 ## Quyết định phạm vi tuần 2 — 29/10/2026
 
 Trưởng nhóm Minh Quyền thống nhất bỏ tiêu chí VM thứ hai để tập trung hoàn thiện và chốt bài. Vương/Khanh không còn nhiệm vụ chạy VM thứ hai như điều kiện nghiệm thu tuần 2.
@@ -9,7 +25,7 @@ Các mốc cũ nhắc VM thứ hai bên dưới là lịch sử kế hoạch đ�
 
 Nhóm: Minh Quyền, Văn Việt, Thế Phong, Đại Vương, Thế Khanh.
 Bắt đầu 17/10/2026; chốt tuần vào 23/10, 30/10 và 06/11/2026. Hạn nội bộ, điều chỉnh nếu lịch nộp môn học khác.
-Mục tiêu: demo tối đa 10 phút, ưu tiên dễ hiểu, chạy lại được và cả nhóm giải thích được.
+Mục tiêu hiện hành: trình bày tối đa 6 phút theo phân công cập nhật ở trên.
 Phạm vi: tệp riêng tư; chia sẻ theo nhóm; quyền thư mục và sticky bit. Không mở rộng ACL/SELinux/setuid/web.
 Tuần 1 làm thủ công trước; tuần 2 đóng gói; tuần 3 chốt và tập trình bày. Không coi bộ khung là demo đã hoàn thành.
 
@@ -64,6 +80,6 @@ Một PR có thể đóng nhiều mã việc nếu cùng phạm vi, nhưng khôn
 - 3 lần tổng duyệt ≤10 phút, mục tiêu 9 phút; có video và VM dự phòng.
 - Báo cáo/slide khớp code và bằng chứng, cả nhóm trả lời được câu hỏi nền tảng.
 
-## Phân vai trong 10 phút
-Khanh mở đầu/kết luận; Quyền giải thích môi trường và điều phối; Việt demo tệp/nhóm; Phong demo thư mục/sticky; Vương đối chiếu kiểm thử.
-Chi tiết thời lượng: docs/demo-script.md. Giữ 1 phút dự phòng.
+## Phân vai báo cáo trong 6 phút
+Vương giới thiệu và trình bày demo 1; Quyền trình bày demo 2, demo 3 và kết luận. Khanh chạy toàn bộ lệnh, chờ kết quả và giữ màn hình để người nói giải thích output. Quyền phụ trách slide, Việt/Phong rà kỹ thuật.
+Chi tiết thời lượng: [kịch bản](../demo-script.md).
