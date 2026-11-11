@@ -110,10 +110,13 @@ dữ liệu trên đĩa Linux. Dùng Bash và các công cụ hệ thống, chư
    ```bash
    sudo bash scripts/verify.sh
    ```
-6. Chạy launcher bằng tài khoản điều phối thường có sudo:
+6. Trong chính Terminal dùng để demo, xác thực sudo rồi chạy launcher bằng tài khoản điều phối thường:
    ```bash
+   sudo -v
+   sudo -n -v
    bash scripts/run_demo.sh all
    ```
+   Chỉ chạy launcher khi `sudo -n -v` trả exit 0. Launcher yêu cầu xác thực sẵn tại Terminal đó. Nếu hết phiên xác thực, chạy lại `sudo -v` trước lượt tiếp theo.
    Có thể chọn `private`, `group-share` hoặc `shared-dir`. Launcher reset trước lượt và gọi scenario tuần tự.
 7. Đưa fixture về trạng thái vắng để bàn giao:
    ```bash
