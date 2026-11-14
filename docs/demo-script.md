@@ -1,19 +1,67 @@
-# Kịch bản Mục tiêu Demo Tuần 2 (Thời lượng: ≤ 10 phút)
+# Kịch bản: trình bày 6 phút, vấn đáp 4 phút
 
-**Ghi chú chung:**
-- Mục tiêu thời lượng dự kiến: 9 phút (chưa đo thực tế). Thời lượng giới hạn nghiêm ngặt: ≤ 10 phút. Tuần 3 cả nhóm phải tổ chức tổng duyệt ít nhất 3 lượt và ghi chép thời lượng thực tế vào biên bản.
-- **Ghi chú CLI thực tế:** VM demo đã có sandbox sử dụng lệnh `sudo bash scripts/setup.sh --adopt-w1` (không gọi setup tạo mới mặc định mỗi lần). Các scenario và script được thực thi tuần tự bằng user coordinator thường thông qua các lệnh riêng biệt (ví dụ: `bash scripts/run_demo.sh shared-dir` và `bash scripts/run_demo.sh all`). Chạy `sudo bash scripts/reset.sh` để dọn dẹp.
+Cập nhật theo phân công ngày 14/11/2026. Vương và Quyền trình bày, Khanh thao tác toàn bộ lệnh. Quyền phụ trách slide và thống nhất nội dung với Vương. Bỏ hạng mục báo cáo DOCX. Khanh dùng máy/VM của mình để demo; không yêu cầu kiểm lại trên máy thứ hai.
 
----
+## Thời lượng và thao tác
 
-| Thời gian | Nội dung trình bày & Thao tác kiểm chứng chi tiết | Người phụ trách |
-|---|---|---|
-| **0:00–1:00** | **Tình huống & Mục tiêu:**<br>- **Khanh:** Giới thiệu nhóm 5, đề tài Quản lý quyền truy cập/chia sẻ dữ liệu trên Linux và 3 tình huống cốt lõi.<br>- **Quyền (Thao tác):** Chạy lệnh `sudo bash scripts/setup.sh --adopt-w1`. Giải thích đây là lệnh kiểm tra và tiếp nhận không gian sandbox có sẵn, không tự sửa cấu hình. | **Khanh & Quyền** |
-| **1:00–2:30** | **Tình huống 1 (Tệp riêng tư - Run `demos/private/run.sh`):**<br>- *Chuẩn bị:* Vì `private/` không có quyền ghi cho Alice, `root` chuẩn bị sẵn tệp `secret.txt` (mode `0600`, thuộc `hdperm_alice`).<br>- **P01 & P02 (Mode 0600):** `hdperm_alice` đọc/ghi thành công. `hdperm_bob` vẫn đi qua được thư mục `private/` (0755) nhưng bị từ chối đọc/ghi tệp (`EACCES`), nội dung/hash tệp giữ nguyên.<br>- **P03 & P04 (Mode 0640):** Đổi mode thành `0640` và cấp group `hdperm_team`. `hdperm_bob` đọc đúng nội dung nhưng bị từ chối khi cố ghi/sửa tệp. | **Việt** |
-| **2:30–4:00** | **Tình huống 2 (Chia sẻ trong nhóm - Run `demos/group-share/run.sh`):**<br>- **G01 (Đồng kiểm soát):** Cấu hình thư mục `project/` (`root:hdperm_team`, mode `2770`). Tệp `report.txt` (mode `0660`) cho phép Alice và Bob cùng đọc và thêm dòng báo cáo thành công.<br>- **G02 (Chặn người ngoài):** `hdperm_outside` bị từ chối `cd` và đọc nội dung trong thư mục nhóm.<br>- **G03 (Kế thừa umask & setgid):** Bob tạo tệp mới trong thư mục nhóm. Đối chứng `umask 0022` thành `0644` nhưng vẫn kế thừa group `hdperm_team`. Nhờ `setgid` (`g+s`) kết hợp `umask 0002`, tệp mới tự động thuộc group `hdperm_team` với mode `0664` (đảm bảo `group-write`). Bản thân `setgid` không tự cấp quyền ghi. | **Việt** |
-| **4:00–5:45** | **Tình huống 3 (Quyền xóa thư mục, Traversal & Sticky bit - Run `demos/shared-dir/run.sh`):**<br>- **D01 (Traversal):** Tại `shared/traversal`, rút quyền `x` (mode `0760`) khiến Bob bị chặn đọc tệp (`EACCES=13`). Đổi `0760` -> `0770` (khôi phục `x`) để đối chứng Bob đọc lại tệp `0644` thành công.<br>- **D02 (Xóa tệp chưa sticky):** Tại `shared/` (mode `0770`), Bob xóa thành công tệp `0644` của Alice vì Bob có quyền `w+x` trên thư mục cha.<br>- **D03 (Sticky bit `1770`):** Tạo lại tệp Alice (`0644`) rồi đổi mode thư mục lên `1770` (`drwxrwx--T`). Bob cố ghi tệp bị `EACCES=13` (Permission denied); đổi tệp sang group `hdperm_team` (`0664`) -> Bob ghi được nội dung, nhưng khi thử xóa/đổi tên thì vẫn bị chặn (`EPERM=1` - Operation not permitted) do sticky bit. *(Sticky kiểm soát xóa/đổi tên; quyền tệp kiểm soát ghi nội dung)*. Phục hồi trạng thái tệp Alice trước khi qua D04.<br>- **D04 (Quyền cá nhân):** Bob tự tạo, đổi tên và xóa tệp của chính mình trong `shared/` (`1770`) thành công. | **Phong** |
-| **5:45–7:30** | **Đối chiếu Kiểm thử & Tự động hóa:**<br>- **Vương (Thao tác 1):** Báo cáo kết quả chạy điều phối bằng launcher (`bash scripts/run_demo.sh all`). Trình bày kết quả nghiệm thu Tuần 2 qua collector tích hợp (`package-r02/run.sh`) và verifier (`tests/automated/integration/verify.py`) trên nguồn `9bf3724` đạt **11/11 PASS**. (Tổng số: **29 kết quả** lưu tại `results/raw/dai-vuong/20261028-integrated-launcher-verification-r01/assessment.md` và `verified-results.json`). Khẳng định `run_all.sh` đóng vai trò đọc lại bằng chứng hoặc chạy `--execute` với đầu vào ghim.<br>- **Vương (Thao tác 2):** Chạy `sudo bash scripts/reset.sh`. Giải thích cơ bản cơ chế đối chiếu inventory từ `specs()` và tệp `.hdperm-manifest` trước khi thực hiện `unlink` các fixture. | **Vương** |
-| **7:30–8:15** | **Kết luận & Hạn chế:**<br>- **Khanh:** Tổng kết kết quả POSIX chuẩn, `setgid`, `umask` và `sticky bit`.<br>- Nêu hạn chế cứng 3 cấp (`u/g/o`) của POSIX và hướng mở rộng sang ACL/SELinux cho doanh nghiệp. | **Khanh** |
-| **8:15–9:00** | **Quỹ thời gian dự phòng:**<br>- Dành cho độ trễ hệ thống hoặc xử lý phát sinh. | **Cả nhóm** |
+| Thời gian | Người trình bày | Nội dung | Khanh thao tác |
+|---|---|---|---|
+| 0:00–0:25 | Vương | Đề tài và ba chức năng bảo vệ tệp, chia sẻ nhóm, quyền thư mục | Slide tổng quan |
+| 0:25–0:55 | Vương | chmod đổi quyền, chown đổi chủ/nhóm, ls -l xem quyền; r/w/x; PASS là đúng expected, gồm denial dự kiến | Slide chú giải |
+| 0:55–2:05 | Vương | Demo 1 về tệp riêng tư | bash scripts/run_demo.sh private |
+| 2:05–3:25 | Quyền | Demo 2 về chia sẻ nhóm | bash scripts/run_demo.sh group-share |
+| 3:25–5:10 | Quyền | Demo 3 về quyền thư mục và sticky bit | bash scripts/run_demo.sh shared-dir |
+| 5:10–5:30 | Quyền | Tổng kết quyền tệp/thư mục, setgid/umask và sticky bit | Slide kết luận |
+| 5:30–6:00 | Cả nhóm | Dự phòng độ trễ | |
 
----
+Các mốc dự kiến tính cả thời gian chạy lệnh. Trước giờ báo cáo, Khanh chuẩn bị môi trường, xác thực sudo tại Terminal chạy demo và mở đúng checkout theo SHA cuối đã bàn giao.
+
+## Cách phối hợp từng demo
+
+Người nói giới thiệu mục đích, Khanh chạy lệnh và chờ kết quả. Khanh giữ màn hình tại các dòng ca đang giải thích. Người nói nêu actor, thao tác, kết quả và ý nghĩa quyền tương ứng. Có thể thêm ứng dụng thực tế nếu còn thời gian.
+
+### Demo 1 — Vương
+
+Mục đích: bảo vệ tệp của Alice và cấp thêm quyền đọc cho Bob khi cần.
+Dừng ở P01–P04. Với tệp 0600, Alice đọc/ghi được, Bob bị chặn. Với tệp 0640 và nhóm phù hợp, Bob đọc được nhưng không ghi được.
+Ứng dụng có thể nêu: tài liệu cá nhân cần chia sẻ quyền xem cho đồng nghiệp.
+
+### Demo 2 — Quyền
+
+Mục đích: các thành viên cùng cập nhật tệp dự án và hạn chế người ngoài.
+Dừng ở G01–G03. Alice/Bob cùng đọc và ghi tệp báo cáo; người ngoài nhóm bị chặn.
+Giải thích setgid giúp tệp mới kế thừa nhóm thư mục cha. Đối chứng umask 0022 cho tệp 0644 với umask 0002 cho tệp 0664; setgid tự nó không cấp group-write.
+Ứng dụng có thể nêu: thư mục làm việc chung của phòng ban.
+
+### Demo 3 — Quyền
+
+Dừng ở D01–D04:
+- D01: thiếu x trên thư mục khiến Bob bị chặn truy cập tệp; khôi phục x cho phép đọc lại.
+- D02: Bob có w+x trên thư mục cha nên xóa được tệp Alice trước khi bật sticky.
+- D03: ở mode 0644, Bob bị chặn xóa/đổi tên tệp Alice do sticky (EPERM), và bị chặn ghi nội dung do quyền tệp (EACCES). Đổi tệp sang 0664, Bob ghi được nhưng thử xóa lại vẫn bị sticky chặn. Sticky là điều kiện bổ sung khi xóa/đổi tên; actor thường vẫn cần w+x ở thư mục cha. Chủ tệp, chủ thư mục hoặc tiến trình có đặc quyền có ngoại lệ tương ứng.
+- D04: sau khi dựng lại fixture Alice đúng trạng thái, Bob tạo, đổi tên và xóa tệp của mình thành công.
+
+Ứng dụng có thể nêu: thư mục dùng chung như /tmp cần hạn chế xóa tệp của người khác.
+
+## Tổng kết và chuẩn bị nội dung
+
+Quyền tổng kết cách phối hợp quyền tệp, quyền thư mục và nhóm; setgid/umask hỗ trợ chia sẻ, sticky kiểm soát xóa/đổi tên. Các câu liên hệ thực tế có thể lược nếu lệnh chạy lâu.
+
+Việt rà kỹ thuật tệp/nhóm và ôn vấn đáp demo 2–3. Phong rà kỹ thuật thư mục/sticky và ôn vấn đáp demo 1. Vương đối chiếu số liệu kiểm thử với bằng chứng gắn SHA. Khanh chuẩn bị máy và video theo bản cuối. Thời lượng thực tế cần bấm giờ trên máy Khanh khi nhóm luyện phối hợp.
+
+Lệnh setup/reset và kết quả kiểm thử lịch sử xem README cùng hồ sơ từng lượt. Khi báo cáo số liệu, dùng đúng nguồn và phạm vi bằng chứng được Vương bàn giao.
+
+## Vấn đáp: 6:00–10:00
+
+Dành 4 phút tiếp theo trả lời câu hỏi của giảng viên. Không chạy thêm ca lỗi hoặc công cụ gửi signal để minh họa nếu không cần cho câu hỏi. Người được hỏi trả lời trực tiếp; thành viên phụ trách bổ sung ngắn khi cần.
+
+| Chủ đề | Ý chính cần trả lời |
+|---|---|
+| Quyền tệp và thư mục | r/w ở tệp điều khiển nội dung. x ở thư mục cho phép duyệt đường dẫn; xóa/đổi tên thường cần w+x ở thư mục cha. |
+| 0600, 0640, 0660 | Tách quyền owner/group/other. Dùng id để xác định actor, không thử bằng root rồi suy ra quyền user thường. |
+| setgid và umask | setgid thư mục cho tệp mới kế thừa nhóm. umask loại bit khỏi mode chương trình yêu cầu; trong demo tạo tệp bằng 0666, umask 0002/0022 cho 0664/0644 nếu không có default ACL. |
+| Sticky bit | Giới hạn xóa/đổi tên tệp của người khác, có ngoại lệ owner/đặc quyền; không tự cấm ghi nội dung. |
+| PASS và reset | Denial đúng expected có thể PASS. verify chỉ xác nhận môi trường; reset phục hồi fixture, giữ log. |
+| Kiểm thử W3 | Dẫn số liệu đúng candidate và phạm vi Vương bàn giao. Đối chiếu nguồn không tạo lượt VM mới; không nói đã kiểm hai máy. |
+
+Quyền trả lời tích hợp, cách chạy và phần trình bày của mình; Vương trả lời bằng chứng/kiểm thử. Việt ôn demo 2–3, Phong ôn demo 1 theo phân công; mỗi người vẫn cần nắm phần kỹ thuật mình viết. Khanh giải thích cách vận hành máy demo khi được hỏi.
