@@ -1,6 +1,6 @@
 # Phân công 3 tuần – Quản lý quyền truy cập và chia sẻ dữ liệu trên Linux
 
-## Phân công báo cáo hiện hành — 11/11/2026
+## Phân công báo cáo hiện hành — 14/11/2026
 
 Theo quyết định của Minh Quyền, bỏ hạng mục báo cáo DOCX. Quyền phụ trách biên soạn, chỉnh sửa và xuất slide để thống nhất nội dung với Vương, hai người đại diện trình bày.
 
@@ -12,7 +12,7 @@ Theo quyết định của Minh Quyền, bỏ hạng mục báo cáo DOCX. Quy�
 | Văn Việt | Rà kỹ thuật tệp riêng tư, chia sẻ nhóm, umask và setgid trên slide/kịch bản; ôn vấn đáp demo 2 và demo 3. |
 | Thế Phong | Rà kỹ thuật quyền thư mục, sticky bit, xóa/đổi tên trên slide/kịch bản; ôn vấn đáp demo 1. |
 
-Phần trình bày tối đa 6 phút, gồm thời gian chạy lệnh. Vương và Quyền thống nhất lời nói với slide do Quyền tổng hợp. Việt/Phong gửi xác nhận kỹ thuật hoặc điểm cần sửa theo phần phụ trách. Khanh dùng slide và SHA cuối đã bàn giao để chuẩn bị demo/video. Xem [kịch bản](../demo-script.md).
+Phần trình bày 6 phút, gồm thời gian chạy lệnh; sau đó dành 4 phút trả lời vấn đáp. Máy/VM của Khanh là môi trường thực hiện demo. Không yêu cầu kiểm tra lại trên máy thứ hai, ba lượt tổng duyệt hay kiểm VM dự phòng/restore. Vương và Quyền thống nhất lời nói với slide do Quyền tổng hợp. Việt/Phong gửi xác nhận kỹ thuật hoặc điểm cần sửa theo phần phụ trách. Khanh dùng slide và SHA cuối đã bàn giao để chuẩn bị demo/video. Xem [kịch bản](../demo-script.md).
 
 Các mục giao Khanh làm slide hoặc yêu cầu DOCX trong kế hoạch cũ được thay thế bởi phân công này. Tài liệu và bằng chứng các tuần trước giữ vai trò lịch sử.
 
@@ -51,23 +51,27 @@ Chốt 30/10: demo có setup/reset, kiểm thử tự động và hướng dẫn
 | W2-W • Đại Vương | 24–28/10: viết run_all.sh, thu log; kiểm tra denial đúng nguyên nhân. 28–29/10 đối chiếu nguồn sau tích hợp, bàn giao số liệu cho Khanh; kiểm tra reset lặp và các điều kiện lỗi. | Nhận W2-Q/V/P. Gửi bug có lệnh tái hiện; chỉ đóng bug sau chạy lại. | tests/automated/run_all.sh, results/summary/week-2.md; Việt/Phong review; log theo SHA. |
 | W2-K • Thế Khanh | 24–27/10: báo cáo và 6–7 slide nháp; 28–30/10 thử làm theo README, cập nhật kịch bản 9 phút và câu hỏi. | Nhận số liệu W2-W, kỹ thuật W2-V/P và luồng chạy W2-Q. | docs/report/, docs/slides/, docs/demo-script.md, docs/qa.md; Việt/Phong kiểm tra. |
 
-## TUẦN 3 | 31/10–06/11/2026
-Chốt 06/11: gói nộp hoàn chỉnh, ba lần tổng duyệt không quá 10 phút.
+## TUẦN 3 — kế hoạch hiện hành
 
-| Mã / người | Việc phải làm | Cần ai / bàn giao ai | Đầu ra / kiểm tra |
-|---|---|---|---|
-| W3-Q • Minh Quyền | 31/10–01/11 chốt tính năng; chỉ sửa lỗi chặn demo. Kiểm tra code/log/tài liệu cùng version, chuẩn bị VM snapshot và lệnh khởi động. 06/11 chốt gói nộp. | Nhận xác nhận test của Vương và danh sách tài liệu của Khanh; phối hợp cả nhóm nếu sửa code sau chốt. | Commit chốt, README cuối và checklist release; Vương review mọi bản sửa. |
-| W3-V • Văn Việt | 31/10–02/11 rà kỹ thuật tệp/nhóm trên báo cáo; 03–05/11 luyện phần demo và trả lời câu hỏi quyền/umask/setgid. | Cần code chốt của Quyền và slide Khanh; báo Vương mọi lỗi tái xuất hiện. | Phần demo tệp/nhóm nói và thao tác đúng thời lượng; xác nhận kỹ thuật cho Khanh. |
-| W3-P • Thế Phong | 31/10–02/11 rà phần thư mục/sticky và ngoại lệ; 03–05/11 luyện thao tác xóa/đổi tên, xử lý reset nếu gõ sai. | Cần code chốt, fixture thống nhất và slide Khanh. | Phần demo thư mục đúng kết quả, giải thích được vì sao xóa phụ thuộc thư mục; Vương kiểm tra. |
-| W3-W • Đại Vương | 01–02/11 chạy regression bản chốt; 03–05/11 ghi 3 lần tổng duyệt, thời lượng, lỗi và kết quả reset. Kiểm tra VM dự phòng. | Nhận code Quyền; phối hợp người thao tác và Khanh ghi hình. Nếu sửa hành vi phải test lại ca bị ảnh hưởng. | results/summary/final.md và biên bản 3 lượt ≤10 phút; Việt/Phong xác nhận ca kỹ thuật. |
-| W3-K • Thế Khanh | 31/10–02/11 hoàn thiện báo cáo/slide; 03–05/11 điều phối tổng duyệt, quay video dự phòng theo bản chốt; 06/11 kiểm tra gói nộp. | Cần xác nhận Việt/Phong, log Vương và SHA Quyền. Video/VM để ngoài repo, kiểm tra quyền mở link. | Báo cáo, slide, kịch bản, Q&A và docs/release.md; cả nhóm xác nhận sẵn sàng. |
+Các mốc W1/W2 phía trên là lịch sử. Công việc W3 áp dụng phân công và thời lượng hiện hành, thay thế các yêu cầu cũ về DOCX, ba lượt tổng duyệt và VM thứ hai/dự phòng/restore.
 
-## Thứ tự bàn giao bắt buộc
-1. Quyền chốt user/group/path và môi trường; Việt/Phong/Vương xác nhận.
-2. Việt và Phong làm song song, gửi ca kiểm thử và giải thích cho Vương/Khanh.
-3. Vương kiểm tra; lỗi trả đúng chủ phần; bảng PASS chỉ xuất sau chạy thật.
-4. Khanh dùng bằng chứng đã xác nhận để hoàn thiện báo cáo/slide.
-5. Quyền merge PR sau review, Vương kiểm tra bản tích hợp; cả nhóm chốt mỗi tuần.
+| Mã / người | Việc phải hoàn thành | Đầu ra và người nhận |
+|---|---|---|
+| W3-Q · Quyền | Review bản sửa cache, tích hợp sau review; bàn giao SHA, README/lệnh chạy; biên soạn và xuất slide 6 phút, thống nhất lời nói với Vương. | SHA tích hợp, hướng dẫn cho Khanh, slide và kịch bản. Vương rà bản tích hợp; Việt/Phong rà kỹ thuật nội dung. |
+| W3-V · Việt | Rà tệp riêng tư/chia sẻ nhóm, umask và setgid; phản hồi điểm cần sửa ở slide. Ôn vấn đáp demo 2–3. | Xác nhận kỹ thuật theo SHA/bản slide hoặc danh sách lỗi. |
+| W3-P · Phong | Rà quyền thư mục, sticky bit, xóa/đổi tên và ngoại lệ; phản hồi slide. Ôn vấn đáp demo 1. | Xác nhận kỹ thuật theo SHA/bản slide hoặc danh sách lỗi. |
+| W3-W · Vương | Bàn giao báo cáo, ma trận và bằng chứng đã kiểm; review tích hợp và đối chiếu nguồn cuối. Trình bày mở đầu, lệnh chung, demo 1. | Hồ sơ kiểm thử có phạm vi rõ, xác nhận tích hợp; kiểm lại phần bị ảnh hưởng nếu hành vi thay đổi. |
+| W3-K · Khanh | Giữ máy/VM của mình làm máy demo, chạy lệnh và giữ output cho người nói; chuẩn bị video theo SHA cuối. | Môi trường demo của Khanh, link video có quyền xem; đối chiếu cùng SHA và slide Quyền bàn giao. |
+
+Không yêu cầu Khanh dựng hoặc kiểm thêm một máy/VM thứ hai để nghiệm thu. Khâu chuẩn bị máy Khanh chỉ nhằm dùng đúng nguồn, tài khoản và lệnh đã bàn giao. Các ca chưa chạy và giới hạn quan sát trong báo cáo cũ giữ nguyên trạng thái.
+
+## Thứ tự bàn giao hiện hành
+
+1. Quyền đối chiếu candidate và nhánh tích hợp, cập nhật README/lệnh chạy.
+2. Vương review tích hợp, Việt/Phong rà kỹ thuật theo phần. Review được giao làm thay phải ghi đúng người thực hiện, không ký tên người khác.
+3. Quyền squash merge sau review, ghi SHA main thực tế và bàn giao cho Khanh.
+4. Quyền xuất slide; Vương cùng Quyền thống nhất nội dung 6 phút. Khanh dùng cùng SHA cho demo/video.
+5. Cả nhóm chuẩn bị 4 phút vấn đáp và đối chiếu checklist nộp. Không yêu cầu chạy lại toàn bộ regression chỉ để bổ sung đóng gói.
 
 ## Cách cập nhật tiến độ
 Mỗi bàn giao: mã việc, commit/PR, tệp, lệnh kiểm tra, expected/actual, log, người nhận, phần còn thiếu.
@@ -77,9 +81,10 @@ Một PR có thể đóng nhiều mã việc nếu cùng phạm vi, nhưng khôn
 ## Điều kiện nghiệm thu cuối
 - Các ca P01–P04, G01–G03, D01–D04 đạt, người thực hiện là user thường.
 - Có setup/reset an toàn và chạy lặp, log gắn commit, README khớp nguồn đã nghiệm thu trên một VM.
-- 3 lần tổng duyệt ≤10 phút, mục tiêu 9 phút; có video và VM dự phòng.
-- Báo cáo/slide khớp code và bằng chứng, cả nhóm trả lời được câu hỏi nền tảng.
+- Slide do Quyền phụ trách; trình bày 6 phút và vấn đáp 4 phút. Khanh thao tác demo trên máy/VM của mình.
+- Slide/video khớp SHA và bằng chứng. Không yêu cầu DOCX, máy thứ hai, ba lượt tổng duyệt hay kiểm restore.
+- Cả nhóm giải thích được câu hỏi nền tảng, ghi rõ phần chưa kiểm.
 
-## Phân vai báo cáo trong 6 phút
+## Phân vai báo cáo 6 phút và vấn đáp 4 phút
 Vương giới thiệu và trình bày demo 1; Quyền trình bày demo 2, demo 3 và kết luận. Khanh chạy toàn bộ lệnh, chờ kết quả và giữ màn hình để người nói giải thích output. Quyền phụ trách slide, Việt/Phong rà kỹ thuật.
 Chi tiết thời lượng: [kịch bản](../demo-script.md).

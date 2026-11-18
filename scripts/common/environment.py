@@ -3,6 +3,7 @@ import argparse
 import contextlib
 import fcntl
 import grp
+import json
 import os
 from pathlib import Path
 import pwd
@@ -10,6 +11,9 @@ import re
 import stat
 import subprocess
 import sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from launcher_processes import OwnerScope, hold_on_cleanup_failure, ignore_cancellation
 
 BASE = Path('/srv/hdh-permissions-demo')
 REPO = Path(__file__).resolve().parents[2]
@@ -216,13 +220,24 @@ def setup(adopt):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['setup', 'reset', 'verify', 'launch'])
+    parser.add_argument('command', choices=['setup', 'reset', 'verify', 'launch', 'cleanup-launch'])
     parser.add_argument('--adopt-w1', action='store_true')
+    parser.add_argument('--coordinator-pid', type=int)
+    parser.add_argument('--coordinator-start', type=int)
     parser.add_argument('scenario', nargs='?', choices=['private', 'group-share', 'shared-dir', 'all'])
     args = parser.parse_args()
     require(os.geteuid() == 0, 'Use sudo bash scripts/' + args.command + '.sh')
     if args.command == 'setup':
         setup(args.adopt_w1)
+    elif args.command == 'cleanup-launch':
+        # Recovery after a lock helper has died: only this coordinator's process
+        # subtree is touched, never sandbox files or another launcher's workers.
+        require(not args.adopt_w1 and args.coordinator_pid is not None
+                and args.coordinator_start is not None, 'Coordinator identity required')
+        uid = int(os.environ.get('SUDO_UID', '0'))
+        require(uid > 0, 'Normal coordinator required')
+        with ignore_cancellation():
+            OwnerScope(args.coordinator_pid, args.coordinator_start, uid).cleanup()
     else:
         require(not args.adopt_w1, '--adopt-w1 is only for setup')
         with lock() as fd:
@@ -235,14 +250,31 @@ def main():
                 require(uid > 0, 'Launch from a normal coordinator using sudo')
                 user = pwd.getpwuid(uid).pw_name
                 require(user not in USERS, 'Demo account cannot coordinate')
+                require(args.coordinator_pid is not None and args.coordinator_start is not None,
+                        'Coordinator process identity required')
+                scope = OwnerScope(args.coordinator_pid, args.coordinator_start, uid)
                 names = ['private', 'group-share', 'shared-dir'] if args.scenario == 'all' else [args.scenario]
                 paths = [REPO / 'demos' / name / 'run.sh' for name in names]
                 require(all(p.is_file() and not p.is_symlink() for p in paths),
                         'Scenario run.sh not delivered yet; no reset performed')
-                reset(fd, team, accounts)
-                for path in paths:
-                    result = subprocess.run(['sudo', '-u', user, '--', 'bash', str(path)], cwd=REPO)
-                    require(result.returncode == 0, 'Scenario failed: ' + str(path))
+                with ignore_cancellation():
+                    with contextlib.redirect_stdout(sys.stderr):
+                        reset(fd, team, accounts)
+                    # The original coordinator runs scenarios on its own TTY.
+                    # Keep this root-owned lock until it explicitly releases us.
+                    print(json.dumps(dict(kind='launcher-ready', uid=uid,
+                                          scenario=args.scenario)), flush=True)
+                    try:
+                        while True:
+                            request = sys.stdin.readline(32)
+                            require(request in ('clean\n', 'release\n'),
+                                    'Coordinator disconnected or sent invalid request')
+                            found = hold_on_cleanup_failure(scope)
+                            if request == 'release\n':
+                                break
+                            print(json.dumps(dict(kind='launcher-clean', leftovers=found)), flush=True)
+                    finally:
+                        hold_on_cleanup_failure(scope)
             else:
                 print('Environment verified (not scenario PASS)')
 

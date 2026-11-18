@@ -1,5 +1,23 @@
 # Tiến độ đề tài phân quyền Linux
 
+## W3 hiện hành — 18/11/2026
+
+Quyền chốt phân công: trình bày 6 phút, vấn đáp 4 phút. Quyền làm slide; không cần DOCX. Vương và Quyền trình bày, Khanh chạy toàn bộ lệnh trên máy/VM của Khanh. Không yêu cầu kiểm máy thứ hai, ba lượt tổng duyệt hoặc kiểm VM dự phòng/restore.
+
+| Hạng mục | Trạng thái ghi nhận |
+|---|---|
+| Candidate và sửa cache | Candidate 2d8a6e7; PR #31 tích hợp, phần code chưa đổi so với nguồn đã kiểm. |
+| Kiểm thử Vương | V05 bình thường 11/11, hai all mỗi lượt 11/11, reset/verify đạt theo báo cáo bàn giao. Launcher offline trên VM Vương 25/25. Không phải lượt chạy mới của người cập nhật tài liệu. |
+| Review kỹ thuật | Phong approve D tại 5155663. P/G đã được Quyền giao Codex review và ghi trên #31, không mang tên xác nhận của Việt. |
+| Quyền | Đồng bộ kế hoạch, README, kịch bản và checklist 6+4 phút; chuẩn bị bàn giao SHA/lệnh. Quyền yêu cầu merge #31 không chờ Vương xác nhận thêm; SHA commit squash merge ghi tại PR. |
+| Slide | Quyền đã xác nhận hoàn tất W3-20261118-r01; PPTX tại docs/slides/SLIDE_BTL_HDH_6_PHUT.pptx, 7 slide chính + 2 phụ lục. |
+| Demo/video | Khanh dùng máy/VM của mình và cùng SHA đã chốt. Chờ bản video/link truy cập được. |
+| Nghiệm thu W3 | Chốt slide và tích hợp theo quyết định Quyền; VM Khanh/video chưa được ghi là hoàn tất. Giữ nguyên giới hạn của bằng chứng lịch sử. |
+
+Xem [bàn giao Quyền](w3-quyen-handoff.md), [phân công](phan-cong-3-tuan.md) và [checklist](../release.md).
+
+## Lịch sử trước cập nhật W3
+
 ## Chốt tuần 2 — 30/10/2026
 
 **ĐÃ CHỐT tuần 2 theo yêu cầu trực tiếp của trưởng nhóm Minh Quyền**, sau khi #23 được tích hợp tại `6ee91cf1569e4c248f9b18e2e9d0982b02e6552b`.

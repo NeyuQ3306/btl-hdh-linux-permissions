@@ -18,6 +18,8 @@ import shlex
 import stat
 import subprocess
 import sys
+# Disable writes before importlib loads environment.py; its own flag is too late.
+sys.dont_write_bytecode = True
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = Path('/srv/hdh-permissions-demo')

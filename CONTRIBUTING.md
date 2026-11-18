@@ -18,7 +18,7 @@
 | Khanh | Chuẩn bị máy và thao tác demo, video; phối hợp docs/demo-script.md, docs/qa.md, docs/release.md | Việt và Phong |
 - Mỗi người chỉ thêm log trong results/raw/<ten>/<run-id>/, không sửa log người khác.
 - Sửa tệp người khác phải thống nhất chủ tệp trước; tệp dùng chung do chủ phần thực hiện.
-- Cập nhật 11/11/2026: bỏ hạng mục báo cáo DOCX. Quyền tổng hợp và xuất slide, thống nhất nội dung với Vương. Vương giới thiệu và trình bày demo 1; Quyền trình bày demo 2–3 và kết luận; Khanh thao tác toàn bộ lệnh demo. Tài liệu phân công do Quyền quản lý.
+- Cập nhật 14/11/2026: bỏ hạng mục báo cáo DOCX. Quyền tổng hợp và xuất slide, thống nhất nội dung với Vương. Vương giới thiệu và trình bày demo 1; Quyền trình bày demo 2–3 và kết luận; Khanh thao tác toàn bộ lệnh demo. Tài liệu phân công do Quyền quản lý. Thời lượng 6 phút trình bày + 4 phút vấn đáp. Khanh dùng máy/VM của mình để demo; không yêu cầu kiểm máy thứ hai, ba lượt tổng duyệt hoặc kiểm VM dự phòng/restore.
 
 ## 3. Bàn giao và phụ thuộc
 - Mẫu: mã việc → commit/PR → tệp/log → kết quả thực tế → người nhận → điểm còn lỗi.

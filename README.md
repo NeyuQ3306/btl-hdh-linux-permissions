@@ -1,5 +1,17 @@
 # Quản lý quyền truy cập và chia sẻ dữ liệu trên Linux
 
+## Cập nhật W3 hiện hành — 18/11/2026
+
+- **Trình bày 6 phút, trả lời vấn đáp 4 phút.** Vương nói mở đầu, lệnh chung và demo 1; Quyền nói demo 2–3 và kết luận.
+- **Quyền phụ trách slide. Không yêu cầu báo cáo DOCX.**
+- **Khanh thao tác toàn bộ demo trên máy/VM của Khanh**, chạy lệnh rồi giữ output để người trình bày giải thích. Không yêu cầu kiểm lại trên máy thứ hai.
+- Kế hoạch hiện hành bỏ yêu cầu ba lượt tổng duyệt và kiểm VM dự phòng/restore. Giới hạn và kết luận của từng bằng chứng cũ giữ nguyên.
+- Candidate đã kiểm: `2d8a6e7b27c13ebca79266b730fd53e378a14763`. Bản tích hợp và slide được Quyền chỉ định merge qua PR #31, không chờ xác nhận Vương thêm cho lần này. SHA bàn giao là SHA commit squash merge #31, ghi trong mô tả PR sau merge.
+- Slide đã chốt: [PowerPoint W3-20261118-r01](docs/slides/SLIDE_BTL_HDH_6_PHUT.pptx), 7 slide chính + 2 phụ lục, có Notes lời nói. Mỗi demo trình bày lý thuyết trên slide rồi chạy và giải thích output tại Terminal.
+- [Kịch bản 6+4 phút](docs/demo-script.md) · [Phân công](docs/plan/phan-cong-3-tuan.md) · [Bàn giao Quyền cho Khanh](docs/plan/w3-quyen-handoff.md) · [Checklist nộp](docs/release.md).
+
+Các phần tiến độ W1/W2 bên dưới lưu lịch sử theo ngày; áp dụng phân công/thời lượng hiện hành ở trên cho buổi báo cáo.
+
 ## Chốt tuần 2 — 30/10/2026
 
 **ĐÃ CHỐT tuần 2 theo yêu cầu trực tiếp của trưởng nhóm Minh Quyền**, sau khi #23 được tích hợp tại `6ee91cf1569e4c248f9b18e2e9d0982b02e6552b`.
@@ -110,10 +122,13 @@ dữ liệu trên đĩa Linux. Dùng Bash và các công cụ hệ thống, chư
    ```bash
    sudo bash scripts/verify.sh
    ```
-6. Chạy launcher bằng tài khoản điều phối thường có sudo:
+6. Trong chính Terminal dùng để demo, xác thực sudo rồi chạy launcher bằng tài khoản điều phối thường:
    ```bash
+   sudo -v
+   sudo -n -v
    bash scripts/run_demo.sh all
    ```
+   Chỉ chạy launcher khi `sudo -n -v` trả exit 0. Launcher yêu cầu xác thực sẵn tại Terminal đó. Nếu hết phiên xác thực, chạy lại `sudo -v` trước lượt tiếp theo.
    Có thể chọn `private`, `group-share` hoặc `shared-dir`. Launcher reset trước lượt và gọi scenario tuần tự.
 7. Đưa fixture về trạng thái vắng để bàn giao:
    ```bash
@@ -122,7 +137,7 @@ dữ liệu trên đĩa Linux. Dùng Bash và các công cụ hệ thống, chư
    ```
 
 Scenario/launcher tạo bằng chứng theo lượt; verify môi trường exit 0 không thay kết quả P/G/D.
-Runner kiểm chứng của Vương đang ở PR #24, chưa có trên main tại mốc cập nhật này.
+Runner kiểm chứng W2 đã tích hợp qua #24; kết quả W3 dẫn theo gói Vương bàn giao, xem hướng dẫn bàn giao hiện hành.
 Các manual W1 vẫn được giữ để học và truy vết; đọc guard fixture trước khi dùng.
 
 ## Thành viên và bàn giao
@@ -134,7 +149,7 @@ Các manual W1 vẫn được giữ để học và truy vết; đọc guard fix
 | Đại Vương | Kiểm thử, đối chiếu bằng chứng; giới thiệu và trình bày demo 1 | Việt và Phong |
 | Thế Khanh | Chuẩn bị máy, thao tác toàn bộ demo, video và phối hợp kịch bản/Q&A | Việt và Phong |
 
-Cập nhật phân công 11/11/2026: bỏ hạng mục báo cáo DOCX. Quyền làm slide và thống nhất nội dung với Vương; hai người đại diện báo cáo trong 6 phút. Khanh chạy lệnh và giữ output để người trình bày giải thích. [Phân công hiện hành](docs/plan/phan-cong-3-tuan.md).
+Cập nhật phân công 14/11/2026: bỏ hạng mục báo cáo DOCX. Quyền làm slide và thống nhất nội dung với Vương; hai người đại diện trình bày 6 phút, sau đó vấn đáp 4 phút. Khanh dùng máy/VM của mình, chạy lệnh và giữ output để người trình bày giải thích. [Phân công hiện hành](docs/plan/phan-cong-3-tuan.md).
 
 Quyền bàn giao user/group/path → Việt và Phong làm scenario → Vương kiểm tra →
 Quyền tổng hợp slide, Khanh chuẩn bị demo/video theo bằng chứng và SHA đã xác nhận. Account chỉ tồn tại trên VM đã setup,
@@ -156,7 +171,7 @@ không được tạo khi git pull.
 ## Mốc hoàn thiện
 - 23/10: ba tình huống thủ công có log và giải thích đúng.
 - 30/10: đóng gói setup/reset/launcher; kiểm thử tự động và hoàn thiện tài liệu trên phạm vi một VM đã nghiệm thu.
-- 06/11: báo cáo, slide, gói nộp; ba lần tổng duyệt không quá 10 phút.
+- W3 hiện hành: slide do Quyền phụ trách, trình bày 6 phút + vấn đáp 4 phút; Khanh demo trên máy/VM của mình.
 
 Không mở rộng ACL, SELinux/AppArmor, setuid hoặc web trong phạm vi chính.
 Chưa phát hành bản demo hoàn chỉnh.
