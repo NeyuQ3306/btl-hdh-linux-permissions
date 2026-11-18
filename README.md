@@ -1,12 +1,13 @@
 # Quản lý quyền truy cập và chia sẻ dữ liệu trên Linux
 
-## Cập nhật W3 hiện hành — 14/11/2026
+## Cập nhật W3 hiện hành — 18/11/2026
 
 - **Trình bày 6 phút, trả lời vấn đáp 4 phút.** Vương nói mở đầu, lệnh chung và demo 1; Quyền nói demo 2–3 và kết luận.
 - **Quyền phụ trách slide. Không yêu cầu báo cáo DOCX.**
 - **Khanh thao tác toàn bộ demo trên máy/VM của Khanh**, chạy lệnh rồi giữ output để người trình bày giải thích. Không yêu cầu kiểm lại trên máy thứ hai.
 - Kế hoạch hiện hành bỏ yêu cầu ba lượt tổng duyệt và kiểm VM dự phòng/restore. Giới hạn và kết luận của từng bằng chứng cũ giữ nguyên.
-- Candidate đã kiểm: `2d8a6e7b27c13ebca79266b730fd53e378a14763`. PR #31 là bản tích hợp đang review, chưa phải SHA main cuối.
+- Candidate đã kiểm: `2d8a6e7b27c13ebca79266b730fd53e378a14763`. Bản tích hợp và slide được Quyền chỉ định merge qua PR #31, không chờ xác nhận Vương thêm cho lần này. SHA bàn giao là SHA commit squash merge #31, ghi trong mô tả PR sau merge.
+- Slide đã chốt: [PowerPoint W3-20261118-r01](docs/slides/SLIDE_BTL_HDH_6_PHUT.pptx), 7 slide chính + 2 phụ lục, có Notes lời nói. Mỗi demo trình bày lý thuyết trên slide rồi chạy và giải thích output tại Terminal.
 - [Kịch bản 6+4 phút](docs/demo-script.md) · [Phân công](docs/plan/phan-cong-3-tuan.md) · [Bàn giao Quyền cho Khanh](docs/plan/w3-quyen-handoff.md) · [Checklist nộp](docs/release.md).
 
 Các phần tiến độ W1/W2 bên dưới lưu lịch sử theo ngày; áp dụng phân công/thời lượng hiện hành ở trên cho buổi báo cáo.

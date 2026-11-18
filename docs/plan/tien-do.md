@@ -1,6 +1,6 @@
 # Tiến độ đề tài phân quyền Linux
 
-## W3 hiện hành — 14/11/2026
+## W3 hiện hành — 18/11/2026
 
 Quyền chốt phân công: trình bày 6 phút, vấn đáp 4 phút. Quyền làm slide; không cần DOCX. Vương và Quyền trình bày, Khanh chạy toàn bộ lệnh trên máy/VM của Khanh. Không yêu cầu kiểm máy thứ hai, ba lượt tổng duyệt hoặc kiểm VM dự phòng/restore.
 
@@ -9,10 +9,10 @@ Quyền chốt phân công: trình bày 6 phút, vấn đáp 4 phút. Quyền l�
 | Candidate và sửa cache | Candidate 2d8a6e7; PR #31 tích hợp, phần code chưa đổi so với nguồn đã kiểm. |
 | Kiểm thử Vương | V05 bình thường 11/11, hai all mỗi lượt 11/11, reset/verify đạt theo báo cáo bàn giao. Launcher offline trên VM Vương 25/25. Không phải lượt chạy mới của người cập nhật tài liệu. |
 | Review kỹ thuật | Phong approve D tại 5155663. P/G đã được Quyền giao Codex review và ghi trên #31, không mang tên xác nhận của Việt. |
-| Quyền | Đồng bộ kế hoạch, README, kịch bản và checklist 6+4 phút; chuẩn bị bàn giao SHA/lệnh. SHA main cuối chờ merge sau review. |
-| Slide | Quyền phụ trách. Chờ bản xuất W3, phiên bản và đối chiếu nội dung với Vương/Việt/Phong. |
+| Quyền | Đồng bộ kế hoạch, README, kịch bản và checklist 6+4 phút; chuẩn bị bàn giao SHA/lệnh. Quyền yêu cầu merge #31 không chờ Vương xác nhận thêm; SHA commit squash merge ghi tại PR. |
+| Slide | Quyền đã xác nhận hoàn tất W3-20261118-r01; PPTX tại docs/slides/SLIDE_BTL_HDH_6_PHUT.pptx, 7 slide chính + 2 phụ lục. |
 | Demo/video | Khanh dùng máy/VM của mình và cùng SHA đã chốt. Chờ bản video/link truy cập được. |
-| Nghiệm thu W3 | Chưa ghi hoàn tất: còn xác nhận tích hợp và bản xuất cuối. Giữ nguyên giới hạn của bằng chứng lịch sử. |
+| Nghiệm thu W3 | Chốt slide và tích hợp theo quyết định Quyền; VM Khanh/video chưa được ghi là hoàn tất. Giữ nguyên giới hạn của bằng chứng lịch sử. |
 
 Xem [bàn giao Quyền](w3-quyen-handoff.md), [phân công](phan-cong-3-tuan.md) và [checklist](../release.md).
 

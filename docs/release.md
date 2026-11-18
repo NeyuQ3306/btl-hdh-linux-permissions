@@ -12,11 +12,11 @@ Phạm vi hiện hành theo quyết định Minh Quyền ngày 14/11/2026: **6 p
 
 ## Cần hoàn tất trước nộp
 
-- [ ] Vương xác nhận bản tích hợp mới nhất, không còn nhận xét chặn merge.
-- [ ] Quyền squash merge PR #31 và ghi SHA main thực tế vào [bàn giao](plan/w3-quyen-handoff.md).
-- [ ] Đối chiếu scripts/demos bản tích hợp với candidate đã kiểm; nếu đổi hành vi, Vương kiểm lại phần bị ảnh hưởng.
-- [ ] Quyền bàn giao bản xuất slide theo kịch bản 6 phút, thống nhất với Vương; ghi SHA và phiên bản slide.
-- [ ] Việt/Phong rà bản xuất slide theo phần, xử lý góp ý D03 và setgid/umask.
+- [x] Quyền chỉ định cập nhật và merge ngày 18/11/2026, không chờ Vương xác nhận thêm cho lần này.
+- Merge và SHA: xem trạng thái [PR #31](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/31). SHA commit squash merge được ghi trong mô tả PR ngay sau khi merge để Khanh lấy đúng nguồn.
+- [x] Đối chiếu byte/mode scripts/demos với candidate đã kiểm: không đổi. Kết quả đối chiếu không tạo lượt VM mới.
+- [x] Quyền xác nhận [slide W3-20261118-r01](slides/SLIDE_BTL_HDH_6_PHUT.pptx) hoàn tất: 7 slide chính, 2 phụ lục, 6+4 phút.
+- [x] Góp ý kỹ thuật D03 và setgid/umask đã phản ánh trong nội dung/Notes. Việc chấp nhận bản slide lần này do Quyền xác nhận, không gán là chữ ký Việt/Phong.
 - [ ] Khanh dùng đúng SHA trên máy demo của mình, biết lệnh và điểm giữ output. Không yêu cầu dựng máy thứ hai.
 - [ ] Khanh gửi video theo SHA cuối và link có quyền truy cập; Quyền/Vương đối chiếu nội dung.
 - [ ] Cả nhóm chuẩn bị 4 phút vấn đáp theo [kịch bản](demo-script.md) và [Q&A](qa.md).

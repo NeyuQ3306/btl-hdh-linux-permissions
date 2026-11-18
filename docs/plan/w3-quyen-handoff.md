@@ -7,7 +7,8 @@
 - Bản sửa cache đặt `sys.dont_write_bytecode = True` trước import environment.py tại private/scenario.py; group-share dùng chung phần này.
 - Cập nhật hiện tại chỉ đồng bộ tài liệu, không đổi scripts/demos hoặc tạo thêm kết quả PASS.
 - [Bằng chứng Vương](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/31#issuecomment-6789348059), [review Phong](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/31#pullrequestreview-5855109300), [review P/G được giao](https://github.com/NeyuQ3306/btl-hdh-linux-permissions/pull/31#pullrequestreview-5867851872).
-- Chờ Vương xác nhận bản tích hợp hiện hành, squash merge và ghi SHA main thực tế. Không ghi một SHA dự đoán là bản đã chốt.
+- Ngày 18/11/2026, Quyền xác nhận slide hoàn tất và chỉ định merge PR #31, không chờ Vương xác nhận thêm. SHA demo được chốt là SHA commit squash merge PR #31; giá trị đầy đủ được ghi ở mô tả PR sau merge.
+- Slide chính thức: [PPTX W3-20261118-r01](../slides/SLIDE_BTL_HDH_6_PHUT.pptx), gồm 7 slide chính và 2 phụ lục.
 
 ## Phân công buổi báo cáo
 
@@ -71,9 +72,9 @@ Giữ log mỗi lượt. Nếu lỗi, ghi nguyên lệnh, output/stderr, SHA và
 
 | Đầu ra | Trạng thái |
 |---|---|
-| SHA main cuối | Chờ merge và đối chiếu nguồn |
-| Slide W3 của Quyền | Chờ bản xuất, phiên bản và review nội dung |
+| SHA bàn giao | Dùng SHA commit squash merge PR #31, được ghi ở mô tả PR sau merge |
+| Slide W3 của Quyền | W3-20261118-r01, Quyền xác nhận hoàn tất ngày 18/11/2026 |
 | Demo/video Khanh | Chờ đối chiếu cùng SHA và link có quyền xem |
-| Kết luận nghiệm thu W3 | Chờ các mục trên; không suy từ PASS của candidate |
+| Kết luận toàn W3 | Chưa suy ra từ chốt slide/tích hợp; VM Khanh và video vẫn cần bàn giao |
 
 Không yêu cầu tạo DOCX. Các bản PDF/ZIP slide cũ không tự trở thành bản W3 mới chỉ vì cập nhật kế hoạch.
